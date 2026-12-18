@@ -1,0 +1,402 @@
+{
+ "experiments/01_dataset_deep_dive/analyze.py": {
+  "original_sha256": "e6b2c247e816",
+  "release_sha256": "75e23f06941f"
+ },
+ "experiments/01_dataset_deep_dive/build_table.py": {
+  "original_sha256": "0c28dac35927",
+  "release_sha256": "b5ca049d7ec7"
+ },
+ "experiments/02_link_count_ablation/evaluate.py": {
+  "original_sha256": "a5f4bd26fc89",
+  "release_sha256": "5ed3b7be3a8d"
+ },
+ "experiments/02_link_count_ablation/run_ablation.py": {
+  "original_sha256": "660c27c42a26",
+  "release_sha256": "f3ca53dcb881"
+ },
+ "experiments/03_link_counts_day60/evaluate.py": {
+  "original_sha256": "01b22af93a32",
+  "release_sha256": "d3db3c9f1624"
+ },
+ "experiments/03_link_counts_day60/run_day60_links.py": {
+  "original_sha256": "494f1c07bb84",
+  "release_sha256": "d3d20302af11"
+ },
+ "experiments/04_posts_day60/embed.py": {
+  "original_sha256": "df45573bcc85",
+  "release_sha256": "557fc63b7276"
+ },
+ "experiments/04_posts_day60/evaluate.py": {
+  "original_sha256": "994681a3b27a",
+  "release_sha256": "14afd868b215"
+ },
+ "experiments/04_posts_day60/run_posts_day60.py": {
+  "original_sha256": "f61eed610045",
+  "release_sha256": "e1b19c04b522"
+ },
+ "experiments/05_tpg_architecture/TPG_ARCHITECTURE_REPORT.md": {
+  "original_sha256": "5f73c72a6cb4",
+  "release_sha256": "4152b98375cb"
+ },
+ "experiments/05_tpg_architecture/agent_reports/02_frontends_passes_extraction.md": {
+  "original_sha256": "ebaf92572d45",
+  "release_sha256": "07acff1c1b9d"
+ },
+ "experiments/05_tpg_architecture/agent_reports/04_gnn_models_and_evidence.md": {
+  "original_sha256": "3c3b6463b28a",
+  "release_sha256": "ed89ca7a2627"
+ },
+ "experiments/05_tpg_architecture/agent_reports/05_docs_quality_claims.md": {
+  "original_sha256": "a41ef9339403",
+  "release_sha256": "3fbba8e0583c"
+ },
+ "experiments/05_tpg_architecture/profile_graphs.py": {
+  "original_sha256": "5ff917185213",
+  "release_sha256": "87e309ab9ecf"
+ },
+ "experiments/06_tpg_fixed/evaluate.py": {
+  "original_sha256": "962241de5d84",
+  "release_sha256": "f9e146cd586e"
+ },
+ "experiments/06_tpg_fixed/prepare.py": {
+  "original_sha256": "8e07202f197a",
+  "release_sha256": "ef288ab15914"
+ },
+ "experiments/06_tpg_fixed/train.py": {
+  "original_sha256": "09a1df224d74",
+  "release_sha256": "635c257eb9f5"
+ },
+ "experiments/07_tpg_v4/answer_key.py": {
+  "original_sha256": "933558bbd3f6",
+  "release_sha256": "a971eacbcce8"
+ },
+ "experiments/07_tpg_v4/v4_builder.py": {
+  "original_sha256": "a6cb1e074c54",
+  "release_sha256": "8f314af11d7b"
+ },
+ "experiments/07_tpg_v4/v5_builder.py": {
+  "original_sha256": "4294603d21c5",
+  "release_sha256": "57f5831a5466"
+ },
+ "experiments/08_tpg_samples/make_samples.py": {
+  "original_sha256": "70e972b0f990",
+  "release_sha256": "2de82b62fc22"
+ },
+ "experiments/08_tpg_samples/profile_schema.py": {
+  "original_sha256": "d97bcfb1ce22",
+  "release_sha256": "eed19924bc6c"
+ },
+ "experiments/09_security_relations/smoke.py": {
+  "original_sha256": "a1370f96d385",
+  "release_sha256": "aef73fdc3a84"
+ },
+ "experiments/10_product_decision/run_builds.sh": {
+  "original_sha256": "2474f1458451",
+  "release_sha256": "e230b89dc9eb"
+ },
+ "experiments/11_asof_dictionary/build_asof.py": {
+  "original_sha256": "877098e3052d",
+  "release_sha256": "fc978aab09c4"
+ },
+ "experiments/11_asof_dictionary/evaluate_ad.py": {
+  "original_sha256": "cfd8b256d43e",
+  "release_sha256": "1adfafbc9554"
+ },
+ "experiments/11_asof_dictionary/run_ad.sh": {
+  "original_sha256": "2b8cdf52446f",
+  "release_sha256": "3185c880ec09"
+ },
+ "experiments/12_full_rebuild/prepare_train.py": {
+  "original_sha256": "fab71b75ce9d",
+  "release_sha256": "9ac50d8eb9b2"
+ },
+ "experiments/12_full_rebuild/rebuild.py": {
+  "original_sha256": "b013c3467f61",
+  "release_sha256": "23589bf240ad"
+ },
+ "experiments/13_gnn_review/edge_knockout.py": {
+  "original_sha256": "e0b4ed16bd10",
+  "release_sha256": "abc79a09d95e"
+ },
+ "experiments/13_gnn_review/flow_stats.py": {
+  "original_sha256": "1244ff6d414b",
+  "release_sha256": "4c2b5501fcfc"
+ },
+ "experiments/14_gnn_redesign/evaluate_gn.py": {
+  "original_sha256": "1c702baefd6d",
+  "release_sha256": "f5ada9d9bda0"
+ },
+ "experiments/14_gnn_redesign/evaluate_gn_b.py": {
+  "original_sha256": "2e553e607f5e",
+  "release_sha256": "fc21332a4388"
+ },
+ "experiments/14_gnn_redesign/pack_topics.py": {
+  "original_sha256": "09d309a8fc4c",
+  "release_sha256": "b2c2cd1cf002"
+ },
+ "experiments/14_gnn_redesign/test_gnn.py": {
+  "original_sha256": "2452f13c1ad2",
+  "release_sha256": "83e2b6fddd24"
+ },
+ "experiments/14_gnn_redesign/train_gn.py": {
+  "original_sha256": "787f45492a0b",
+  "release_sha256": "ab9014bc2fbf"
+ },
+ "experiments/15_daily_forecast/forecast.py": {
+  "original_sha256": "8a27c5448302",
+  "release_sha256": "47777a0597bc"
+ },
+ "experiments/15_daily_forecast/test_fc.py": {
+  "original_sha256": "80e5b9847bc3",
+  "release_sha256": "1bac538105f2"
+ },
+ "experiments/15_daily_forecast/train_fc.py": {
+  "original_sha256": "5b86a0b60ef4",
+  "release_sha256": "616ddd3bd800"
+ },
+ "experiments/16_df02_residual/evaluate_res.py": {
+  "original_sha256": "5d0d33d29be1",
+  "release_sha256": "b5a19190da39"
+ },
+ "experiments/16_df02_residual/forecast_res.py": {
+  "original_sha256": "472dc03be988",
+  "release_sha256": "104c792ab8f3"
+ },
+ "experiments/16_df02_residual/test_res.py": {
+  "original_sha256": "0adda75dc0a2",
+  "release_sha256": "a2a10364c7ab"
+ },
+ "experiments/16_df02_residual/train_res.py": {
+  "original_sha256": "a1e1884d689e",
+  "release_sha256": "e9160499bf9d"
+ },
+ "experiments/17_hparam_tuning/hp_model.py": {
+  "original_sha256": "289ea474e0ba",
+  "release_sha256": "36b3e50a69c6"
+ },
+ "experiments/17_hparam_tuning/test_hp.py": {
+  "original_sha256": "e49a89d6ae07",
+  "release_sha256": "d8b79389afa2"
+ },
+ "experiments/18_hp_sensitivity/sens_evaluate.py": {
+  "original_sha256": "35d8eb438199",
+  "release_sha256": "10504c0331ed"
+ },
+ "experiments/18_hp_sensitivity/sens_model.py": {
+  "original_sha256": "15d4ab72c216",
+  "release_sha256": "7eb5bb0fc38a"
+ },
+ "experiments/18_hp_sensitivity/sens_run.py": {
+  "original_sha256": "1ae7958d93de",
+  "release_sha256": "8a77ff595bf3"
+ },
+ "experiments/18_hp_sensitivity/test_sens.py": {
+  "original_sha256": "69d418c202a0",
+  "release_sha256": "5024711df440"
+ },
+ "experiments/19_df03_horizons/evaluate_h.py": {
+  "original_sha256": "4bccc73fa42e",
+  "release_sha256": "85799ac6a4cf"
+ },
+ "experiments/19_df03_horizons/forecast_h.py": {
+  "original_sha256": "c3775cca3e35",
+  "release_sha256": "62184f1ba8de"
+ },
+ "experiments/19_df03_horizons/prepare_series90.py": {
+  "original_sha256": "c022413629ef",
+  "release_sha256": "21f9c41516f6"
+ },
+ "experiments/19_df03_horizons/test_h.py": {
+  "original_sha256": "784c54697592",
+  "release_sha256": "7d77bbdbf8df"
+ },
+ "experiments/19_df03_horizons/train_h.py": {
+  "original_sha256": "71de691b2628",
+  "release_sha256": "8d2521c3cf61"
+ },
+ "experiments/20_kev_classification/build_kev.py": {
+  "original_sha256": "36f587e8216c",
+  "release_sha256": "fc830d89d884"
+ },
+ "experiments/20_kev_classification/evaluate_kev.py": {
+  "original_sha256": "1eb14920a612",
+  "release_sha256": "b37968142949"
+ },
+ "experiments/20_kev_classification/kev_model.py": {
+  "original_sha256": "20193f00dd03",
+  "release_sha256": "bfce75330e35"
+ },
+ "experiments/20_kev_classification/prepare_kev.py": {
+  "original_sha256": "ac352a4d6639",
+  "release_sha256": "fc1ba174e381"
+ },
+ "experiments/20_kev_classification/run_build.sh": {
+  "original_sha256": "190d65f7c03a",
+  "release_sha256": "bac92369621f"
+ },
+ "experiments/20_kev_classification/test_kev.py": {
+  "original_sha256": "00e90c64b18e",
+  "release_sha256": "94b99bd4e0dd"
+ },
+ "experiments/20_kev_classification/train_kev.py": {
+  "original_sha256": "cefb9cea50cc",
+  "release_sha256": "92308ce71f98"
+ },
+ "experiments/21_df04_official_test/evaluate_t.py": {
+  "original_sha256": "3ef1b12269fe",
+  "release_sha256": "3520cb35a4b1"
+ },
+ "experiments/21_df04_official_test/forecast_t.py": {
+  "original_sha256": "bbd9d7234f87",
+  "release_sha256": "538c7f837c4a"
+ },
+ "experiments/21_df04_official_test/prepare_t.py": {
+  "original_sha256": "cb1618094037",
+  "release_sha256": "e64b78f9dc49"
+ },
+ "experiments/21_df04_official_test/train_t.py": {
+  "original_sha256": "44c85a966607",
+  "release_sha256": "4388432576c7"
+ },
+ "experiments/22_rc01_official_test/evaluate_rc.py": {
+  "original_sha256": "69856b9dfb23",
+  "release_sha256": "b512d057207a"
+ },
+ "experiments/22_rc01_official_test/prepare_rc.py": {
+  "original_sha256": "09aa332a44e9",
+  "release_sha256": "cec566d782aa"
+ },
+ "experiments/22_rc01_official_test/rc_model.py": {
+  "original_sha256": "5716a02ff8b3",
+  "release_sha256": "5cdfa922acc6"
+ },
+ "experiments/22_rc01_official_test/report/rc01.md": {
+  "original_sha256": "0f86e9019f42",
+  "release_sha256": "8673e11f5f1b"
+ },
+ "experiments/22_rc01_official_test/test_rc.py": {
+  "original_sha256": "b7235b0bd05a",
+  "release_sha256": "0caa28c3883d"
+ },
+ "experiments/22_rc01_official_test/train_rc.py": {
+  "original_sha256": "033daa5cc84f",
+  "release_sha256": "d7ade9b7e601"
+ },
+ "experiments/23_ma01_multisource_analysis/analyze_ms.py": {
+  "original_sha256": "c78749620d37",
+  "release_sha256": "62e6bac32dee"
+ },
+ "experiments/23_ma01_multisource_analysis/report/ma01.md": {
+  "original_sha256": "c0c4063735b2",
+  "release_sha256": "d20bad14856b"
+ },
+ "experiments/24_mt01_multisource_tpg/build_ms.py": {
+  "original_sha256": "5abf4396274c",
+  "release_sha256": "46a465953d3e"
+ },
+ "experiments/24_mt01_multisource_tpg/prepare_ms.py": {
+  "original_sha256": "e11ec2627cf8",
+  "release_sha256": "ae21643e8e71"
+ },
+ "experiments/24_mt01_multisource_tpg/run_build.sh": {
+  "original_sha256": "ed4b5fe940d9",
+  "release_sha256": "10185abca474"
+ },
+ "experiments/25_mg01_multisource_gnn/evaluate_ms.py": {
+  "original_sha256": "d0811f404bb3",
+  "release_sha256": "1c17781c5884"
+ },
+ "experiments/25_mg01_multisource_gnn/ms_model.py": {
+  "original_sha256": "3475359a5668",
+  "release_sha256": "11ab44ba1f99"
+ },
+ "experiments/25_mg01_multisource_gnn/run_train.sh": {
+  "original_sha256": "ea5fa8d47511",
+  "release_sha256": "efb6880ae333"
+ },
+ "experiments/25_mg01_multisource_gnn/test_ms.py": {
+  "original_sha256": "e1850ff1c3ab",
+  "release_sha256": "614d31c3fa0c"
+ },
+ "experiments/25_mg01_multisource_gnn/train_ms.py": {
+  "original_sha256": "67bf2d9475ef",
+  "release_sha256": "65e70d29daa7"
+ },
+ "experiments/26_ma02_multisource_tabular/analyze_tab.py": {
+  "original_sha256": "4e8b5bc9a077",
+  "release_sha256": "bb1903204201"
+ },
+ "experiments/26_ma02_multisource_tabular/report/ma02.md": {
+  "original_sha256": "c16d66f17b95",
+  "release_sha256": "4abf3e3813d3"
+ },
+ "experiments/27_mf01_multisource_forecast/evaluate_mf.py": {
+  "original_sha256": "cf7858a374ec",
+  "release_sha256": "f7a12074592b"
+ },
+ "experiments/27_mf01_multisource_forecast/forecast_m.py": {
+  "original_sha256": "b2b506f52f43",
+  "release_sha256": "b6706abfdaf6"
+ },
+ "experiments/27_mf01_multisource_forecast/prepare_mf.py": {
+  "original_sha256": "a9d429614f79",
+  "release_sha256": "2709801422be"
+ },
+ "experiments/27_mf01_multisource_forecast/report/mf01.md": {
+  "original_sha256": "fcd73fa07960",
+  "release_sha256": "fa0ce18727dc"
+ },
+ "experiments/27_mf01_multisource_forecast/train_mf.py": {
+  "original_sha256": "67d8130c970e",
+  "release_sha256": "e655dba689ac"
+ },
+ "experiments/28_mk01_multisource_kev/build_mk.py": {
+  "original_sha256": "1528f432bf73",
+  "release_sha256": "8a29e4a75ee2"
+ },
+ "experiments/28_mk01_multisource_kev/evaluate_mk.py": {
+  "original_sha256": "3cb07e8bea7f",
+  "release_sha256": "415640897dc5"
+ },
+ "experiments/28_mk01_multisource_kev/mk_model.py": {
+  "original_sha256": "347740d4963c",
+  "release_sha256": "a7ad3ac54a22"
+ },
+ "experiments/28_mk01_multisource_kev/prepare_mk.py": {
+  "original_sha256": "cf0b2d3bd98a",
+  "release_sha256": "fbf2baa19c27"
+ },
+ "experiments/28_mk01_multisource_kev/report/mk01.md": {
+  "original_sha256": "0751c69fe282",
+  "release_sha256": "d1e42ba0723e"
+ },
+ "experiments/28_mk01_multisource_kev/run_build.sh": {
+  "original_sha256": "308d3c722cc5",
+  "release_sha256": "b0ca39977d85"
+ },
+ "experiments/28_mk01_multisource_kev/test_mk.py": {
+  "original_sha256": "940f7333bd39",
+  "release_sha256": "f63bf26cc2c8"
+ },
+ "experiments/28_mk01_multisource_kev/train_mk.py": {
+  "original_sha256": "48b88696df90",
+  "release_sha256": "b8157f927f2f"
+ },
+ "experiments/29_report/collect.py": {
+  "original_sha256": "e31025c2e32b",
+  "release_sha256": "1688c0782bdc"
+ },
+ "experiments/29_report/figures.py": {
+  "original_sha256": "34273a4fd440",
+  "release_sha256": "2d83eeb424b8"
+ },
+ "experiments/30_rk01_ranking/rank_eval.py": {
+  "original_sha256": "0cc577356dc1",
+  "release_sha256": "bd452ad6407e"
+ },
+ "experiments/31_kg01_kev_gap/kev_gap.py": {
+  "original_sha256": "4c3e03581a27",
+  "release_sha256": "6f9370b34813"
+ }
+}
