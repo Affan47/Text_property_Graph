@@ -73,7 +73,7 @@ _CODE_ELEMENT_PATTERN = re.compile(
     r'strcpy|strcat|sprintf|gets|scanf|memcpy|memmove|malloc|free|'
     r'printf|fprintf|eval|exec|system|popen|fork|'
     r'[a-z_][a-z0-9_]*\(\)'
-    r')\b',
+    r')(?!\w)',
     re.IGNORECASE)
 
 # Higher-level security-relevant code constructs commonly named in CVE
@@ -421,10 +421,8 @@ class SecurityFrontend(SpacyFrontend):
 
     def _find_sentence_node(self, char_pos: int, graph: TextPropertyGraph):
         """Find which sentence a full-document character position belongs to."""
-        for sent in graph.nodes(NodeType.SENTENCE):
-            if sent.properties.char_start <= char_pos < sent.properties.char_end:
-                return sent
-        return None
+        from tpg.span_index import graph_index
+        return next(iter(graph_index(graph, NodeType.SENTENCE).at(char_pos)), None)
 
     def _find_sentence_idx(self, char_pos: int, graph: TextPropertyGraph) -> int:
         sent = self._find_sentence_node(char_pos, graph)
@@ -444,6 +442,7 @@ class SecurityFrontend(SpacyFrontend):
             char_start=char_start,
             char_end=char_end,
             sent_idx=sent_idx,
+            para_idx=sent.properties.para_idx if sent is not None else 0,
             confidence=confidence,
             source="security_frontend",
         ))
@@ -457,20 +456,18 @@ class SecurityFrontend(SpacyFrontend):
                 graph, match.group(), "CVE_ID", "vulnerability_id",
                 match.start(), match.end())
             # Link to containing sentence
-            for sent in graph.nodes(NodeType.SENTENCE):
-                if sent.properties.char_start <= match.start() < sent.properties.char_end:
-                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                    break
+            sent = self._find_sentence_node(match.start(), graph)
+            if sent is not None:
+                graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
 
     def _extract_cwe_ids(self, text: str, graph: TextPropertyGraph):
         for match in _CWE_PATTERN.finditer(text):
             nid = self._add_security_entity(
                 graph, match.group(), "CWE_ID", "weakness_class",
                 match.start(), match.end())
-            for sent in graph.nodes(NodeType.SENTENCE):
-                if sent.properties.char_start <= match.start() < sent.properties.char_end:
-                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                    break
+            sent = self._find_sentence_node(match.start(), graph)
+            if sent is not None:
+                graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
 
     def _extract_versions(self, text: str, graph: TextPropertyGraph):
         # Sentence-level filter: anything that looks like CVSS context (the
@@ -498,10 +495,9 @@ class SecurityFrontend(SpacyFrontend):
                 nid = self._add_security_entity(
                     graph, version, "VERSION", "software_version",
                     match.start(), match.end(), confidence=0.8)
-                for sent in graph.nodes(NodeType.SENTENCE):
-                    if sent.properties.char_start <= match.start() < sent.properties.char_end:
-                        graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                        break
+                sent = self._find_sentence_node(match.start(), graph)
+                if sent is not None:
+                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
 
     def _extract_software(self, text: str, graph: TextPropertyGraph):
         text_lower = text.lower()
@@ -518,6 +514,9 @@ class SecurityFrontend(SpacyFrontend):
                 if idx == -1:
                     break
                 end = idx + len(sw_name)
+                if (idx > 0 and (text_lower[idx - 1].isalnum() or text_lower[idx - 1] == "_")) or (end < len(text_lower) and (text_lower[end].isalnum() or text_lower[end] == "_")):
+                    start = end
+                    continue
                 if _overlaps(idx, end):
                     start = end
                     continue
@@ -525,10 +524,9 @@ class SecurityFrontend(SpacyFrontend):
                 nid = self._add_security_entity(
                     graph, text[idx:end], "SOFTWARE", "software_product",
                     idx, end, confidence=0.9)
-                for sent in graph.nodes(NodeType.SENTENCE):
-                    if sent.properties.char_start <= idx < sent.properties.char_end:
-                        graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                        break
+                sent = self._find_sentence_node(idx, graph)
+                if sent is not None:
+                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
                 start = end
 
         # Pass 2 — fallback vendor-product detector (capitalised words ahead
@@ -549,10 +547,9 @@ class SecurityFrontend(SpacyFrontend):
             nid = self._add_security_entity(
                 graph, surface, "SOFTWARE", "software_product",
                 match.start(1), match.end(1), confidence=0.65)
-            for sent in graph.nodes(NodeType.SENTENCE):
-                if sent.properties.char_start <= match.start(1) < sent.properties.char_end:
-                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                    break
+            sent = self._find_sentence_node(match.start(1), graph)
+            if sent is not None:
+                graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
 
     def _extract_code_elements(self, text: str, graph: TextPropertyGraph):
         seen_spans: List[Tuple[int, int]] = []
@@ -568,10 +565,9 @@ class SecurityFrontend(SpacyFrontend):
             nid = self._add_security_entity(
                 graph, match.group(), "CODE_ELEMENT", "code_construct",
                 match.start(), match.end())
-            for sent in graph.nodes(NodeType.SENTENCE):
-                if sent.properties.char_start <= match.start() < sent.properties.char_end:
-                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                    break
+            sent = self._find_sentence_node(match.start(), graph)
+            if sent is not None:
+                graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
 
         # Pass 2 — security-relevant code-construct phrases (lowercased look-up)
         text_lower = text.lower()
@@ -589,10 +585,9 @@ class SecurityFrontend(SpacyFrontend):
                 nid = self._add_security_entity(
                     graph, surface, "CODE_ELEMENT", "code_construct",
                     m.start(), m.end(), confidence=0.75)
-                for sent in graph.nodes(NodeType.SENTENCE):
-                    if sent.properties.char_start <= m.start() < sent.properties.char_end:
-                        graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                        break
+                sent = self._find_sentence_node(m.start(), graph)
+                if sent is not None:
+                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
 
     def _extract_keyword_entities(self, text: str, graph: TextPropertyGraph,
                                    keyword_dict: Dict[str, str], entity_type: str,
@@ -635,10 +630,9 @@ class SecurityFrontend(SpacyFrontend):
                 nid = self._add_security_entity(
                     graph, surface, entity_type, narrow_type,
                     m.start(), m.end(), confidence=confidence)
-                for sent in graph.nodes(NodeType.SENTENCE):
-                    if sent.properties.char_start <= m.start() < sent.properties.char_end:
-                        graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                        break
+                sent = self._find_sentence_node(m.start(), graph)
+                if sent is not None:
+                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
 
     def _extract_attack_vectors(self, text: str, graph: TextPropertyGraph,
                                   shared_seen_spans: Optional[List[Tuple[int, int]]] = None):
@@ -671,10 +665,9 @@ class SecurityFrontend(SpacyFrontend):
             nid = self._add_security_entity(
                 graph, match.group(), "SEVERITY", match.group(1).lower(),
                 match.start(), match.end(), confidence=0.92)
-            for sent in graph.nodes(NodeType.SENTENCE):
-                if sent.properties.char_start <= match.start() < sent.properties.char_end:
-                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                    break
+            sent = self._find_sentence_node(match.start(), graph)
+            if sent is not None:
+                graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
         # Bare-severity fallback only fires near security context
         sec_keywords = re.compile(r'\b(cve|cvss|vulnerab\w*|flaw|exploit\w*|severity)\b',
                                   re.IGNORECASE)
@@ -688,10 +681,9 @@ class SecurityFrontend(SpacyFrontend):
             nid = self._add_security_entity(
                 graph, match.group(), "SEVERITY", match.group(1).lower(),
                 match.start(), match.end(), confidence=0.7)
-            for sent in graph.nodes(NodeType.SENTENCE):
-                if sent.properties.char_start <= match.start() < sent.properties.char_end:
-                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                    break
+            sent = self._find_sentence_node(match.start(), graph)
+            if sent is not None:
+                graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
 
     def _extract_remediation(self, text: str, graph: TextPropertyGraph):
         # Find ALL matches per pattern, not just the first. Track spans to
@@ -706,75 +698,12 @@ class SecurityFrontend(SpacyFrontend):
                 nid = self._add_security_entity(
                     graph, match.group(), "REMEDIATION", rem_type,
                     match.start(), match.end(), confidence=0.85)
-                for sent in graph.nodes(NodeType.SENTENCE):
-                    if sent.properties.char_start <= match.start() < sent.properties.char_end:
-                        graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
-                        break
+                sent = self._find_sentence_node(match.start(), graph)
+                if sent is not None:
+                    graph.add_edge(sent.id, nid, EdgeType.CONTAINS)
 
     def _create_security_edges(self, graph: TextPropertyGraph):
-        """
-        Create security-domain edges between extracted entities.
-
-        Like Joern's CALL edges connecting invocations to definitions,
-        these connect vulnerability components:
-            CVE → SOFTWARE (AFFECTS)
-            CVE → CWE (CLASSIFIED_AS)
-            VULN_TYPE → SOFTWARE (LOCATED_IN)
-            ATTACK_VECTOR → IMPACT (CAUSES)
-            CVE → REMEDIATION (MITIGATED_BY)
-        """
-        entities = graph.nodes(NodeType.ENTITY)
-
-        # Index by domain_type
-        by_type: Dict[str, List] = {}
-        for ent in entities:
-            dtype = ent.properties.domain_type
-            if dtype:
-                if dtype not in by_type:
-                    by_type[dtype] = []
-                by_type[dtype].append(ent)
-
-        # CVE → SOFTWARE (AFFECTS)
-        for cve in by_type.get("vulnerability_id", []):
-            for sw in by_type.get("software_product", []):
-                graph.add_edge(cve.id, sw.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="AFFECTS"))
-
-        # CVE → CWE (CLASSIFIED_AS)
-        for cve in by_type.get("vulnerability_id", []):
-            for cwe in by_type.get("weakness_class", []):
-                graph.add_edge(cve.id, cwe.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="CLASSIFIED_AS"))
-
-        # SOFTWARE → VERSION (HAS_VERSION)
-        for sw in by_type.get("software_product", []):
-            for ver in by_type.get("software_version", []):
-                graph.add_edge(sw.id, ver.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="HAS_VERSION"))
-
-        # VULN_TYPE → CODE_ELEMENT (USES_FUNCTION)
-        for vt in by_type.get("buffer_overflow", []) + by_type.get("use_after_free", []):
-            for ce in by_type.get("code_construct", []):
-                graph.add_edge(vt.id, ce.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="USES_FUNCTION"))
-
-        # ATTACK_VECTOR → IMPACT (CAUSES)
-        for av in (by_type.get("remote", []) + by_type.get("user_input", []) +
-                   by_type.get("crafted_input", [])):
-            for impact in (by_type.get("rce", []) + by_type.get("dos", []) +
-                           by_type.get("info_disclosure", [])):
-                graph.add_edge(av.id, impact.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="CAUSES"))
-
-        # CVE → REMEDIATION (MITIGATED_BY)
-        for cve in by_type.get("vulnerability_id", []):
-            for rem in (by_type.get("upgrade", []) + by_type.get("patch", []) +
-                        by_type.get("update", []) + by_type.get("mitigation", [])):
-                graph.add_edge(cve.id, rem.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="MITIGATED_BY"))
-
-        # THREAT_ACTOR → SOFTWARE (THREATENS) — via attack vectors
-        for av in (by_type.get("remote", []) + by_type.get("network", [])):
-            for sw in by_type.get("software_product", []):
-                graph.add_edge(av.id, sw.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="THREATENS"))
+        from tpg.contracts import attach_provenance
+        from tpg.passes.security_relations import emit_security_relations
+        attach_provenance(graph)
+        emit_security_relations(graph)

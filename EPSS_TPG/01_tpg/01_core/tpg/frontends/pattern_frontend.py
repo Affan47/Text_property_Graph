@@ -138,30 +138,16 @@ class PatternFrontend(SpacyFrontend):
         if not self.spec.relation_rules or not spans:
             return
 
-        by_sent: Dict[int, List] = {}
-        for nid, label, sidx, start, end in spans:
-            by_sent.setdefault(sidx, []).append((nid, label, start))
-
-        # Predicate lemmas per sentence (for trigger checks)
-        pred_lemmas: Dict[int, set] = {}
-        for pred in graph.nodes(NodeType.PREDICATE):
-            lemma = (pred.properties.lemma or pred.properties.text).lower()
-            pred_lemmas.setdefault(pred.properties.sent_idx, set()).add(lemma)
-
-        for rule in self.spec.relation_rules:
-            for sidx, items in by_sent.items():
-                if rule.triggers:
-                    lemmas = pred_lemmas.get(sidx, set())
-                    if not any(t in lemmas for t in rule.triggers):
-                        continue
-                subjects = [(n, s) for n, lb, s in items
-                            if rule.subject in ("*", lb)]
-                objects = [(n, s) for n, lb, s in items
-                           if rule.object in ("*", lb)]
-                for s_nid, s_pos in subjects:
-                    for o_nid, o_pos in objects:
-                        if s_nid == o_nid:
-                            continue
-                        graph.add_edge(s_nid, o_nid, EdgeType.ENTITY_REL,
-                                       EdgeProperties(entity_rel_type=rule.label,
-                                                      extra={"domain": self.spec.name}))
+        from tpg.contracts import assertion_pairs
+        labels = {nid: label for nid, label, *_ in spans}
+        for source, target, lemma, evidence in assertion_pairs(graph):
+            for rule in self.spec.relation_rules:
+                if rule.subject not in ("*", labels.get(source.id)):
+                    continue
+                if rule.object not in ("*", labels.get(target.id)):
+                    continue
+                if rule.triggers and lemma not in rule.triggers:
+                    continue
+                graph.add_edge(source.id, target.id, EdgeType.ENTITY_REL,
+                               EdgeProperties(entity_rel_type=rule.label,
+                                              extra={**evidence, "domain": self.spec.name}))

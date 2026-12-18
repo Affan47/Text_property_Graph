@@ -14,6 +14,7 @@ TPG mirrors this exactly with Python data structures.
 """
 
 from dataclasses import dataclass, field
+from copy import deepcopy
 from typing import Dict, List, Optional, Tuple, Any, Set, Union
 from tpg.schema.types import (
     NodeType, EdgeType, SecurityEdgeType,
@@ -110,6 +111,7 @@ class TextPropertyGraph:
 
         # Duplicate edge detection (key includes the edge type — base or security)
         self._edge_set: Set[Tuple[int, int, Any]] = set()
+        self._edge_candidates = {}
 
         # Metadata
         self.metadata: Dict[str, Any] = {}
@@ -174,14 +176,23 @@ class TextPropertyGraph:
 
         # Duplicate check (works for both base and security edge types since
         # both enum classes hash distinctly)
-        edge_key = (source, target, edge_type)
-        if not allow_duplicate and edge_key in self._edge_set:
+        props = properties or EdgeProperties()
+        identity = (props.dep_label, props.srl_label, props.rst_label, props.amr_label,
+                    props.entity_rel_type, props.coref_cluster,
+                    props.extra.get("polarity"), props.extra.get("modality"))
+        edge_key = (source, target, edge_type, identity)
+        if not allow_duplicate:
             # Return existing edge ID
-            for eid in self._outgoing.get(source, []):
+            # Bucket by immutable endpoints/type. Keep property comparisons live:
+            # callers can mutate EdgeProperties after insertion.
+            for eid in self._edge_candidates.get((source, target, edge_type), []):
                 e = self._edges[eid]
-                if e.target == target and e.edge_type == edge_type:
+                ep = e.properties
+                old_identity = (ep.dep_label, ep.srl_label, ep.rst_label, ep.amr_label,
+                                ep.entity_rel_type, ep.coref_cluster,
+                                ep.extra.get("polarity"), ep.extra.get("modality"))
+                if e.target == target and e.edge_type == edge_type and old_identity == identity:
                     return e.id
-            return -1
 
         self._edge_set.add(edge_key)
 
@@ -195,6 +206,7 @@ class TextPropertyGraph:
         self._edges_by_type.setdefault(edge_type, []).append(edge_id)
         self._outgoing[source].append(edge_id)
         self._incoming[target].append(edge_id)
+        self._edge_candidates.setdefault((source, target, edge_type), []).append(edge_id)
 
         return edge_id
 
@@ -212,7 +224,8 @@ class TextPropertyGraph:
 
     def has_edge(self, source: int, target: int, edge_type: AnyEdgeType) -> bool:
         """Check if a specific edge exists."""
-        return (source, target, edge_type) in self._edge_set
+        return any(e.target == target and e.edge_type == edge_type
+                   for _, e in self.neighbors(source))
 
     def neighbors(self, node_id: int, edge_type: Optional[AnyEdgeType] = None,
                   direction: str = "out") -> List[Tuple[int, TPGEdge]]:
@@ -269,20 +282,23 @@ class TextPropertyGraph:
         for nid in node_ids:
             node = self._nodes.get(nid)
             if node:
-                new_id = sub.add_node(node.node_type, node.properties)
+                new_id = sub.add_node(node.node_type, deepcopy(node.properties))
                 id_map[nid] = new_id
 
         for edge in self._edges.values():
             if edge.source in id_map and edge.target in id_map:
                 sub.add_edge(id_map[edge.source], id_map[edge.target],
-                             edge.edge_type, edge.properties)
+                             edge.edge_type, deepcopy(edge.properties), allow_duplicate=True)
+        sub.metadata = deepcopy(self.metadata)
+        sub._passes_applied = list(self._passes_applied)
         return sub
 
     # ── Pass Management ──
 
     def mark_pass(self, pass_name: str):
         """Record that a pass has been applied."""
-        self._passes_applied.append(pass_name)
+        if pass_name not in self._passes_applied:
+            self._passes_applied.append(pass_name)
 
     @property
     def passes_applied(self) -> List[str]:
@@ -310,6 +326,16 @@ class TextPropertyGraph:
                 issues.append(f"Edge {edge.id}: source node {edge.source} missing")
             if edge.target not in self._nodes:
                 issues.append(f"Edge {edge.id}: target node {edge.target} missing")
+            if edge.edge_type == EdgeType.CONTAINS and edge.source == edge.target:
+                issues.append(f"Edge {edge.id}: self containment")
+
+        source = self.metadata.get("source_text")
+        for node in self.nodes():
+            p = node.properties
+            if p.char_start < 0 or p.char_end < p.char_start:
+                issues.append(f"Node {node.id}: invalid source span")
+            elif source is not None and p.char_end > len(source):
+                issues.append(f"Node {node.id}: source span exceeds the document")
 
         # Check structural containment
         sentences = self.nodes(NodeType.SENTENCE)
@@ -322,12 +348,14 @@ class TextPropertyGraph:
 
         # Check CFG continuity (NEXT_TOKEN should connect all tokens in a sentence)
         next_token_edges = self.edges(EdgeType.NEXT_TOKEN)
-        if sentences and not next_token_edges:
+        if len(self.nodes(NodeType.TOKEN)) > 1 and not next_token_edges:
             issues.append("No NEXT_TOKEN edges found (CFG equivalent missing)")
 
         # Check DEP edges exist (AST equivalent)
         dep_edges = self.edges(EdgeType.DEP)
-        if sentences and not dep_edges:
+        from collections import Counter
+        token_counts = Counter(n.properties.sent_idx for n in self.nodes(NodeType.TOKEN))
+        if any(token_counts[s.properties.sent_idx] > 1 for s in sentences) and self.metadata.get("has_parser") and not dep_edges:
             issues.append("No DEP edges found (AST equivalent missing)")
 
         return issues

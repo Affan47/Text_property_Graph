@@ -19,6 +19,7 @@ TPG exports in the same structure so existing GNN pipelines
 """
 
 import json
+from copy import deepcopy
 from typing import Dict, Any, Optional, List
 from tpg.schema.graph import TextPropertyGraph, TPGNode, TPGEdge
 from tpg.schema.types import TPGSchema, DEFAULT_SCHEMA, NodeType, EdgeType, SecurityEdgeType
@@ -80,12 +81,7 @@ class GraphSONExporter:
             "type": "TPG",
             "label": "tpg",
             "doc_id": graph.doc_id,
-            "metadata": {
-                "source_text": graph.metadata.get("source_text", "")[:200],
-                "spacy_model": graph.metadata.get("spacy_model", ""),
-                "has_parser": graph.metadata.get("has_parser", False),
-                "passes_applied": graph.passes_applied,
-            },
+            "metadata": {**deepcopy(graph.metadata), "passes_applied": graph.passes_applied},
             "schema": {
                 "node_types": [nt.name for nt in graph.schema.node_types],
                 "edge_types": [et.name for et in graph.schema.edge_types],
@@ -109,6 +105,7 @@ class GraphSONExporter:
         if p.entity_type:   props["ENTITY_TYPE"] = p.entity_type
         if p.entity_iob:    props["ENTITY_IOB"] = p.entity_iob
         props["SENT_IDX"] = p.sent_idx
+        props["DOC_IDX"] = p.doc_idx
         props["PARA_IDX"] = p.para_idx
         props["TOKEN_IDX"] = p.token_idx
         props["CHAR_START"] = p.char_start
@@ -120,7 +117,7 @@ class GraphSONExporter:
         if p.domain_type:   props["DOMAIN_TYPE"] = p.domain_type
         if p.confidence != 1.0: props["CONFIDENCE"] = p.confidence
         if p.source:        props["SOURCE"] = p.source
-        if p.extra:         props.update(p.extra)
+        if p.extra:         props["EXTRA"] = deepcopy(p.extra)
         return props
 
     def _edge_props_to_dict(self, edge: TPGEdge) -> Dict[str, Any]:
@@ -133,7 +130,7 @@ class GraphSONExporter:
         if ep.coref_cluster >= 0: props["COREF_CLUSTER"] = ep.coref_cluster
         if ep.entity_rel_type:  props["ENTITY_REL_TYPE"] = ep.entity_rel_type
         if ep.weight != 1.0:    props["WEIGHT"] = ep.weight
-        if ep.extra:            props.update(ep.extra)
+        if ep.extra:            props["EXTRA"] = deepcopy(ep.extra)
         return props
 
 
@@ -200,10 +197,7 @@ class PyGExporter:
                 if stored_emb and len(stored_emb) == embedding_dim:
                     one_hot.extend(stored_emb)
                 elif stored_emb and len(stored_emb) > 0:
-                    # Truncate or pad to match requested dim
-                    emb = list(stored_emb[:embedding_dim])
-                    emb.extend([0.0] * (embedding_dim - len(emb)))
-                    one_hot.extend(emb)
+                    raise ValueError(f"Node {node.id}: embedding dimension {len(stored_emb)} does not match {embedding_dim}")
                 else:
                     one_hot.extend([0.0] * embedding_dim)
             x.append(one_hot)
@@ -214,7 +208,9 @@ class PyGExporter:
                 node.properties.token_idx,
             ])
 
+        from tpg.contracts import relation_features, edge_properties_dict, EDGE_FEATURE_DIM, GRAPH_VERSION
         sources, targets, edge_types, edge_attr = [], [], [], []
+        edge_features, edge_properties = [], []
         n_dropped_security_edges = 0
         for edge in all_edges:
             if edge.source not in node_id_to_idx or edge.target not in node_id_to_idx:
@@ -233,14 +229,22 @@ class PyGExporter:
             e_onehot = [0] * R
             e_onehot[etype_idx] = 1
             edge_attr.append(e_onehot)
+            edge_features.append(relation_features(edge))
+            edge_properties.append(edge_properties_dict(edge))
 
         return {
             "x": x,
             "edge_index": [sources, targets],
             "edge_type": edge_types,
             "edge_attr": edge_attr,
+            "edge_features": edge_features,
+            "edge_feature_dim": EDGE_FEATURE_DIM,
+            "edge_properties": edge_properties,
+            "graph_version": GRAPH_VERSION,
+            "type_vocabulary": self.export_vocab(schema, use_security_edge_types),
             "y": label,
             "num_nodes": N,
+            "node_feature_dim": T + max(embedding_dim, 0),
             "num_edges": len(sources),
             "num_node_types": T,
             "num_edge_types": R,
@@ -410,7 +414,9 @@ def import_graphson(source) -> TextPropertyGraph:
     for v in data.get("vertices", []):
         ntype = node_types_by_name.get(v.get("label"))
         if ntype is None:
-            continue
+            raise ValueError(f"Unsupported GraphSON node label: {v.get('label')!r}")
+        if v["id"] in id_map:
+            raise ValueError(f"Duplicate GraphSON node ID: {v['id']!r}")
         raw = dict(v.get("properties", {}))
         kwargs, extra = {}, {}
         for key, val in raw.items():
@@ -419,15 +425,18 @@ def import_graphson(source) -> TextPropertyGraph:
                 kwargs[field_name] = val
             else:
                 extra[key] = val
+        kwargs["doc_idx"] = raw.get("DOC_IDX", 0)
+        extra.pop("DOC_IDX", None)
+        nested_extra = extra.pop("EXTRA", {})
         props = NodeProperties(**kwargs)
-        props.extra = extra
+        props.extra = {**extra, **nested_extra}
         id_map[v["id"]] = graph.add_node(ntype, props)
 
     for e in data.get("edges", []):
         label = e.get("label", "")
         etype = edge_types_by_name.get(label) or sec_edge_types_by_name.get(label)
         if etype is None or e.get("outV") not in id_map or e.get("inV") not in id_map:
-            continue
+            raise ValueError(f"Unsupported edge label or missing endpoint: {e!r}")
         raw = dict(e.get("properties", {}))
         kwargs, extra = {}, {}
         for key, val in raw.items():
@@ -437,14 +446,14 @@ def import_graphson(source) -> TextPropertyGraph:
             else:
                 extra[key] = val
         props = EdgeProperties(**kwargs)
-        props.extra = extra
+        nested_extra = extra.pop("EXTRA", {})
+        props.extra = {**extra, **nested_extra}
         graph.add_edge(id_map[e["outV"]], id_map[e["inV"]], etype, props,
                        allow_duplicate=True)
 
     meta = data.get("metadata", {})
-    graph.metadata["source_text"] = meta.get("source_text", "")
-    graph.metadata["spacy_model"] = meta.get("spacy_model", "")
-    graph.metadata["has_parser"] = meta.get("has_parser", False)
+    graph.metadata = deepcopy(meta)
+    graph.metadata.pop("passes_applied", None)
     for p in meta.get("passes_applied", []):
         graph.mark_pass(p)
     return graph

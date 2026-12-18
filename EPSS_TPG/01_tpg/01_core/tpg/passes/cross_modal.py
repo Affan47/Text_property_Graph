@@ -45,6 +45,7 @@ CPG GraphSON format (from Joern):
 """
 
 import json
+from copy import deepcopy
 import re
 from typing import Dict, List, Optional, Any, Tuple, Set
 from collections import defaultdict
@@ -138,6 +139,9 @@ class CrossModalPass(BasePass):
         Step 3: Create alignment edges
         Step 4: Analyze vulnerability patterns
         """
+        if self.name in graph.passes_applied:
+            return graph
+        graph.metadata["cross_modal_status"] = "heuristic_alignment_not_validated_dataflow"
         if not self.cpg_data:
             # No CPG provided — do text-only pattern analysis
             self._analyze_text_patterns(graph)
@@ -341,19 +345,23 @@ class CrossModalAligner:
             - All CPG nodes (mapped to TPG node types where possible)
             - Cross-modal alignment edges
         """
-        merged = TextPropertyGraph(doc_id=doc_id or f"{tpg.doc_id}_merged")
+        merged = TextPropertyGraph(schema=deepcopy(tpg.schema), doc_id=doc_id or f"{tpg.doc_id}_merged")
+        merged.metadata = deepcopy(tpg.metadata)
+        merged.metadata["cross_modal_status"] = "heuristic_alignment_not_validated_dataflow"
+        for name in tpg.passes_applied:
+            merged.mark_pass(name)
 
         # Copy TPG nodes
         tpg_id_map: Dict[int, int] = {}
         for node in tpg.nodes():
-            new_id = merged.add_node(node.node_type, node.properties)
+            new_id = merged.add_node(node.node_type, deepcopy(node.properties))
             tpg_id_map[node.id] = new_id
 
         # Copy TPG edges
         for edge in tpg.edges():
             if edge.source in tpg_id_map and edge.target in tpg_id_map:
                 merged.add_edge(tpg_id_map[edge.source], tpg_id_map[edge.target],
-                                edge.edge_type, edge.properties)
+                                edge.edge_type, deepcopy(edge.properties), allow_duplicate=True)
 
         # Map CPG node labels → TPG node types
         cpg_label_map = {
@@ -400,7 +408,8 @@ class CrossModalAligner:
                 text=str(code),
                 sent_idx=int(line) if isinstance(line, (int, float)) else 0,
                 source=f"cpg:{cpg_label}",
-                extra={"cpg_original_label": cpg_label, "cpg_original_id": vertex.get("id")},
+                extra={"cpg_original_label": cpg_label, "cpg_original_id": vertex.get("id"),
+                       "cpg_original_properties": deepcopy(vertex.get("properties", {}))},
             )
             new_id = merged.add_node(node_type, props)
             cpg_id_map[vertex.get("id")] = new_id
@@ -414,8 +423,9 @@ class CrossModalAligner:
                 edge_type = cpg_edge_map.get(cpg_edge_label, EdgeType.DEP)
                 merged.add_edge(cpg_id_map[src], cpg_id_map[tgt], edge_type,
                                 EdgeProperties(
-                                    extra={"cpg_original_label": cpg_edge_label}
-                                ))
+                                    extra={"cpg_original_label": cpg_edge_label,
+                                           "cpg_original_properties": deepcopy(edge.get("properties", {}))}
+                                ), allow_duplicate=True)
 
         # Create cross-modal alignment edges — same word-boundary rule as
         # `_align_code_elements` so short tokens like "free"/"exec" don't

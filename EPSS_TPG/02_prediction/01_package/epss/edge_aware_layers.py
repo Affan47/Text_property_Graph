@@ -35,6 +35,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 from torch_geometric.nn import MessagePassing, GatedGraphConv, global_mean_pool, global_max_pool
 from torch_geometric.utils import softmax, sort_edge_index
+from tpg.contracts import EDGE_FEATURE_DIM
 
 
 # ─── Layer 1: EdgeTypeGNN (from SemVul gnn_layers.py) ──────────────────
@@ -54,6 +55,7 @@ class EdgeTypeGNNLayer(MessagePassing):
         self.hidden_dim = hidden_dim
 
         self.edge_embed = nn.Embedding(num_edge_types, hidden_dim)
+        self.edge_semantics = nn.Linear(EDGE_FEATURE_DIM, hidden_dim, bias=False)
 
         self.msg_mlp = nn.Sequential(
             nn.Linear(hidden_dim * 3, hidden_dim),
@@ -70,11 +72,13 @@ class EdgeTypeGNNLayer(MessagePassing):
         self.norm = nn.LayerNorm(hidden_dim)
         self.dropout = nn.Dropout(dropout)
 
-    def forward(self, x, edge_index, edge_type=None):
+    def forward(self, x, edge_index, edge_type=None, edge_features=None):
         if edge_type is None:
             edge_type = torch.zeros(edge_index.size(1), dtype=torch.long, device=x.device)
 
         edge_attr = self.edge_embed(edge_type)
+        if edge_features is not None:
+            edge_attr = edge_attr + self.edge_semantics(edge_features)
         out = self.propagate(edge_index, x=x, edge_attr=edge_attr)
         return self.norm(x + self.dropout(out))
 
@@ -125,6 +129,7 @@ class RGATConv(MessagePassing):
         self.root_weight = nn.Parameter(torch.empty(in_channels, out_channels))
         # Edge type embeddings for attention
         self.edge_type_emb = nn.Embedding(num_relations, out_channels)
+        self.edge_semantics = nn.Linear(EDGE_FEATURE_DIM, out_channels, bias=False)
 
         # GATv2-style attention parameters
         self.att_src = nn.Parameter(torch.empty(1, heads, self.head_dim))
@@ -143,7 +148,7 @@ class RGATConv(MessagePassing):
         nn.init.normal_(self.edge_type_emb.weight, std=0.01)
         nn.init.zeros_(self.bias)
 
-    def forward(self, x, edge_index, edge_type):
+    def forward(self, x, edge_index, edge_type, edge_features=None):
         N = x.size(0)
         H, D = self.heads, self.head_dim
 
@@ -157,6 +162,8 @@ class RGATConv(MessagePassing):
         x_src = x_r[edge_type, src]  # [E, H, D]
         x_dst = x_r[edge_type, dst]  # [E, H, D]
         edge_emb = self.edge_type_emb(edge_type).view(-1, H, D)  # [E, H, D]
+        if edge_features is not None:
+            edge_emb = edge_emb + self.edge_semantics(edge_features).view(-1, H, D)
 
         # Attention scores
         alpha = (x_src * self.att_src).sum(-1)  # [E, H]
@@ -167,7 +174,7 @@ class RGATConv(MessagePassing):
         alpha = F.dropout(alpha, p=self.dropout, training=self.training)
 
         # Weighted messages
-        msg = x_src * alpha.unsqueeze(-1)  # [E, H, D]
+        msg = (x_src + edge_emb) * alpha.unsqueeze(-1)  # [E, H, D]
         out = torch.zeros(N, H, D, device=x.device, dtype=x.dtype)
         dst_expanded = dst.view(-1, 1, 1).expand(-1, H, D)
         out.scatter_add_(0, dst_expanded, msg)
@@ -196,9 +203,9 @@ class RGATBlock(nn.Module):
             nn.Dropout(dropout),
         )
 
-    def forward(self, x, edge_index, edge_type):
+    def forward(self, x, edge_index, edge_type, edge_features=None):
         h = self.norm1(x)
-        h = self.conv(h, edge_index, edge_type)
+        h = self.conv(h, edge_index, edge_type, edge_features)
         h = F.elu(h)
         h = self.dropout1(h)
         x = x + h
@@ -263,23 +270,35 @@ def build_view_config_from_vocab(edge_type_vocab: Dict[str, int]) -> Dict[str, L
                 indices.append(edge_type_vocab[name])
         if indices:
             config[view_name] = indices
-    return config if config else TPG_EDGE_VIEWS
+    represented = {idx for indices in config.values() for idx in indices}
+    if not config or represented != set(edge_type_vocab.values()):
+        raise ValueError("The saved edge vocabulary contains unknown or unmapped relation types")
+    if len(set(edge_type_vocab.values())) != len(edge_type_vocab) or any(i < 0 for i in represented):
+        raise ValueError("Edge vocabulary indices must be unique non-negative integers")
+    return config
 
 
 class ViewEncoder(nn.Module):
     """Processes a single edge-type view using GatedGraphConv."""
 
-    def __init__(self, hidden_dim: int, num_layers: int = 4, dropout: float = 0.2):
+    def __init__(self, hidden_dim: int, num_layers: int = 4, dropout: float = 0.2,
+                 num_edge_types: int = 23):
         super().__init__()
         self.ggnn = GatedGraphConv(out_channels=hidden_dim, num_layers=num_layers)
         self.norm = nn.LayerNorm(hidden_dim)
         self.dropout = nn.Dropout(dropout)
+        self.relation_weight = nn.Embedding(num_edge_types, 1)
+        self.semantic_weight = nn.Linear(EDGE_FEATURE_DIM, 1, bias=False)
 
-    def forward(self, x, edge_index):
-        if edge_index.size(1) == 0:
-            return self.norm(x)
-        edge_index = sort_edge_index(edge_index)
-        h = self.ggnn(x, edge_index)
+    def forward(self, x, edge_index, edge_type=None, edge_features=None):
+        if edge_type is None:
+            edge_type = torch.zeros(edge_index.size(1), dtype=torch.long, device=x.device)
+        weights = self.relation_weight(edge_type).squeeze(-1)
+        if edge_features is not None:
+            weights = weights + self.semantic_weight(edge_features).squeeze(-1)
+        weights = 2 * torch.sigmoid(weights)
+        # The same update is applied to isolated nodes regardless of batch peers.
+        h = self.ggnn(x, edge_index, edge_weight=weights)
         h = self.norm(h)
         h = self.dropout(h)
         return h + x  # residual
@@ -365,7 +384,7 @@ class EdgeTypeEPSSClassifier(nn.Module):
         edge_type = data.edge_type if hasattr(data, "edge_type") else None
 
         for layer in self.layers:
-            x = layer(x, edge_index, edge_type)
+            x = layer(x, edge_index, edge_type, getattr(data, "edge_features", None))
         return x
 
     def get_graph_embedding(self, data):
@@ -435,7 +454,7 @@ class RGATEPSSClassifier(nn.Module):
             edge_type = torch.zeros(edge_index.size(1), dtype=torch.long, device=x.device)
 
         for block in self.blocks:
-            x = block(x, edge_index, edge_type)
+            x = block(x, edge_index, edge_type, getattr(data, "edge_features", None))
         x = self.final_norm(x)
         return x
 
@@ -471,7 +490,10 @@ class MultiViewEPSSClassifier(nn.Module):
         edge_view_config: Optional[Dict[str, List[int]]] = None,
     ):
         super().__init__()
-        self.edge_view_config = edge_view_config or TPG_EDGE_VIEWS
+        self.edge_view_config = edge_view_config if edge_view_config is not None else TPG_EDGE_VIEWS
+        if not self.edge_view_config or not any(self.edge_view_config.values()):
+            raise ValueError("At least one non-empty edge view is required")
+        num_edge_types = max(i for ids in self.edge_view_config.values() for i in ids) + 1
         self.num_views = len(self.edge_view_config)
 
         self.input_proj = nn.Sequential(
@@ -482,7 +504,7 @@ class MultiViewEPSSClassifier(nn.Module):
         )
 
         self.view_encoders = nn.ModuleDict({
-            name: ViewEncoder(hidden_channels, num_layers, dropout)
+            name: ViewEncoder(hidden_channels, num_layers, dropout, num_edge_types)
             for name in self.edge_view_config
         })
 
@@ -521,11 +543,18 @@ class MultiViewEPSSClassifier(nn.Module):
             edge_type = torch.zeros(edge_index.size(1), dtype=torch.long, device=x.device)
 
         h0 = x
+        represented = torch.zeros_like(edge_type, dtype=torch.bool)
+        for view_types in self.edge_view_config.values():
+            represented |= self._get_view_mask(edge_type, view_types)
+        if not represented.all():
+            raise ValueError("Graph contains edge types absent from the model's saved view configuration")
         view_outputs = []
         for view_name, view_types in self.edge_view_config.items():
             mask = self._get_view_mask(edge_type, view_types)
             edge_index_view = edge_index[:, mask]
-            h_view = self.view_encoders[view_name](h0, edge_index_view)
+            features = getattr(data, "edge_features", None)
+            h_view = self.view_encoders[view_name](h0, edge_index_view, edge_type[mask],
+                                                  features[mask] if features is not None else None)
             view_outputs.append(h_view)
 
         h_stacked = torch.stack(view_outputs, dim=1)

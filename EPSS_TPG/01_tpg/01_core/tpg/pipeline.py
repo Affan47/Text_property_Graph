@@ -51,11 +51,11 @@ class TPGPipeline:
 
     def __init__(self, frontend: Optional[BaseFrontend] = None,
                  passes: Optional[List[BasePass]] = None,
-                 schema: Optional[TPGSchema] = None):
-        self.schema = schema or DEFAULT_SCHEMA
+                 schema: Optional[TPGSchema] = None, embedding_model: Optional[str] = None):
+        self.schema = schema or getattr(frontend, "schema", None) or DEFAULT_SCHEMA
         self.frontend = frontend or SpacyFrontend(schema=self.schema)
 
-        self.passes = passes or [
+        self.passes = list(passes) if passes is not None else [
             CoreferencePass(),
             DiscoursePass(),
             EntityRelationPass(),
@@ -64,13 +64,19 @@ class TPGPipeline:
 
         self._graphson_exporter = GraphSONExporter()
         self._pyg_exporter = PyGExporter()
+        if embedding_model:
+            from tpg.embeddings import EmbeddingPass
+            self.passes.append(EmbeddingPass(embedding_model))
 
     def run(self, text: str, doc_id: str = "") -> TextPropertyGraph:
         """Run the full pipeline. Equivalent to Joern's importCode()."""
         graph = self.frontend.parse(text, doc_id=doc_id)
+        from tpg.contracts import attach_provenance
+        attach_provenance(graph)
         for p in self.passes:
-            graph = p.run(graph)
-        return graph
+            if p.name not in graph.passes_applied:
+                graph = p.run(graph)
+        return attach_provenance(graph)
 
     def export_graphson(self, graph: TextPropertyGraph, filepath: str) -> str:
         return self._graphson_exporter.export(graph, filepath)
@@ -116,7 +122,7 @@ class CrossModalPipeline(TPGPipeline):
         from tpg.frontends.security_frontend import SecurityFrontend
         from tpg.passes.cross_modal import CrossModalPass
 
-        all_passes = passes or [
+        all_passes = list(passes) if passes is not None else [
             CoreferencePass(),
             DiscoursePass(),
             EntityRelationPass(),
@@ -209,13 +215,18 @@ class DomainPipeline(TPGPipeline):
 
     def __init__(self, domain="general", model: str = "en_core_web_sm",
                  passes: Optional[List[BasePass]] = None,
-                 schema: Optional[TPGSchema] = None):
+                 schema: Optional[TPGSchema] = None, embedding_model: Optional[str] = None):
         from tpg.frontends.pattern_frontend import PatternFrontend
-        frontend = PatternFrontend(domain=domain, model=model,
-                                   schema=schema or DEFAULT_SCHEMA)
+        if domain == "security":
+            from tpg.frontends.security_frontend import SecurityFrontend
+            schema = schema or SECURITY_SCHEMA
+            frontend = SecurityFrontend(model=model, schema=schema)
+        else:
+            frontend = PatternFrontend(domain=domain, model=model,
+                                       schema=schema or DEFAULT_SCHEMA)
         super().__init__(frontend=frontend, passes=passes,
-                         schema=schema or DEFAULT_SCHEMA)
-        self.domain = frontend.spec.name
+                         schema=schema or DEFAULT_SCHEMA, embedding_model=embedding_model)
+        self.domain = "security" if domain == "security" else frontend.spec.name
 
 
 def parse_text(text: str, doc_id: str = "") -> TextPropertyGraph:

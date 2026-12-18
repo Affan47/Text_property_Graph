@@ -237,21 +237,11 @@ class ModelSecurityFrontend(SpacyFrontend):
             print(f"[TPG] Model loaded on {self.device} "
                   f"(dim={self._model.config.hidden_size})")
         except Exception as e:
-            warnings.warn(
-                f"Failed to load '{model_name}': {e}\n"
-                f"Falling back to '{self.FALLBACK_MODEL}'")
-            try:
-                self._tokenizer = AutoTokenizer.from_pretrained(self.FALLBACK_MODEL)
-                self._model = AutoModel.from_pretrained(self.FALLBACK_MODEL)
-                self._model.to(self.device)
-                self._model.eval()
-                self.transformer_model_name = self.FALLBACK_MODEL
-                print(f"[TPG] Fallback model loaded: {self.FALLBACK_MODEL}")
-            except Exception as e2:
-                raise RuntimeError(
-                    f"Could not load any transformer model: {e2}\n"
-                    "Ensure you have internet access for first-time model download."
-                ) from e2
+            raise RuntimeError(
+                f"Could not load requested transformer '{model_name}'. "
+                "Install/cache that model, or explicitly choose a rule-only pipeline. "
+                "A different model will not be substituted."
+            ) from e
 
         # Pre-compute prototype and category embeddings
         self._compute_prototype_embeddings()
@@ -265,51 +255,14 @@ class ModelSecurityFrontend(SpacyFrontend):
         return 768  # BERT default
 
     def _encode_texts(self, texts: List[str]) -> torch.Tensor:
-        """
-        Encode a batch of texts into [CLS] embeddings.
+        from tpg.embeddings import encode_texts
+        return encode_texts(self._tokenizer, self._model, texts, self.device, self.batch_size)
 
-        Returns:
-            Tensor of shape [len(texts), hidden_size]
-        """
-        all_embeddings = []
-        for i in range(0, len(texts), self.batch_size):
-            batch = texts[i:i + self.batch_size]
-            inputs = self._tokenizer(
-                batch, padding=True, truncation=True,
-                max_length=128, return_tensors="pt"
-            ).to(self.device)
-
-            with torch.no_grad():
-                outputs = self._model(**inputs)
-
-            # Use [CLS] token embedding (first token)
-            cls_embeddings = outputs.last_hidden_state[:, 0, :]
-            all_embeddings.append(cls_embeddings.cpu())
-
-        return torch.cat(all_embeddings, dim=0)
-
-    def _encode_tokens(self, text: str) -> Tuple[List[str], torch.Tensor]:
-        """
-        Encode text and return per-subword embeddings with alignment info.
-
-        Returns:
-            (subword_tokens, embeddings) where embeddings shape = [num_subwords, hidden_size]
-        """
-        inputs = self._tokenizer(
-            text, return_tensors="pt", truncation=True,
-            max_length=512, return_offsets_mapping=True
-        ).to(self.device)
-
-        offset_mapping = inputs.pop("offset_mapping").cpu()[0]
-
-        with torch.no_grad():
-            outputs = self._model(**inputs)
-
-        # All token embeddings (excluding [CLS] and [SEP])
-        token_embeddings = outputs.last_hidden_state[0].cpu()
-        tokens = self._tokenizer.convert_ids_to_tokens(inputs["input_ids"][0].cpu())
-
-        return tokens, token_embeddings, offset_mapping
+    def _encode_tokens(self, text: str):
+        """Return source substrings, vectors and offsets for every encoder window."""
+        from tpg.embeddings import encode_tokens
+        vectors, offsets = encode_tokens(self._tokenizer, self._model, text, self.device)
+        return [text[start:end] for start, end in offsets.tolist()], vectors, offsets
 
     def _compute_prototype_embeddings(self):
         """Pre-compute mean embeddings for each entity type prototype."""
@@ -364,72 +317,8 @@ class ModelSecurityFrontend(SpacyFrontend):
         return graph
 
     def _generate_and_store_embeddings(self, text: str, graph: TextPropertyGraph):
-        """
-        Generate contextual embeddings for all text nodes and store them.
-
-        For TOKEN nodes: aligns BERT subwords to spaCy tokens by averaging.
-        For SENTENCE nodes: uses [CLS] embedding of the sentence.
-        For ENTITY/NOUN_PHRASE nodes: uses [CLS] embedding of the span text.
-        """
-        # ── Sentence-level embeddings ──
-        sentences = graph.nodes(NodeType.SENTENCE)
-        if sentences:
-            sent_texts = [s.properties.text for s in sentences]
-            sent_embeddings = self._encode_texts(sent_texts)
-            for sent_node, emb in zip(sentences, sent_embeddings):
-                sent_node.properties.extra["embedding"] = emb.tolist()
-
-        # ── Token-level embeddings (aligned from BERT subwords) ──
-        # Process sentence by sentence for alignment
-        for sent_node in sentences:
-            sent_text = sent_node.properties.text
-            if not sent_text.strip():
-                continue
-
-            try:
-                subword_tokens, subword_embeds, offset_mapping = \
-                    self._encode_tokens(sent_text)
-            except Exception:
-                continue
-
-            # Get spaCy tokens for this sentence
-            sent_children = graph.neighbors(
-                sent_node.id, EdgeType.CONTAINS, direction="out")
-            spacy_tokens = sorted(
-                [(nid, graph.get_node(nid)) for nid, _ in sent_children
-                 if graph.get_node(nid).node_type == NodeType.TOKEN],
-                key=lambda x: x[1].properties.token_idx
-            )
-
-            # Align subword embeddings to spaCy tokens
-            # For each spaCy token, find overlapping subwords and average
-            for _, token_node in spacy_tokens:
-                t_start = token_node.properties.char_start - sent_node.properties.char_start
-                t_end = token_node.properties.char_end - sent_node.properties.char_start
-
-                matching_indices = []
-                for sw_idx, (sw_start, sw_end) in enumerate(offset_mapping):
-                    sw_start, sw_end = int(sw_start), int(sw_end)
-                    if sw_end == 0:  # special tokens
-                        continue
-                    # Check overlap
-                    if sw_start < t_end and sw_end > t_start:
-                        matching_indices.append(sw_idx)
-
-                if matching_indices:
-                    aligned_emb = subword_embeds[matching_indices].mean(dim=0)
-                    token_node.properties.extra["embedding"] = aligned_emb.tolist()
-
-        # ── Entity and noun phrase embeddings ──
-        for node_type in [NodeType.ENTITY, NodeType.NOUN_PHRASE]:
-            nodes = graph.nodes(node_type)
-            if nodes:
-                texts = [n.properties.text for n in nodes if n.properties.text.strip()]
-                valid_nodes = [n for n in nodes if n.properties.text.strip()]
-                if texts:
-                    embeddings = self._encode_texts(texts)
-                    for node, emb in zip(valid_nodes, embeddings):
-                        node.properties.extra["embedding"] = emb.tolist()
+        from tpg.embeddings import embed_graph
+        embed_graph(graph, self._tokenizer, self._model, self.device)
 
     def _classify_sentences(self, graph: TextPropertyGraph):
         """
@@ -488,7 +377,8 @@ class ModelSecurityFrontend(SpacyFrontend):
         seen_texts = set()
         for candidate in candidates:
             cand_text = candidate.properties.text.lower().strip()
-            if cand_text in seen_texts or len(cand_text) < 2:
+            span = (candidate.properties.char_start, candidate.properties.char_end)
+            if span in seen_texts or len(cand_text) < 2:
                 continue
 
             cand_emb = torch.tensor(candidate.properties.extra["embedding"])
@@ -504,7 +394,7 @@ class ModelSecurityFrontend(SpacyFrontend):
             if best_score >= self.similarity_threshold and best_type:
                 # Map domain_type to entity_type label
                 entity_type_label = self._domain_to_entity_label(best_type)
-                seen_texts.add(cand_text)
+                seen_texts.add(span)
 
                 # Create security entity node
                 sent_idx = candidate.properties.sent_idx
@@ -544,55 +434,10 @@ class ModelSecurityFrontend(SpacyFrontend):
         return mapping.get(domain_type, domain_type.upper())
 
     def _create_security_edges(self, graph: TextPropertyGraph):
-        """
-        Create security-domain relationship edges.
-
-        Same logic as SecurityFrontend but operates on model-extracted entities.
-        """
-        entities = [e for e in graph.nodes(NodeType.ENTITY)
-                    if e.properties.source == "model_security_frontend"]
-
-        by_type: Dict[str, List] = {}
-        for ent in entities:
-            dtype = ent.properties.domain_type
-            if dtype:
-                by_type.setdefault(dtype, []).append(ent)
-
-        # CVE → SOFTWARE (AFFECTS)
-        for cve in by_type.get("vulnerability_id", []):
-            for sw in by_type.get("software_product", []):
-                graph.add_edge(cve.id, sw.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="AFFECTS"))
-
-        # CVE → CWE (CLASSIFIED_AS)
-        for cve in by_type.get("vulnerability_id", []):
-            for cwe in by_type.get("weakness_class", []):
-                graph.add_edge(cve.id, cwe.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="CLASSIFIED_AS"))
-
-        # SOFTWARE → VERSION (HAS_VERSION)
-        for sw in by_type.get("software_product", []):
-            for ver in by_type.get("software_version", []):
-                graph.add_edge(sw.id, ver.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="HAS_VERSION"))
-
-        # ATTACK_VECTOR → IMPACT (CAUSES)
-        for av in by_type.get("attack_vector", []):
-            for impact in by_type.get("impact", []):
-                graph.add_edge(av.id, impact.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="CAUSES"))
-
-        # VULN_TYPE → CODE_ELEMENT (USES_FUNCTION)
-        for vt in by_type.get("vuln_type", []):
-            for ce in by_type.get("code_construct", []):
-                graph.add_edge(vt.id, ce.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="USES_FUNCTION"))
-
-        # ATTACK_VECTOR → SOFTWARE (THREATENS)
-        for av in by_type.get("attack_vector", []):
-            for sw in by_type.get("software_product", []):
-                graph.add_edge(av.id, sw.id, EdgeType.ENTITY_REL,
-                               EdgeProperties(entity_rel_type="THREATENS"))
+        from tpg.contracts import attach_provenance
+        from tpg.passes.security_relations import emit_security_relations
+        attach_provenance(graph)
+        emit_security_relations(graph)
 
     def get_embedding_stats(self, graph: TextPropertyGraph) -> Dict[str, Any]:
         """Return statistics about stored embeddings for debugging."""

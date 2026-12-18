@@ -75,6 +75,8 @@ class CoreferencePass(BasePass):
     _ORG_ENTITY_TYPES = {"ORG", "NORP", "GPE"}
 
     def run(self, graph: TextPropertyGraph) -> TextPropertyGraph:
+        if self.name in graph.passes_applied:
+            return graph
         entities = graph.nodes(NodeType.ENTITY)
         tokens = graph.nodes(NodeType.TOKEN)
 
@@ -101,7 +103,8 @@ class CoreferencePass(BasePass):
             cluster_id = entity_text_to_cluster[key]
             for i in range(1, len(occurrences)):
                 graph.add_edge(occurrences[i - 1].id, occurrences[i].id, EdgeType.COREF,
-                               EdgeProperties(coref_cluster=cluster_id))
+                               EdgeProperties(coref_cluster=cluster_id,
+                                              extra={"method": "repeated_surface", "status": "candidate"}))
 
         # Pronoun resolution: link pronouns to most recent compatible entity
         sorted_tokens = sorted(tokens, key=lambda t: (t.properties.sent_idx, t.properties.token_idx))
@@ -123,6 +126,9 @@ class CoreferencePass(BasePass):
                 if antecedent is not None:
                     mention_id = graph.add_node(NodeType.MENTION, NodeProperties(
                         text=token.properties.text,
+                        char_start=token.properties.char_start,
+                        char_end=token.properties.char_end,
+                        para_idx=token.properties.para_idx,
                         sent_idx=token.properties.sent_idx,
                         token_idx=token.properties.token_idx,
                         source="coreference_pass",
@@ -131,31 +137,25 @@ class CoreferencePass(BasePass):
                     cluster_id = entity_text_to_cluster.get(
                         antecedent.properties.text.lower().strip(), 0)
                     graph.add_edge(mention_id, antecedent.id, EdgeType.COREF,
-                                   EdgeProperties(coref_cluster=cluster_id))
+                                   EdgeProperties(coref_cluster=cluster_id,
+                                                  extra={"method": "unambiguous_type_heuristic", "status": "candidate"}))
 
         graph.mark_pass(self.name)
         return graph
 
     def _find_antecedent(self, pronoun: str, seen_entities: List) -> Optional:
         """Find the most recent compatible entity for a pronoun."""
-        if pronoun in self._DEMONSTRATIVE_PRONOUNS or pronoun in self._RELATIVE_PRONOUNS:
-            return seen_entities[-1]
         if pronoun in self._MALE_PRONOUNS or pronoun in self._FEMALE_PRONOUNS:
-            for ent in reversed(seen_entities):
-                if ent.properties.entity_type in self._PERSON_ENTITY_TYPES:
-                    return ent
-            return seen_entities[-1]
-        if pronoun in self._NEUTRAL_PRONOUNS:
-            for ent in reversed(seen_entities):
-                if ent.properties.entity_type not in self._PERSON_ENTITY_TYPES:
-                    return ent
-            return seen_entities[-1]
-        if pronoun in self._PLURAL_PRONOUNS:
-            for ent in reversed(seen_entities):
-                if ent.properties.entity_type in self._ORG_ENTITY_TYPES:
-                    return ent
-            return seen_entities[-1]
-        return seen_entities[-1]
+            candidates = [e for e in seen_entities if e.properties.entity_type in self._PERSON_ENTITY_TYPES]
+        elif pronoun in self._NEUTRAL_PRONOUNS:
+            candidates = [e for e in seen_entities if e.properties.entity_type not in self._PERSON_ENTITY_TYPES]
+        elif pronoun in self._PLURAL_PRONOUNS:
+            candidates = [e for e in seen_entities if e.properties.entity_type in self._ORG_ENTITY_TYPES]
+        else:
+            candidates = list(seen_entities)
+        # No gender or discourse model is available: abstain on ambiguity.
+        identities = {e.properties.text.casefold(): e for e in candidates}
+        return next(iter(identities.values())) if len(identities) == 1 else None
 
 
 class DiscoursePass(BasePass):
@@ -211,6 +211,8 @@ class DiscoursePass(BasePass):
     }
 
     def run(self, graph: TextPropertyGraph) -> TextPropertyGraph:
+        if self.name in graph.passes_applied:
+            return graph
         sentences = graph.nodes(NodeType.SENTENCE)
         sorted_sents = sorted(sentences, key=lambda s: s.properties.sent_idx)
 
@@ -222,8 +224,8 @@ class DiscoursePass(BasePass):
             matched = False
             for marker in sorted(self.MARKERS.keys(), key=len, reverse=True):
                 label = self.MARKERS[marker]
-                if (text_lower.startswith(marker) or
-                        text_lower.startswith(marker + ",") or
+                if ((text_lower.startswith(marker) and
+                     (len(text_lower) == len(marker) or not text_lower[len(marker)].isalnum())) or
                         (", " + marker + " ") in text_lower or
                         (", " + marker + ",") in text_lower):
 
@@ -267,36 +269,12 @@ class EntityRelationPass(BasePass):
     name = "entity_relation_pass"
 
     def run(self, graph: TextPropertyGraph) -> TextPropertyGraph:
-        entities = graph.nodes(NodeType.ENTITY)
-        predicates = graph.nodes(NodeType.PREDICATE)
-
-        pred_by_sent: Dict[int, List] = defaultdict(list)
-        for pred in predicates:
-            pred_by_sent[pred.properties.sent_idx].append(pred)
-
-        ent_by_sent: Dict[int, List] = defaultdict(list)
-        for ent in entities:
-            ent_by_sent[ent.properties.sent_idx].append(ent)
-
-        for sidx, ents in ent_by_sent.items():
-            sent_preds = pred_by_sent.get(sidx, [])
-            for i in range(len(ents)):
-                for j in range(i + 1, len(ents)):
-                    e1, e2 = ents[i], ents[j]
-                    rel_type = "co-occurs"
-                    if sent_preds:
-                        e1_mid = (e1.properties.char_start + e1.properties.char_end) / 2
-                        e2_mid = (e2.properties.char_start + e2.properties.char_end) / 2
-                        mid = (e1_mid + e2_mid) / 2
-                        closest_pred = min(sent_preds,
-                                           key=lambda p: abs(
-                                               ((p.properties.char_start + p.properties.char_end) / 2)
-                                               - mid))
-                        rel_type = closest_pred.properties.lemma or closest_pred.properties.text
-
-                    graph.add_edge(e1.id, e2.id, EdgeType.ENTITY_REL,
-                                   EdgeProperties(entity_rel_type=rel_type))
-
+        if self.name in graph.passes_applied:
+            return graph
+        from tpg.contracts import assertion_pairs
+        for source, target, lemma, evidence in assertion_pairs(graph):
+            graph.add_edge(source.id, target.id, EdgeType.ENTITY_REL,
+                           EdgeProperties(entity_rel_type=lemma, extra=evidence))
         graph.mark_pass(self.name)
         return graph
 
@@ -312,6 +290,8 @@ class TopicPass(BasePass):
     name = "topic_pass"
 
     def run(self, graph: TextPropertyGraph) -> TextPropertyGraph:
+        if self.name in graph.passes_applied:
+            return graph
         tokens = graph.nodes(NodeType.TOKEN)
         sentences = graph.nodes(NodeType.SENTENCE)
 

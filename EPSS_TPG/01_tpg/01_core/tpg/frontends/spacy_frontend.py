@@ -152,7 +152,7 @@ class SpacyFrontend(BaseFrontend):
 
         # ═══ Step 1: DOCUMENT root (Joern: METHOD node) ═══
         doc_nid = graph.add_node(NodeType.DOCUMENT, NodeProperties(
-            text=text[:200], source="spacy_frontend"))
+            text=text[:200], char_start=0, char_end=len(text), source="spacy_frontend"))
 
         all_sent_ids: List[int] = []
         all_para_ids: List[int] = []
@@ -164,14 +164,17 @@ class SpacyFrontend(BaseFrontend):
 
             # ═══ Step 2: PARAGRAPH node (Joern: BLOCK node) ═══
             para_nid = graph.add_node(NodeType.PARAGRAPH, NodeProperties(
-                text=para_text[:100], para_idx=para_idx, source="spacy_frontend"))
+                text=para_text[:100], para_idx=para_idx, char_start=para_offset,
+                char_end=para_offset + len(para_text), source="spacy_frontend"))
             graph.add_edge(doc_nid, para_nid, EdgeType.CONTAINS)
             all_para_ids.append(para_nid)
 
             doc = self.nlp(para_text)
             para_token_map: Dict[int, int] = {}
+            sentences = list(doc.sents)
+            noun_chunks = self._index_noun_chunks(doc, sentences) if self._has_parser else {}
 
-            for sent in doc.sents:
+            for sent in sentences:
 
                 # ═══ Step 3a: SENTENCE node (Joern: METHOD_BLOCK) ═══
                 # char_start tracks the start of the *stripped* text so BERT
@@ -278,7 +281,7 @@ class SpacyFrontend(BaseFrontend):
                 # ═══ Step 3f: NOUN_PHRASE nodes (Joern: FIELD_IDENTIFIER) ═══
                 if self._has_parser:
                     try:
-                        for chunk in sent.noun_chunks:
+                        for chunk in noun_chunks.get((sent.start, sent.end), ()):
                             npnid = graph.add_node(NodeType.NOUN_PHRASE, NodeProperties(
                                 text=chunk.text,
                                 para_idx=para_idx,
@@ -361,6 +364,23 @@ class SpacyFrontend(BaseFrontend):
         graph.metadata["source_text"] = text
         graph.metadata["has_parser"] = self._has_parser
         return graph
+
+    @staticmethod
+    def _index_noun_chunks(doc, sentences):
+        # spaCy Span.noun_chunks filters Doc.noun_chunks, re-enumerating the
+        # entire paragraph for each sentence. Preserve that exact filtering.
+        from tpg.span_index import SpanIndex
+        index = SpanIndex(sentences, lambda s: (s.start, s.end))
+        result = {}
+        try:
+            for chunk in doc.noun_chunks:
+                for sent in index.containing(chunk.start, chunk.end):
+                    result.setdefault((sent.start, sent.end), []).append(chunk)
+        except ValueError:
+            # The original per-sentence loop retained chunks yielded before a
+            # ValueError; keep the same partial prefix, without retrying scans.
+            pass
+        return result
 
     def _is_content_verb(self, token) -> bool:
         """Determine if a token is a content verb (not auxiliary)."""

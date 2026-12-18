@@ -109,11 +109,7 @@ class HybridSecurityFrontend(SecurityFrontend):
         if self._use_model:
             self._init_model(device)
         elif use_model and not _MODEL_AVAILABLE:
-            warnings.warn(
-                "[TPG] torch/transformers not installed. "
-                "HybridSecurityFrontend running in rule-only mode.\n"
-                "Install with: pip install torch transformers"
-            )
+            raise ImportError("HybridSecurityFrontend requires torch and transformers; choose use_model=False explicitly for rule-only extraction")
 
     def _init_model(self, device: Optional[str]):
         """Initialize the transformer model."""
@@ -144,17 +140,11 @@ class HybridSecurityFrontend(SecurityFrontend):
             print(f"[TPG] Hybrid model loaded on {self._device} "
                   f"(dim={self._model.config.hidden_size})")
         except Exception as e:
-            warnings.warn(f"Failed to load '{model_name}': {e}")
-            try:
-                self._tokenizer = AutoTokenizer.from_pretrained(self.FALLBACK_MODEL)
-                self._model = AutoModel.from_pretrained(self.FALLBACK_MODEL)
-                self._model.to(self._device)
-                self._model.eval()
-                self.transformer_model_name = self.FALLBACK_MODEL
-            except Exception:
-                warnings.warn("[TPG] No transformer model available. Rule-only mode.")
-                self._use_model = False
-                return
+            raise RuntimeError(
+                f"Could not load requested transformer '{model_name}'. "
+                "Install/cache that model, or explicitly choose a rule-only pipeline. "
+                "A different model will not be substituted."
+            ) from e
 
         self._compute_prototypes()
         self._compute_categories()
@@ -166,20 +156,8 @@ class HybridSecurityFrontend(SecurityFrontend):
         return 0
 
     def _encode_texts(self, texts: List[str]) -> 'torch.Tensor':
-        """Encode texts into [CLS] embeddings."""
-        import torch
-        all_embs = []
-        batch_size = 16
-        for i in range(0, len(texts), batch_size):
-            batch = texts[i:i + batch_size]
-            inputs = self._tokenizer(
-                batch, padding=True, truncation=True,
-                max_length=128, return_tensors="pt"
-            ).to(self._device)
-            with torch.no_grad():
-                outputs = self._model(**inputs)
-            all_embs.append(outputs.last_hidden_state[:, 0, :].cpu())
-        return torch.cat(all_embs, dim=0)
+        from tpg.embeddings import encode_texts
+        return encode_texts(self._tokenizer, self._model, texts, self._device)
 
     def _cosine_similarity(self, a, b) -> float:
         a_norm = a / (a.norm() + 1e-8)
@@ -235,66 +213,8 @@ class HybridSecurityFrontend(SecurityFrontend):
         return graph
 
     def _generate_embeddings(self, text: str, graph: TextPropertyGraph):
-        """Generate and store embeddings for sentences, tokens, entities."""
-        import torch
-
-        # Sentence embeddings
-        sentences = graph.nodes(NodeType.SENTENCE)
-        if sentences:
-            sent_texts = [s.properties.text for s in sentences]
-            sent_embs = self._encode_texts(sent_texts)
-            for sent_node, emb in zip(sentences, sent_embs):
-                sent_node.properties.extra["embedding"] = emb.tolist()
-
-        # Token embeddings (per sentence, aligned)
-        for sent_node in sentences:
-            sent_text = sent_node.properties.text
-            if not sent_text.strip():
-                continue
-
-            try:
-                inputs = self._tokenizer(
-                    sent_text, return_tensors="pt", truncation=True,
-                    max_length=512, return_offsets_mapping=True
-                ).to(self._device)
-                offset_mapping = inputs.pop("offset_mapping").cpu()[0]
-                with torch.no_grad():
-                    outputs = self._model(**inputs)
-                subword_embeds = outputs.last_hidden_state[0].cpu()
-            except Exception:
-                continue
-
-            sent_children = graph.neighbors(
-                sent_node.id, EdgeType.CONTAINS, direction="out")
-            spacy_tokens = sorted(
-                [(nid, graph.get_node(nid)) for nid, _ in sent_children
-                 if graph.get_node(nid).node_type == NodeType.TOKEN],
-                key=lambda x: x[1].properties.token_idx
-            )
-
-            for _, token_node in spacy_tokens:
-                t_start = token_node.properties.char_start - sent_node.properties.char_start
-                t_end = token_node.properties.char_end - sent_node.properties.char_start
-                matching = []
-                for sw_idx, (sw_s, sw_e) in enumerate(offset_mapping):
-                    sw_s, sw_e = int(sw_s), int(sw_e)
-                    if sw_e == 0:
-                        continue
-                    if sw_s < t_end and sw_e > t_start:
-                        matching.append(sw_idx)
-                if matching:
-                    aligned = subword_embeds[matching].mean(dim=0)
-                    token_node.properties.extra["embedding"] = aligned.tolist()
-
-        # Entity/noun-phrase embeddings
-        for ntype in [NodeType.ENTITY, NodeType.NOUN_PHRASE]:
-            nodes = [n for n in graph.nodes(ntype) if n.properties.text.strip()]
-            if nodes:
-                texts = [n.properties.text for n in nodes]
-                embs = self._encode_texts(texts)
-                for node, emb in zip(nodes, embs):
-                    if "embedding" not in node.properties.extra:
-                        node.properties.extra["embedding"] = emb.tolist()
+        from tpg.embeddings import embed_graph
+        embed_graph(graph, self._tokenizer, self._model, self._device)
 
     def _classify_sentences(self, graph: TextPropertyGraph):
         """Zero-shot sentence classification."""
@@ -322,7 +242,7 @@ class HybridSecurityFrontend(SecurityFrontend):
         # Also check existing rule-based entities to avoid duplicates
         for ent in graph.nodes(NodeType.ENTITY):
             if ent.properties.source == "security_frontend":
-                seen_texts.add(ent.properties.text.lower().strip())
+                seen_texts.add((ent.properties.char_start, ent.properties.char_end))
 
         # Check noun phrases and spaCy entities for model classification
         candidates = []
@@ -336,7 +256,8 @@ class HybridSecurityFrontend(SecurityFrontend):
 
         for candidate in candidates:
             cand_text = candidate.properties.text.lower().strip()
-            if cand_text in seen_texts or len(cand_text) < 2:
+            span = (candidate.properties.char_start, candidate.properties.char_end)
+            if span in seen_texts or len(cand_text) < 2:
                 continue
 
             cand_emb = torch.tensor(candidate.properties.extra["embedding"])
@@ -349,7 +270,7 @@ class HybridSecurityFrontend(SecurityFrontend):
                     best_type = etype
 
             if best_score >= self.similarity_threshold and best_type:
-                seen_texts.add(cand_text)
+                seen_texts.add(span)
                 model_entities.append({
                     "text": candidate.properties.text,
                     "entity_type": best_type,
@@ -429,56 +350,10 @@ class HybridSecurityFrontend(SecurityFrontend):
         return mapping.get(domain_type, domain_type.upper())
 
     def _create_merged_security_edges(self, graph: TextPropertyGraph):
-        """
-        Create edges using BOTH rule-based and model-based entities.
-        The base SecurityFrontend already created edges for rule entities;
-        this adds edges involving model entities.
-        """
-        # Only process model-extracted entities (rule edges already exist)
-        model_entities = [e for e in graph.nodes(NodeType.ENTITY)
-                          if e.properties.source == "model_security_frontend"]
-        all_entities = graph.nodes(NodeType.ENTITY)
-
-        by_type: Dict[str, List] = {}
-        for ent in all_entities:
-            dtype = ent.properties.domain_type
-            if dtype:
-                by_type.setdefault(dtype, []).append(ent)
-
-        # Create edges for model entities connecting to rule entities
-        for ment in model_entities:
-            m_dtype = ment.properties.domain_type
-
-            if m_dtype == "software_product":
-                for ver in by_type.get("software_version", []):
-                    graph.add_edge(ment.id, ver.id, EdgeType.ENTITY_REL,
-                                   EdgeProperties(entity_rel_type="HAS_VERSION"))
-                for cve in by_type.get("vulnerability_id", []):
-                    graph.add_edge(cve.id, ment.id, EdgeType.ENTITY_REL,
-                                   EdgeProperties(entity_rel_type="AFFECTS"))
-
-            elif m_dtype == "attack_vector":
-                for impact in by_type.get("impact", []):
-                    graph.add_edge(ment.id, impact.id, EdgeType.ENTITY_REL,
-                                   EdgeProperties(entity_rel_type="CAUSES"))
-                for sw in by_type.get("software_product", []):
-                    graph.add_edge(ment.id, sw.id, EdgeType.ENTITY_REL,
-                                   EdgeProperties(entity_rel_type="THREATENS"))
-
-            elif m_dtype == "impact":
-                for av in by_type.get("attack_vector", []):
-                    graph.add_edge(av.id, ment.id, EdgeType.ENTITY_REL,
-                                   EdgeProperties(entity_rel_type="CAUSES"))
-
-            elif m_dtype == "vuln_type":
-                for ce in by_type.get("code_construct", []):
-                    graph.add_edge(ment.id, ce.id, EdgeType.ENTITY_REL,
-                                   EdgeProperties(entity_rel_type="USES_FUNCTION"))
-
-            elif m_dtype == "remediation":
-                for cve in by_type.get("vulnerability_id", []):
-                    graph.add_edge(cve.id, ment.id, EdgeType.ENTITY_REL,
-                                   EdgeProperties(entity_rel_type="MITIGATED_BY"))
+        from tpg.contracts import attach_provenance
+        from tpg.passes.security_relations import emit_security_relations
+        attach_provenance(graph)
+        emit_security_relations(graph)
 
     def get_comparison_stats(self, graph: TextPropertyGraph) -> Dict[str, Any]:
         """
