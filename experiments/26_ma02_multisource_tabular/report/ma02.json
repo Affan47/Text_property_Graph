@@ -1,0 +1,1386 @@
+{
+ "groups": {
+  "CVSS metric one-hot": 38,
+  "CVSS version one-hot": 4,
+  "CVSS score": 2,
+  "reference-link counts": 6,
+  "flags": 3
+ },
+ "B_vec_prefix": [
+  {
+   "raw CVSS vector version": "CVSS:3.1",
+   "train": 0.9749,
+   "validation": 0.9629,
+   "test": 0.9324
+  },
+  {
+   "raw CVSS vector version": "CVSS:3.0",
+   "train": 0.022,
+   "validation": 0.0245,
+   "test": 0.0061
+  },
+  {
+   "raw CVSS vector version": "none",
+   "train": 0.0031,
+   "validation": 0.0127,
+   "test": 0.0614
+  }
+ ],
+ "B_source": [
+  {
+   "CVSS scorer": "nvd@nist.gov",
+   "train": 0.6528,
+   "validation": 0.2473,
+   "test": 0.3702
+  },
+  {
+   "CVSS scorer": "CNA",
+   "train": 0.3441,
+   "validation": 0.74,
+   "test": 0.5684
+  },
+  {
+   "CVSS scorer": "none",
+   "train": 0.0031,
+   "validation": 0.0127,
+   "test": 0.0614
+  }
+ ],
+ "B_status": [
+  {
+   "NVD status": "Modified",
+   "train": 0.5727,
+   "validation": 0.1168,
+   "test": 0.0614
+  },
+  {
+   "NVD status": "Analyzed",
+   "train": 0.2706,
+   "validation": 0.5172,
+   "test": 0.6068
+  },
+  {
+   "NVD status": "Deferred",
+   "train": 0.1567,
+   "validation": 0.3659,
+   "test": 0.3318
+  }
+ ],
+ "B_issue": [
+  {
+   "encoder outcome": "ok",
+   "train": 0.9969,
+   "validation": 0.9873,
+   "test": 0.9386
+  },
+  {
+   "encoder outcome": "missing_vector",
+   "train": 0.0031,
+   "validation": 0.0127,
+   "test": 0.0614
+  }
+ ],
+ "B_enc_version": [
+  {
+   "encoded version column": "3.1",
+   "train": 0.9749,
+   "validation": 0.9629,
+   "test": 0.9324
+  },
+  {
+   "encoded version column": "3.0",
+   "train": 0.022,
+   "validation": 0.0245,
+   "test": 0.0061
+  },
+  {
+   "encoded version column": "MISSING",
+   "train": 0.0031,
+   "validation": 0.0127,
+   "test": 0.0614
+  }
+ ],
+ "B_encoded": {
+  "train": 0.9968578161822467,
+  "validation": 0.9873188405797102,
+  "test": 0.9385560675883257
+ },
+ "C": [
+  {
+   "metric": "AV",
+   "train": "A 2%, L 21%, MISSING 0%, N 76%, P 1%",
+   "validation": "A 5%, L 9%, MISSING 1%, N 84%, P 1%",
+   "test": "A 2%, L 13%, MISSING 6%, N 79%, P 0%",
+   "tv_train_val": 0.12030000000000002,
+   "tv_train_test": 0.08820000000000003,
+   "tv_encoded_train_test": 0.07928714311693039
+  },
+  {
+   "metric": "AC",
+   "train": "H 6%, L 93%, MISSING 0%",
+   "validation": "H 7%, L 92%, MISSING 1%",
+   "test": "H 7%, L 87%, MISSING 6%",
+   "tv_train_val": 0.015800000000000022,
+   "tv_train_test": 0.061450000000000005,
+   "tv_encoded_train_test": 0.007395283991028706
+  },
+  {
+   "metric": "PR",
+   "train": "H 7%, L 32%, MISSING 0%, N 60%",
+   "validation": "H 5%, L 31%, MISSING 1%, N 62%",
+   "test": "H 7%, L 24%, MISSING 6%, N 63%",
+   "tv_train_val": 0.027800000000000012,
+   "tv_train_test": 0.08710000000000004,
+   "tv_encoded_train_test": 0.07143723101169912
+  },
+  {
+   "metric": "UI",
+   "train": "MISSING 0%, N 76%, R 24%",
+   "validation": "MISSING 1%, N 83%, R 16%",
+   "test": "MISSING 6%, N 82%, R 12%",
+   "tv_train_val": 0.07750000000000004,
+   "tv_train_test": 0.11670000000000003,
+   "tv_encoded_train_test": 0.10941383281808814
+  },
+  {
+   "metric": "S",
+   "train": "C 18%, MISSING 0%, U 81%",
+   "validation": "C 21%, MISSING 1%, U 78%",
+   "test": "C 15%, MISSING 6%, U 79%",
+   "tv_train_val": 0.0393,
+   "tv_train_test": 0.05825,
+   "tv_encoded_train_test": 0.02079165908953147
+  },
+  {
+   "metric": "C",
+   "train": "H 75%, L 12%, MISSING 0%, N 13%",
+   "validation": "H 83%, L 7%, MISSING 1%, N 9%",
+   "test": "H 74%, L 9%, MISSING 6%, N 11%",
+   "tv_train_val": 0.09244999999999998,
+   "tv_train_test": 0.058299999999999984,
+   "tv_encoded_train_test": 0.04391707583196946
+  },
+  {
+   "metric": "I",
+   "train": "H 68%, L 11%, MISSING 0%, N 20%",
+   "validation": "H 77%, L 7%, MISSING 1%, N 15%",
+   "test": "H 68%, L 10%, MISSING 6%, N 16%",
+   "tv_train_val": 0.0962,
+   "tv_train_test": 0.058300000000000005,
+   "tv_encoded_train_test": 0.03630963205431289
+  },
+  {
+   "metric": "A",
+   "train": "H 71%, L 3%, MISSING 0%, N 25%",
+   "validation": "H 72%, L 8%, MISSING 1%, N 19%",
+   "test": "H 69%, L 5%, MISSING 6%, N 20%",
+   "tv_train_val": 0.06529999999999998,
+   "tv_train_test": 0.07715000000000002,
+   "tv_encoded_train_test": 0.042280414620840145
+  }
+ ],
+ "D": [
+  {
+   "role": "train",
+   "cves": 2546.0,
+   "score_observed": 0.9968578161822467,
+   "median": 8.1,
+   "ge7": 0.7584712371946415,
+   "ge9": 0.28289992119779356,
+   "raw_score_any": 0.9968578161822467
+  },
+  {
+   "role": "validation",
+   "cves": 1104.0,
+   "score_observed": 0.9873188405797102,
+   "median": 8.8,
+   "ge7": 0.8871559633027523,
+   "ge9": 0.3761467889908257,
+   "raw_score_any": 0.9873188405797102
+  },
+  {
+   "role": "test",
+   "cves": 651.0,
+   "score_observed": 0.9385560675883257,
+   "median": 8.8,
+   "ge7": 0.8461538461538461,
+   "ge9": 0.42716857610474634,
+   "raw_score_any": 0.9385560675883257
+  }
+ ],
+ "D_severity": [
+  {
+   "raw severity": "HIGH",
+   "train": 0.4741,
+   "validation": 0.5045,
+   "test": 0.3932
+  },
+  {
+   "raw severity": "CRITICAL",
+   "train": 0.282,
+   "validation": 0.3714,
+   "test": 0.4009
+  },
+  {
+   "raw severity": "MEDIUM",
+   "train": 0.2329,
+   "validation": 0.106,
+   "test": 0.1306
+  },
+  {
+   "raw severity": "LOW",
+   "train": 0.0079,
+   "validation": 0.0054,
+   "test": 0.0138
+  },
+  {
+   "raw severity": "None",
+   "train": 0.0031,
+   "validation": 0.0127,
+   "test": 0.0614
+  }
+ ],
+ "E": [
+  {
+   "role": "train",
+   "all_median": 2.0,
+   "all_mean": 2.692458758837392,
+   "all60_median": 1.0,
+   "all60_mean": 2.1398271798900237,
+   "github_share": 0.23762765121759624,
+   "github60_share": 0.2321288295365279,
+   "nongh_mean": 2.2572663000785544,
+   "nongh60_mean": 1.7215239591516103,
+   "urls_after60": 0.20525164113785557,
+   "urls_undated": 0.0,
+   "cves_changed": 0.28436763550667715,
+   "nref_equals_all": 0.41673212882953653
+  },
+  {
+   "role": "validation",
+   "all_median": 1.0,
+   "all_mean": 2.363224637681159,
+   "all60_median": 1.0,
+   "all60_mean": 2.0434782608695654,
+   "github_share": 0.24456521739130435,
+   "github60_share": 0.23822463768115942,
+   "nongh_mean": 1.923913043478261,
+   "nongh60_mean": 1.6204710144927537,
+   "urls_after60": 0.13530088156381756,
+   "urls_undated": 0.0,
+   "cves_changed": 0.1403985507246377,
+   "nref_equals_all": 0.9320652173913043
+  },
+  {
+   "role": "test",
+   "all_median": 2.0,
+   "all_mean": 2.761904761904762,
+   "all60_median": 2.0,
+   "all60_mean": 2.600614439324117,
+   "github_share": 0.391705069124424,
+   "github60_share": 0.38863287250384027,
+   "nongh_mean": 2.219662058371736,
+   "nongh60_mean": 2.067588325652842,
+   "urls_after60": 0.05839822024471635,
+   "urls_undated": 0.0,
+   "cves_changed": 0.09523809523809523,
+   "nref_equals_all": 0.8294930875576036
+  }
+ ],
+ "F": [
+  {
+   "feature": "CVSS score (encoded)",
+   "high_train": 0.691476174336572,
+   "high_validation": 0.4894971537001898,
+   "high_test": 0.5612244897959183,
+   "kev60_train": 0.6223939265482292,
+   "kev60_validation": 0.41824160943998445,
+   "kev60_test": 0.49799357945425365
+  },
+  {
+   "feature": "raw severity CRITICAL",
+   "high_train": 0.6748794908488362,
+   "high_validation": 0.5149905123339659,
+   "high_test": 0.538888888888889,
+   "kev60_train": 0.604648711386362,
+   "kev60_validation": 0.4658574330206017,
+   "kev60_test": 0.4771268057784912
+  },
+  {
+   "feature": "AV=N",
+   "high_train": 0.5739970123772941,
+   "high_validation": 0.5201707779886149,
+   "high_test": 0.5587301587301587,
+   "kev60_train": 0.5105523730938288,
+   "kev60_validation": 0.42276815939646,
+   "kev60_test": 0.5158507223113965
+  },
+  {
+   "feature": "PR=N",
+   "high_train": 0.6408670382365494,
+   "high_validation": 0.5616508538899431,
+   "high_test": 0.5666666666666667,
+   "kev60_train": 0.5895625582307377,
+   "kev60_validation": 0.5588161330883064,
+   "kev60_test": 0.5052166934189406
+  },
+  {
+   "feature": "UI=N",
+   "high_train": 0.5760682634129195,
+   "high_validation": 0.5287096774193548,
+   "high_test": 0.5460317460317461,
+   "kev60_train": 0.529986421328715,
+   "kev60_validation": 0.48468904149337455,
+   "kev60_test": 0.521669341894061
+  },
+  {
+   "feature": "C=H",
+   "high_train": 0.586069895307675,
+   "high_validation": 0.5058633776091082,
+   "high_test": 0.6079365079365079,
+   "kev60_train": 0.5909623628248171,
+   "kev60_validation": 0.5468613985878712,
+   "kev60_test": 0.5780497592295346
+  },
+  {
+   "feature": "vector encodable",
+   "high_train": 0.5016570008285004,
+   "high_validation": 0.4961669829222011,
+   "high_test": 0.5071428571428571,
+   "kev60_train": 0.5016956337431115,
+   "kev60_validation": 0.5066350710900474,
+   "kev60_test": 0.5134430176565008
+  },
+  {
+   "feature": "CNA-scored",
+   "high_train": 0.35451344430217674,
+   "high_validation": 0.3742884250474383,
+   "high_test": 0.4277777777777778,
+   "kev60_train": 0.4066721374279413,
+   "kev60_validation": 0.3904246058613019,
+   "kev60_test": 0.40830658105939
+  },
+  {
+   "feature": "links as collected",
+   "high_train": 0.8273392583665989,
+   "high_validation": 0.7590796963946869,
+   "high_test": 0.5748299319727891,
+   "kev60_train": 0.8004785404855225,
+   "kev60_validation": 0.7453041880259212,
+   "kev60_test": 0.5567243751433157
+  },
+  {
+   "feature": "links by Day 60",
+   "high_train": 0.7066072908036454,
+   "high_validation": 0.6683586337760912,
+   "high_test": 0.4885865457294028,
+   "kev60_train": 0.6457100239610277,
+   "kev60_validation": 0.6060644162878421,
+   "kev60_test": 0.4410685622563632
+  },
+  {
+   "feature": "non-GitHub links as collected",
+   "high_train": 0.8503066079184555,
+   "high_validation": 0.6873434535104365,
+   "high_test": 0.6348828420256991,
+   "kev60_train": 0.8324552912613656,
+   "kev60_validation": 0.7463197601315408,
+   "kev60_test": 0.6406214171061684
+  },
+  {
+   "feature": "non-GitHub links by Day 60",
+   "high_train": 0.7445912103637871,
+   "high_validation": 0.5858159392789375,
+   "high_test": 0.5403250188964475,
+   "kev60_train": 0.6999181652698846,
+   "kev60_validation": 0.6116935873875616,
+   "kev60_test": 0.5217839944966751
+  },
+  {
+   "feature": "GitHub link present",
+   "high_train": 0.4825544174135723,
+   "high_validation": 0.6128273244781783,
+   "high_test": 0.3468253968253968,
+   "kev60_train": 0.44679722441984615,
+   "kev60_validation": 0.500174098075249,
+   "kev60_test": 0.3140048154093098
+  },
+  {
+   "feature": "GitHub link by Day 60",
+   "high_train": 0.48145916497200675,
+   "high_validation": 0.605673624288425,
+   "high_test": 0.3484126984126985,
+   "kev60_train": 0.44687883246095844,
+   "kev60_validation": 0.4821356030563884,
+   "kev60_test": 0.31560995184590696
+  }
+ ],
+ "F_rates": [
+  {
+   "role": "test",
+   "issue": "missing_vector",
+   "n": 40,
+   "high": 0.025,
+   "kev60": 0.025
+  },
+  {
+   "role": "test",
+   "issue": "ok",
+   "n": 611,
+   "high": 0.03273322422258593,
+   "kev60": 0.044189852700491
+  },
+  {
+   "role": "train",
+   "issue": "missing_vector",
+   "n": 8,
+   "high": 0.0,
+   "kev60": 0.0
+  },
+  {
+   "role": "train",
+   "issue": "ok",
+   "n": 2538,
+   "high": 0.05200945626477541,
+   "kev60": 0.07368006304176516
+  },
+  {
+   "role": "validation",
+   "issue": "missing_vector",
+   "n": 14,
+   "high": 0.07142857142857142,
+   "kev60": 0.0
+  },
+  {
+   "role": "validation",
+   "issue": "ok",
+   "n": 1090,
+   "high": 0.044954128440366975,
+   "kev60": 0.044954128440366975
+  }
+ ],
+ "G": [
+  {
+   "model": "logistic high",
+   "matrix": "X (as collected)",
+   "columns": "all 53",
+   "AUROC_validation": 0.6909297912713472,
+   "AUROC_test": 0.7398337112622826,
+   "AP_validation": 0.13446302993021214,
+   "AP_test": 0.0973447322456914,
+   "base_rate_test": 0.03225806451612903,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "logistic kev60",
+   "matrix": "X (as collected)",
+   "columns": "all 53",
+   "AUROC_validation": 0.7388722313569978,
+   "AUROC_test": 0.7248050905755561,
+   "AP_validation": 0.10637833009957655,
+   "AP_test": 0.09739235288807654,
+   "base_rate_test": 0.043010752688172046,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "ridge y60 RMSE",
+   "matrix": "X (as collected)",
+   "columns": "all 53",
+   "AUROC_validation": NaN,
+   "AUROC_test": NaN,
+   "AP_validation": NaN,
+   "AP_test": NaN,
+   "base_rate_test": NaN,
+   "RMSE_validation": 0.11046829670281208,
+   "RMSE_test": 0.0966504068964418
+  },
+  {
+   "model": "logistic high",
+   "matrix": "X (as collected)",
+   "columns": "CVSS only (44)",
+   "AUROC_validation": 0.5940891840607211,
+   "AUROC_test": 0.6270975056689342,
+   "AP_validation": 0.059230783192467835,
+   "AP_test": 0.04543121435522714,
+   "base_rate_test": 0.03225806451612903,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "logistic kev60",
+   "matrix": "X (as collected)",
+   "columns": "CVSS only (44)",
+   "AUROC_validation": 0.6077280201179999,
+   "AUROC_test": 0.52817587709241,
+   "AP_validation": 0.061868703083699184,
+   "AP_test": 0.045225013445859386,
+   "base_rate_test": 0.043010752688172046,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "ridge y60 RMSE",
+   "matrix": "X (as collected)",
+   "columns": "CVSS only (44)",
+   "AUROC_validation": NaN,
+   "AUROC_test": NaN,
+   "AP_validation": NaN,
+   "AP_test": NaN,
+   "base_rate_test": NaN,
+   "RMSE_validation": 0.11217357885119504,
+   "RMSE_test": 0.08482551923473519
+  },
+  {
+   "model": "logistic high",
+   "matrix": "X (as collected)",
+   "columns": "links only (8)",
+   "AUROC_validation": 0.6858538899430741,
+   "AUROC_test": 0.7051398337112623,
+   "AP_validation": 0.11739246864821441,
+   "AP_test": 0.07728468217942794,
+   "base_rate_test": 0.03225806451612903,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "logistic kev60",
+   "matrix": "X (as collected)",
+   "columns": "links only (8)",
+   "AUROC_validation": 0.740371409227198,
+   "AUROC_test": 0.7386493923412062,
+   "AP_validation": 0.09734909258904734,
+   "AP_test": 0.10106525078474587,
+   "base_rate_test": 0.043010752688172046,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "ridge y60 RMSE",
+   "matrix": "X (as collected)",
+   "columns": "links only (8)",
+   "AUROC_validation": NaN,
+   "AUROC_test": NaN,
+   "AP_validation": NaN,
+   "AP_test": NaN,
+   "base_rate_test": NaN,
+   "RMSE_validation": 0.10952636719581295,
+   "RMSE_test": 0.09049377803182299
+  },
+  {
+   "model": "logistic high",
+   "matrix": "X60 (by Day 60)",
+   "columns": "all 53",
+   "AUROC_validation": 0.624449715370019,
+   "AUROC_test": 0.6667422524565381,
+   "AP_validation": 0.16178020708525412,
+   "AP_test": 0.06321345194035463,
+   "base_rate_test": 0.03225806451612903,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "logistic kev60",
+   "matrix": "X60 (by Day 60)",
+   "columns": "all 53",
+   "AUROC_validation": 0.6583325273237257,
+   "AUROC_test": 0.6102384774134373,
+   "AP_validation": 0.09823278155916453,
+   "AP_test": 0.058326649283265156,
+   "base_rate_test": 0.043010752688172046,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "ridge y60 RMSE",
+   "matrix": "X60 (by Day 60)",
+   "columns": "all 53",
+   "AUROC_validation": NaN,
+   "AUROC_test": NaN,
+   "AP_validation": NaN,
+   "AP_test": NaN,
+   "base_rate_test": NaN,
+   "RMSE_validation": 0.11194700269974496,
+   "RMSE_test": 0.10239524599230526
+  },
+  {
+   "model": "logistic high",
+   "matrix": "X60 (by Day 60)",
+   "columns": "links only (8)",
+   "AUROC_validation": 0.5976850094876661,
+   "AUROC_test": 0.5477324263038549,
+   "AP_validation": 0.12841819702837748,
+   "AP_test": 0.04847388658729533,
+   "base_rate_test": 0.03225806451612903,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "logistic kev60",
+   "matrix": "X60 (by Day 60)",
+   "columns": "links only (8)",
+   "AUROC_validation": 0.6067414643582552,
+   "AUROC_test": 0.6020121531758771,
+   "AP_validation": 0.07772521824866892,
+   "AP_test": 0.06929891715940147,
+   "base_rate_test": 0.043010752688172046,
+   "RMSE_validation": NaN,
+   "RMSE_test": NaN
+  },
+  {
+   "model": "ridge y60 RMSE",
+   "matrix": "X60 (by Day 60)",
+   "columns": "links only (8)",
+   "AUROC_validation": NaN,
+   "AUROC_test": NaN,
+   "AP_validation": NaN,
+   "AP_test": NaN,
+   "base_rate_test": NaN,
+   "RMSE_validation": 0.1103712474810549,
+   "RMSE_test": 0.09522644229404544
+  }
+ ],
+ "G_constants": {
+  "train median": {
+   "validation": 0.11246011182754752,
+   "test": 0.07762849820945265
+  },
+  "train mean": {
+   "validation": 0.1110135711725424,
+   "test": 0.08023381527075028
+  },
+  "validation median": {
+   "validation": 0.11265074264463454,
+   "test": 0.07777626854343622
+  }
+ },
+ "H": [
+  {
+   "view": "D",
+   "role": "train",
+   "graphs": 2546,
+   "nodes_mean": 104.73802042419481,
+   "nodes_median": 83.0,
+   "edges_mean": 318.525137470542,
+   "edges_per_node": 3.041160565957782,
+   "sec_edges_mean": 5.63236449332286,
+   "concept_mean": 3.7513747054202673,
+   "entity_mean": 7.043205027494109
+  },
+  {
+   "view": "D",
+   "role": "validation",
+   "graphs": 1104,
+   "nodes_mean": 113.16666666666667,
+   "nodes_median": 92.0,
+   "edges_mean": 347.2282608695652,
+   "edges_per_node": 3.0682909649740666,
+   "sec_edges_mean": 5.834239130434782,
+   "concept_mean": 4.096014492753623,
+   "entity_mean": 7.508152173913044
+  },
+  {
+   "view": "D",
+   "role": "test",
+   "graphs": 651,
+   "nodes_mean": 119.96620583717358,
+   "nodes_median": 113.0,
+   "edges_mean": 360.82027649769583,
+   "edges_per_node": 3.0076826551256115,
+   "sec_edges_mean": 5.37173579109063,
+   "concept_mean": 3.804915514592934,
+   "entity_mean": 7.003072196620583
+  },
+  {
+   "view": "DM",
+   "role": "train",
+   "graphs": 2546,
+   "nodes_mean": 215.2521602513747,
+   "nodes_median": 141.5,
+   "edges_mean": 670.3719560094265,
+   "edges_per_node": 3.1143564609365875,
+   "sec_edges_mean": 8.53299293008641,
+   "concept_mean": 4.40102120974077,
+   "entity_mean": 14.248232521602514
+  },
+  {
+   "view": "DM",
+   "role": "validation",
+   "graphs": 1104,
+   "nodes_mean": 1435.0471014492753,
+   "nodes_median": 157.0,
+   "edges_mean": 4608.820652173913,
+   "edges_per_node": 3.2116162929560965,
+   "sec_edges_mean": 21.440217391304348,
+   "concept_mean": 9.556159420289855,
+   "entity_mean": 106.03532608695652
+  },
+  {
+   "view": "DM",
+   "role": "test",
+   "graphs": 651,
+   "nodes_mean": 1402.0491551459293,
+   "nodes_median": 564.0,
+   "edges_mean": 4457.821812596007,
+   "edges_per_node": 3.179504653053354,
+   "sec_edges_mean": 35.77265745007681,
+   "concept_mean": 15.023041474654377,
+   "entity_mean": 94.22887864823349
+  },
+  {
+   "view": "DU",
+   "role": "train",
+   "graphs": 2546,
+   "nodes_mean": 333.6068342498036,
+   "nodes_median": 283.0,
+   "edges_mean": 1037.2010997643363,
+   "edges_per_node": 3.109052313321866,
+   "sec_edges_mean": 7.779654359780047,
+   "concept_mean": 7.670463472113118,
+   "entity_mean": 15.458366064414768
+  },
+  {
+   "view": "DU",
+   "role": "validation",
+   "graphs": 1104,
+   "nodes_mean": 331.1367753623188,
+   "nodes_median": 280.5,
+   "edges_mean": 1031.605072463768,
+   "edges_per_node": 3.11534432059085,
+   "sec_edges_mean": 8.222826086956522,
+   "concept_mean": 7.933876811594203,
+   "entity_mean": 16.153079710144926
+  },
+  {
+   "view": "DU",
+   "role": "test",
+   "graphs": 651,
+   "nodes_mean": 411.505376344086,
+   "nodes_median": 375.0,
+   "edges_mean": 1269.5622119815669,
+   "edges_per_node": 3.0851655530254956,
+   "sec_edges_mean": 7.602150537634409,
+   "concept_mean": 8.781874039938556,
+   "entity_mean": 17.304147465437786
+  },
+  {
+   "view": "DMU",
+   "role": "train",
+   "graphs": 2546,
+   "nodes_mean": 444.06834249803615,
+   "nodes_median": 368.5,
+   "edges_mean": 1389.042812254517,
+   "edges_per_node": 3.1279933274249556,
+   "sec_edges_mean": 10.675176747839748,
+   "concept_mean": 8.267478397486252,
+   "entity_mean": 22.663393558523172
+  },
+  {
+   "view": "DMU",
+   "role": "validation",
+   "graphs": 1104,
+   "nodes_mean": 1652.848731884058,
+   "nodes_median": 376.0,
+   "edges_mean": 5293.163043478261,
+   "edges_per_node": 3.2024485613058262,
+   "sec_edges_mean": 23.794384057971016,
+   "concept_mean": 13.22554347826087,
+   "entity_mean": 114.6802536231884
+  },
+  {
+   "view": "DMU",
+   "role": "test",
+   "graphs": 651,
+   "nodes_mean": 1692.9447004608294,
+   "nodes_median": 923.0,
+   "edges_mean": 5366.500768049155,
+   "edges_per_node": 3.1699208878992695,
+   "sec_edges_mean": 37.94009216589862,
+   "concept_mean": 19.356374807987713,
+   "entity_mean": 104.52995391705069
+  }
+ ],
+ "H_node_types": [
+  {
+   "view": "D",
+   "role": "train",
+   "DOCUMENT": 0.009547631279930099,
+   "PARAGRAPH": 0.010755147883283396,
+   "SENTENCE": 0.02303281670122964,
+   "TOKEN": 0.5215346711017277,
+   "ENTITY": 0.06724592463146369,
+   "PREDICATE": 0.04825566351537334,
+   "ARGUMENT": 0.08308614243445847,
+   "CONCEPT": 0.0358167424802091,
+   "NOUN_PHRASE": 0.11098277601317018,
+   "VERB_PHRASE": 0.024480336604628315,
+   "CLAUSE": 0.017647742656461525,
+   "TOPIC": 0.0476144046980646
+  },
+  {
+   "view": "D",
+   "role": "validation",
+   "DOCUMENT": 0.008836524300441826,
+   "PARAGRAPH": 0.010349298841006596,
+   "SENTENCE": 0.022915732855221874,
+   "TOKEN": 0.5209147083306653,
+   "ENTITY": 0.06634596913619774,
+   "PREDICATE": 0.05033777293974515,
+   "ARGUMENT": 0.08523564064801178,
+   "CONCEPT": 0.03619453160017929,
+   "NOUN_PHRASE": 0.11228148812191842,
+   "VERB_PHRASE": 0.024148363962348724,
+   "CLAUSE": 0.018353396939232887,
+   "TOPIC": 0.04408657232503042
+  },
+  {
+   "view": "D",
+   "role": "test",
+   "DOCUMENT": 0.008335680811288382,
+   "PARAGRAPH": 0.009616123332223616,
+   "SENTENCE": 0.02781121155471331,
+   "TOKEN": 0.5259417654741478,
+   "ENTITY": 0.05837537452943738,
+   "PREDICATE": 0.0530743424927655,
+   "ARGUMENT": 0.08767189940843556,
+   "CONCEPT": 0.031716561243565776,
+   "NOUN_PHRASE": 0.11216676483392661,
+   "VERB_PHRASE": 0.029373351430254296,
+   "CLAUSE": 0.014276934108427872,
+   "TOPIC": 0.041639990780813846
+  },
+  {
+   "view": "DM",
+   "role": "train",
+   "DOCUMENT": 0.004645714118883569,
+   "PARAGRAPH": 0.008862621160808128,
+   "SENTENCE": 0.02220490774261357,
+   "TOKEN": 0.5672478979329674,
+   "ENTITY": 0.06619321499474483,
+   "PREDICATE": 0.04208148429288801,
+   "ARGUMENT": 0.07054150122620577,
+   "CONCEPT": 0.020445886371598738,
+   "NOUN_PHRASE": 0.12108234555646386,
+   "VERB_PHRASE": 0.020088243022305267,
+   "CLAUSE": 0.017369423683288567,
+   "TOPIC": 0.03923675989723228
+  },
+  {
+   "view": "DM",
+   "role": "validation",
+   "DOCUMENT": 0.0,
+   "PARAGRAPH": 0.0017919676423285606,
+   "SENTENCE": 0.015670091119566344,
+   "TOKEN": 0.5682601439633603,
+   "ENTITY": 0.07388978799362744,
+   "PREDICATE": 0.05399194087958533,
+   "ARGUMENT": 0.09785822310533664,
+   "CONCEPT": 0.006659125969202647,
+   "NOUN_PHRASE": 0.13445248729400894,
+   "VERB_PHRASE": 0.01925339520744913,
+   "CLAUSE": 0.019794962039825992,
+   "TOPIC": 0.007681033546846162
+  },
+  {
+   "view": "DM",
+   "role": "test",
+   "DOCUMENT": 0.0,
+   "PARAGRAPH": 0.0019830531129551437,
+   "SENTENCE": 0.02148818823446919,
+   "TOKEN": 0.5961002877070428,
+   "ENTITY": 0.06720797077790462,
+   "PREDICATE": 0.047216385058516504,
+   "ARGUMENT": 0.0804823749307027,
+   "CONCEPT": 0.010715060466685803,
+   "NOUN_PHRASE": 0.12440097553065844,
+   "VERB_PHRASE": 0.021361097537727313,
+   "CLAUSE": 0.019405434661138952,
+   "TOPIC": 0.00892593022720749
+  },
+  {
+   "view": "DU",
+   "role": "train",
+   "DOCUMENT": 0.0029975405097702633,
+   "PARAGRAPH": 0.0092445750521273,
+   "SENTENCE": 0.023716597026242018,
+   "TOKEN": 0.551526261445342,
+   "ENTITY": 0.04633707849294118,
+   "PREDICATE": 0.05690735292213105,
+   "ARGUMENT": 0.09306621550503141,
+   "CONCEPT": 0.02299252498637214,
+   "NOUN_PHRASE": 0.12239760856076848,
+   "VERB_PHRASE": 0.02378723820086347,
+   "CLAUSE": 0.023414017328280134,
+   "TOPIC": 0.023612989970130557
+  },
+  {
+   "view": "DU",
+   "role": "validation",
+   "DOCUMENT": 0.0030199001572864667,
+   "PARAGRAPH": 0.00889010462969295,
+   "SENTENCE": 0.02367229706626547,
+   "TOKEN": 0.5474034055939274,
+   "ENTITY": 0.0487806879573275,
+   "PREDICATE": 0.05740819257334336,
+   "ARGUMENT": 0.0924215277302879,
+   "CONCEPT": 0.023959515831224784,
+   "NOUN_PHRASE": 0.12328250017096355,
+   "VERB_PHRASE": 0.023773507488203515,
+   "CLAUSE": 0.02355740956028175,
+   "TOPIC": 0.023830951241195376
+  },
+  {
+   "view": "DU",
+   "role": "test",
+   "DOCUMENT": 0.0024301019074993466,
+   "PARAGRAPH": 0.009283661204225614,
+   "SENTENCE": 0.02533875844563067,
+   "TOKEN": 0.5551308372839598,
+   "ENTITY": 0.042050841763410354,
+   "PREDICATE": 0.05951696591884729,
+   "ARGUMENT": 0.09477397439247452,
+   "CONCEPT": 0.02134084885587368,
+   "NOUN_PHRASE": 0.1224681772369256,
+   "VERB_PHRASE": 0.024905744895292844,
+   "CLAUSE": 0.022173280077643808,
+   "TOPIC": 0.020586808018216433
+  },
+  {
+   "view": "DMU",
+   "role": "train",
+   "DOCUMENT": 0.0022519056287026865,
+   "PARAGRAPH": 0.008704243241187407,
+   "SENTENCE": 0.023147927026228598,
+   "TOKEN": 0.5662861600675041,
+   "ENTITY": 0.05103582351994254,
+   "PREDICATE": 0.05176817931749393,
+   "ARGUMENT": 0.0845127976522159,
+   "CONCEPT": 0.01861758113847716,
+   "NOUN_PHRASE": 0.12446687505196365,
+   "VERB_PHRASE": 0.021833578336420197,
+   "CLAUSE": 0.021846845651593227,
+   "TOPIC": 0.025528083368270598
+  },
+  {
+   "view": "DMU",
+   "role": "validation",
+   "DOCUMENT": 0.0,
+   "PARAGRAPH": 0.0026283124491367285,
+   "SENTENCE": 0.01677878278882803,
+   "TOKEN": 0.5673811957287183,
+   "ENTITY": 0.06938339329604959,
+   "PREDICATE": 0.05493205900002466,
+   "ARGUMENT": 0.09764323234205327,
+   "CONCEPT": 0.008001665986206292,
+   "NOUN_PHRASE": 0.13374635908030985,
+   "VERB_PHRASE": 0.019825783876651258,
+   "CLAUSE": 0.020649460609564622,
+   "TOPIC": 0.008424738799119877
+  },
+  {
+   "view": "DMU",
+   "role": "test",
+   "DOCUMENT": 0.0,
+   "PARAGRAPH": 0.0032174734395117714,
+   "SENTENCE": 0.02198425379749879,
+   "TOKEN": 0.591340042300793,
+   "ENTITY": 0.061744458568904835,
+   "PREDICATE": 0.04980913831415643,
+   "ARGUMENT": 0.08347737560872039,
+   "CONCEPT": 0.011433554092297753,
+   "NOUN_PHRASE": 0.1248454097469665,
+   "VERB_PHRASE": 0.021663050865297108,
+   "CLAUSE": 0.020449012663924647,
+   "TOPIC": 0.00944554385372745
+  }
+ ],
+ "H_sources": [
+  {
+   "view": "D",
+   "role": "train",
+   "root": 0.009547631279930099,
+   "description": 0.9904523687200699,
+   "posts": 0.0,
+   "summaries": 0.0
+  },
+  {
+   "view": "D",
+   "role": "validation",
+   "root": 0.008836524300441826,
+   "description": 0.9911634756995582,
+   "posts": 0.0,
+   "summaries": 0.0
+  },
+  {
+   "view": "D",
+   "role": "test",
+   "root": 0.008335680811288382,
+   "description": 0.9916643191887117,
+   "posts": 0.0,
+   "summaries": 0.0
+  },
+  {
+   "view": "DM",
+   "role": "train",
+   "root": 0.004645714118883569,
+   "description": 0.47528611467943477,
+   "posts": 0.5200681712016817,
+   "summaries": 0.0
+  },
+  {
+   "view": "DM",
+   "role": "validation",
+   "root": 0.000696841238862533,
+   "description": 0.07729193860727694,
+   "posts": 0.9220112201538605,
+   "summaries": 0.0
+  },
+  {
+   "view": "DM",
+   "role": "test",
+   "root": 0.0007132417549910488,
+   "description": 0.0831556620001008,
+   "posts": 0.9161310962449082,
+   "summaries": 0.0
+  },
+  {
+   "view": "DU",
+   "role": "train",
+   "root": 0.0029975405097702633,
+   "description": 0.3084935416306102,
+   "posts": 0.0,
+   "summaries": 0.6885089178596195
+  },
+  {
+   "view": "DU",
+   "role": "validation",
+   "root": 0.0030199001572864667,
+   "description": 0.33567667373316007,
+   "posts": 0.0,
+   "summaries": 0.6613034261095534
+  },
+  {
+   "view": "DU",
+   "role": "test",
+   "root": 0.0024301019074993466,
+   "description": 0.28649072380454665,
+   "posts": 0.0,
+   "summaries": 0.711079174287954
+  },
+  {
+   "view": "DMU",
+   "role": "train",
+   "root": 0.0022519056287026865,
+   "description": 0.22938657241565968,
+   "posts": 0.2511166656937302,
+   "summaries": 0.5172448562619074
+  },
+  {
+   "view": "DMU",
+   "role": "validation",
+   "root": 0.0006050160433375623,
+   "description": 0.06674740854201545,
+   "posts": 0.8001594743375102,
+   "summaries": 0.1324881010771368
+  },
+  {
+   "view": "DMU",
+   "role": "test",
+   "root": 0.0005906867482013997,
+   "description": 0.0686612098462309,
+   "posts": 0.7579055391173453,
+   "summaries": 0.17284256428822248
+  }
+ ],
+ "H_edges": [
+  {
+   "view": "D",
+   "role": "train",
+   "DEP": 0.16391829487092538,
+   "NEXT_TOKEN": 0.16835251829610404,
+   "NEXT_SENT": 0.004434223425178645,
+   "NEXT_PARA": 0.00039705782617005666,
+   "SRL_ARG": 0.054641075755427176,
+   "RST_RELATION": 0.00029347752369091143,
+   "DISCOURSE": 0.026034415788597536,
+   "CONTAINS": 0.28658573427953116,
+   "BELONGS_TO": 0.2636291331931711,
+   "ENTITY_REL": 0.014031431689407065,
+   "SEC_AFFECTS": 0.003418149981811792,
+   "SEC_HAS_VERSION": 0.0034637746388561774,
+   "SEC_LOCATED_IN": 0.000498171930971127,
+   "SEC_CLASSIFIED_AS": 0.0018422496655219399,
+   "SEC_EXPLOITED_BY": 0.0025759434747492185,
+   "SEC_CAUSES": 0.004050729686238001,
+   "SEC_MITIGATED_BY": 0.0005129691170395763,
+   "SEC_USES_FUNCTION": 0.001241730530910705,
+   "SEC_THREATENS": 2.0962680263636532e-05,
+   "SEC_HAS_SEVERITY": 5.795564543475982e-05
+  },
+  {
+   "view": "D",
+   "role": "validation",
+   "DEP": 0.16230500339124537,
+   "NEXT_TOKEN": 0.1668936192414045,
+   "NEXT_SENT": 0.004588615850159128,
+   "NEXT_PARA": 0.0004930349037408045,
+   "SRL_ARG": 0.05555903375593468,
+   "RST_RELATION": 0.0003156466844054886,
+   "DISCOURSE": 0.02514478009078103,
+   "CONTAINS": 0.28345854854698177,
+   "BELONGS_TO": 0.27018312724996085,
+   "ENTITY_REL": 0.014256273803933845,
+   "SEC_AFFECTS": 0.0029086450670423123,
+   "SEC_HAS_VERSION": 0.0025147388741065375,
+   "SEC_LOCATED_IN": 0.0005243387071529191,
+   "SEC_CLASSIFIED_AS": 0.002058225074346533,
+   "SEC_EXPLOITED_BY": 0.002632128136901967,
+   "SEC_CAUSES": 0.004090363645849637,
+   "SEC_MITIGATED_BY": 0.00048781760317211873,
+   "SEC_USES_FUNCTION": 0.001471278760369385,
+   "SEC_THREATENS": 7.825950853028644e-06,
+   "SEC_HAS_SEVERITY": 0.00010695466165805812
+  },
+  {
+   "view": "D",
+   "role": "test",
+   "DEP": 0.16561938576549423,
+   "NEXT_TOKEN": 0.1720946469471336,
+   "NEXT_SENT": 0.0064752611816393775,
+   "NEXT_PARA": 0.00042572394356603404,
+   "SRL_ARG": 0.058298636831932704,
+   "RST_RELATION": 0.0002639488450109411,
+   "DISCOURSE": 0.025564722811140344,
+   "CONTAINS": 0.2900159220754894,
+   "BELONGS_TO": 0.25404650608359514,
+   "ENTITY_REL": 0.012307679208494043,
+   "SEC_AFFECTS": 0.0028097780275358245,
+   "SEC_HAS_VERSION": 0.002528800224782242,
+   "SEC_LOCATED_IN": 0.000412952225259053,
+   "SEC_CLASSIFIED_AS": 0.0019838735770177185,
+   "SEC_EXPLOITED_BY": 0.0019711018587107378,
+   "SEC_CAUSES": 0.0028736366190707297,
+   "SEC_MITIGATED_BY": 0.0003576081125954686,
+   "SEC_USES_FUNCTION": 0.0015794358306299864,
+   "SEC_THREATENS": 4.257239435660341e-06,
+   "SEC_HAS_SEVERITY": 0.00036612259146678926
+  },
+  {
+   "view": "DM",
+   "role": "train",
+   "DEP": 0.1750098285237528,
+   "NEXT_TOKEN": 0.18064797362498805,
+   "NEXT_SENT": 0.0056381451012352595,
+   "NEXT_PARA": 0.0013540219608183192,
+   "SRL_ARG": 0.04530085243035517,
+   "RST_RELATION": 0.0003087709101476652,
+   "DISCOURSE": 0.022070382190422008,
+   "CONTAINS": 0.29038702998124527,
+   "BELONGS_TO": 0.25381085994749136,
+   "ENTITY_REL": 0.01274339145296341,
+   "SEC_AFFECTS": 0.002440872128415888,
+   "SEC_HAS_VERSION": 0.002395757593157121,
+   "SEC_LOCATED_IN": 0.0003210748743091471,
+   "SEC_CLASSIFIED_AS": 0.001536237811019313,
+   "SEC_EXPLOITED_BY": 0.001605960274601044,
+   "SEC_CAUSES": 0.0028428016243576305,
+   "SEC_MITIGATED_BY": 0.0003193171651432211,
+   "SEC_USES_FUNCTION": 0.0012110616153230055,
+   "SEC_THREATENS": 1.40616733274079e-05,
+   "SEC_HAS_SEVERITY": 4.1599116926915035e-05
+  },
+  {
+   "view": "DM",
+   "role": "validation",
+   "DEP": 0.1720597986925669,
+   "NEXT_TOKEN": 0.17672201500824072,
+   "NEXT_SENT": 0.004662216315673828,
+   "NEXT_PARA": 0.00034098917914569143,
+   "SRL_ARG": 0.060940171040958405,
+   "RST_RELATION": 0.0002946067893598798,
+   "DISCOURSE": 0.012035444007218357,
+   "CONTAINS": 0.2786095817369733,
+   "BELONGS_TO": 0.2814043172571184,
+   "ENTITY_REL": 0.008278863505667495,
+   "SEC_AFFECTS": 0.001064240002924449,
+   "SEC_HAS_VERSION": 0.0009140868427703809,
+   "SEC_LOCATED_IN": 9.158556627198397e-05,
+   "SEC_CLASSIFIED_AS": 0.0005398831556848498,
+   "SEC_EXPLOITED_BY": 0.0004296267121685772,
+   "SEC_CAUSES": 0.001116321923658517,
+   "SEC_MITIGATED_BY": 0.00010062620156921845,
+   "SEC_USES_FUNCTION": 0.00033096586609875756,
+   "SEC_THREATENS": 6.092602048136273e-06,
+   "SEC_HAS_SEVERITY": 5.856759388208417e-05
+  },
+  {
+   "view": "DM",
+   "role": "test",
+   "DEP": 0.1807237800142107,
+   "NEXT_TOKEN": 0.18725779985265548,
+   "NEXT_SENT": 0.006534019838444791,
+   "NEXT_PARA": 0.0003993739580612548,
+   "SRL_ARG": 0.050625731812289416,
+   "RST_RELATION": 0.0005382416932628817,
+   "DISCOURSE": 0.01562554918226545,
+   "CONTAINS": 0.2856088919457403,
+   "BELONGS_TO": 0.2551796286890403,
+   "ENTITY_REL": 0.009482288678110103,
+   "SEC_AFFECTS": 0.0015688952813225998,
+   "SEC_HAS_VERSION": 0.001914513987047741,
+   "SEC_LOCATED_IN": 0.00012956394152806885,
+   "SEC_CLASSIFIED_AS": 0.0015985295870976368,
+   "SEC_EXPLOITED_BY": 0.0006285229503914829,
+   "SEC_CAUSES": 0.0012691063740635042,
+   "SEC_MITIGATED_BY": 0.00013438813084028418,
+   "SEC_USES_FUNCTION": 0.000650920972198197,
+   "SEC_THREATENS": 2.0675097052351415e-06,
+   "SEC_HAS_SEVERITY": 0.00012818560172457875
+  },
+  {
+   "view": "DU",
+   "role": "train",
+   "DEP": 0.16976544979880442,
+   "NEXT_TOKEN": 0.17642955655175077,
+   "NEXT_SENT": 0.006664106752946362,
+   "NEXT_PARA": 0.0020093050591620297,
+   "SRL_ARG": 0.059867899363581216,
+   "RST_RELATION": 0.0009058156241077223,
+   "DISCOURSE": 0.02011387829200739,
+   "CONTAINS": 0.2833483671461582,
+   "BELONGS_TO": 0.26288685560041714,
+   "ENTITY_REL": 0.01050814287348043,
+   "SEC_AFFECTS": 0.001184906809294759,
+   "SEC_HAS_VERSION": 0.0013049501006167272,
+   "SEC_LOCATED_IN": 0.0002173654549489267,
+   "SEC_CLASSIFIED_AS": 0.0007547201249359075,
+   "SEC_EXPLOITED_BY": 0.0011470382631364093,
+   "SEC_CAUSES": 0.0018176902156007808,
+   "SEC_MITIGATED_BY": 0.00033437926257822695,
+   "SEC_USES_FUNCTION": 0.0005487152338344857,
+   "SEC_THREATENS": 7.195023770086424e-06,
+   "SEC_HAS_SEVERITY": 0.00018366244886799555
+  },
+  {
+   "view": "DU",
+   "role": "validation",
+   "DEP": 0.16811339442194695,
+   "NEXT_TOKEN": 0.17474264460545863,
+   "NEXT_SENT": 0.006629250183511693,
+   "NEXT_PARA": 0.0018842875356047807,
+   "SRL_ARG": 0.059333106212002544,
+   "RST_RELATION": 0.0008385342947355852,
+   "DISCOURSE": 0.02014062790852864,
+   "CONTAINS": 0.28266508150026515,
+   "BELONGS_TO": 0.26654063774264813,
+   "ENTITY_REL": 0.011141530540209256,
+   "SEC_AFFECTS": 0.0011528748994636892,
+   "SEC_HAS_VERSION": 0.0012196064244897672,
+   "SEC_LOCATED_IN": 0.00028975530603428596,
+   "SEC_CLASSIFIED_AS": 0.000927216979309715,
+   "SEC_EXPLOITED_BY": 0.0011923869866501827,
+   "SEC_CAUSES": 0.0018790192573132484,
+   "SEC_MITIGATED_BY": 0.0004311207735237406,
+   "SEC_USES_FUNCTION": 0.0006242909775465979,
+   "SEC_THREATENS": 4.3902319096103935e-06,
+   "SEC_HAS_SEVERITY": 0.0002502432188477924
+  },
+  {
+   "view": "DU",
+   "role": "test",
+   "DEP": 0.17172241480486639,
+   "NEXT_TOKEN": 0.17914783692384012,
+   "NEXT_SENT": 0.007425422118973726,
+   "NEXT_PARA": 0.0022214559247899237,
+   "SRL_ARG": 0.06143850160619975,
+   "RST_RELATION": 0.0009848938577227658,
+   "DISCOURSE": 0.01932763450032366,
+   "CONTAINS": 0.2857075446015354,
+   "BELONGS_TO": 0.2561861376794497,
+   "ENTITY_REL": 0.009850148520541812,
+   "SEC_AFFECTS": 0.0009643248213821183,
+   "SEC_HAS_VERSION": 0.0009812640277802986,
+   "SEC_LOCATED_IN": 0.0001790716104950483,
+   "SEC_CLASSIFIED_AS": 0.0006715185393564311,
+   "SEC_EXPLOITED_BY": 0.000816711737055119,
+   "SEC_CAUSES": 0.0013018990060315674,
+   "SEC_MITIGATED_BY": 0.00023835883288867918,
+   "SEC_USES_FUNCTION": 0.0005940821672504644,
+   "SEC_THREATENS": 1.2099433141557317e-06,
+   "SEC_HAS_SEVERITY": 0.0002395687762028349
+  },
+  {
+   "view": "DMU",
+   "role": "train",
+   "DEP": 0.1736379129326343,
+   "NEXT_TOKEN": 0.18031824092896287,
+   "NEXT_SENT": 0.006680327996328577,
+   "NEXT_PARA": 0.0020627721791837868,
+   "SRL_ARG": 0.0540364309036356,
+   "RST_RELATION": 0.0007580935178055836,
+   "DISCOURSE": 0.019700534680728393,
+   "CONTAINS": 0.286003998865546,
+   "BELONGS_TO": 0.2583374027959258,
+   "ENTITY_REL": 0.010779009660107738,
+   "SEC_AFFECTS": 0.00128064361885173,
+   "SEC_HAS_VERSION": 0.001336348364471909,
+   "SEC_LOCATED_IN": 0.00020302541804714997,
+   "SEC_CLASSIFIED_AS": 0.0008816619129122752,
+   "SEC_EXPLOITED_BY": 0.001039444897968417,
+   "SEC_CAUSES": 0.0017995177722173572,
+   "SEC_MITIGATED_BY": 0.000285875623461934,
+   "SEC_USES_FUNCTION": 0.0007074785458968931,
+   "SEC_THREATENS": 7.351895361038857e-06,
+   "SEC_HAS_SEVERITY": 0.00014392748995264532
+  },
+  {
+   "view": "DMU",
+   "role": "validation",
+   "DEP": 0.17193169613796305,
+   "NEXT_TOKEN": 0.17698213377524877,
+   "NEXT_SENT": 0.005050437637285725,
+   "NEXT_PARA": 0.0006317966915209872,
+   "SRL_ARG": 0.06098035954228623,
+   "RST_RELATION": 0.0003992366417438958,
+   "DISCOURSE": 0.012755208557936031,
+   "CONTAINS": 0.2790836962912918,
+   "BELONGS_TO": 0.2792454102331898,
+   "ENTITY_REL": 0.008444719158498828,
+   "SEC_AFFECTS": 0.0009593315960635576,
+   "SEC_HAS_VERSION": 0.0008686348879091363,
+   "SEC_LOCATED_IN": 0.00010181988934317101,
+   "SEC_CLASSIFIED_AS": 0.0005147466002424511,
+   "SEC_EXPLOITED_BY": 0.0004324350594457028,
+   "SEC_CAUSES": 0.0010678253941199783,
+   "SEC_MITIGATED_BY": 0.00013912532779159333,
+   "SEC_USES_FUNCTION": 0.0003131603319294167,
+   "SEC_THREATENS": 5.647153526596039e-06,
+   "SEC_HAS_SEVERITY": 9.257909266328659e-05
+  },
+  {
+   "view": "DMU",
+   "role": "test",
+   "DEP": 0.17961198674601958,
+   "NEXT_TOKEN": 0.18636091449717082,
+   "NEXT_SENT": 0.006748927751151251,
+   "NEXT_PARA": 0.0008286600152507791,
+   "SRL_ARG": 0.052668428368281124,
+   "RST_RELATION": 0.0006623555355061495,
+   "DISCOURSE": 0.01583327417740824,
+   "CONTAINS": 0.28533927258821296,
+   "BELONGS_TO": 0.2554969212203371,
+   "ENTITY_REL": 0.009379458162258214,
+   "SEC_AFFECTS": 0.0013370193199434852,
+   "SEC_HAS_VERSION": 0.0016524539785985313,
+   "SEC_LOCATED_IN": 0.00012222377427014946,
+   "SEC_CLASSIFIED_AS": 0.001351903713999803,
+   "SEC_EXPLOITED_BY": 0.0005810638448908745,
+   "SEC_CAUSES": 0.0011672799800320128,
+   "SEC_MITIGATED_BY": 0.00014283293527120512,
+   "SEC_USES_FUNCTION": 0.000574766601251663,
+   "SEC_THREATENS": 1.7174300834213038e-06,
+   "SEC_HAS_SEVERITY": 0.00013853936006265184
+  }
+ ]
+}

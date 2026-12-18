@@ -1,0 +1,98 @@
+{
+ "v3_D": {
+  "DOCUMENT": {
+   "share": 0.010444659233038164,
+   "embedded": 1.0
+  },
+  "PARAGRAPH": {
+   "share": 0.010455589508809022,
+   "embedded": 1.0
+  },
+  "SENTENCE": {
+   "share": 0.024194165418793517,
+   "embedded": 1.0
+  },
+  "TOKEN": {
+   "share": 0.5296327583487789,
+   "embedded": 1.0
+  },
+  "ENTITY": {
+   "share": 0.07499418353182194,
+   "embedded": 1.0
+  },
+  "PREDICATE": {
+   "share": 0.048731853790385415,
+   "embedded": 1.0
+  },
+  "ARGUMENT": {
+   "share": 0.08609856298102972,
+   "embedded": 1.0
+  },
+  "NOUN_PHRASE": {
+   "share": 0.11693365166460293,
+   "embedded": 1.0
+  },
+  "VERB_PHRASE": {
+   "share": 0.027798033487242024,
+   "embedded": 1.0
+  },
+  "CLAUSE": {
+   "share": 0.018612698169803394,
+   "embedded": 1.0
+  },
+  "TOPIC": {
+   "share": 0.05210384386569502,
+   "embedded": 0.0
+  }
+ },
+ "v5_DM": {
+  "DOCUMENT": {
+   "share": 0.004116412819158151,
+   "embedded": 1.0
+  },
+  "PARAGRAPH": {
+   "share": 0.004781352877627336,
+   "embedded": 1.0
+  },
+  "SENTENCE": {
+   "share": 0.028268414239502118,
+   "embedded": 1.0
+  },
+  "TOKEN": {
+   "share": 0.575280537933738,
+   "embedded": 1.0
+  },
+  "ENTITY": {
+   "share": 0.07621271558627497,
+   "embedded": 1.0
+  },
+  "PREDICATE": {
+   "share": 0.04419312862451564,
+   "embedded": 1.0
+  },
+  "ARGUMENT": {
+   "share": 0.07484098824677676,
+   "embedded": 1.0
+  },
+  "CONCEPT": {
+   "share": 0.02465509119155966,
+   "embedded": 1.0
+  },
+  "NOUN_PHRASE": {
+   "share": 0.10618363484359754,
+   "embedded": 1.0
+  },
+  "VERB_PHRASE": {
+   "share": 0.02104453744511014,
+   "embedded": 1.0
+  },
+  "CLAUSE": {
+   "share": 0.017182900363301584,
+   "embedded": 1.0
+  },
+  "TOPIC": {
+   "share": 0.02324028582883809,
+   "embedded": 0.0
+  }
+ }
+}

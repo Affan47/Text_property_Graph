@@ -1,0 +1,251 @@
+{
+ "metrics": [
+  {
+   "arm": "D",
+   "rmse": 0.15432030546784015,
+   "mae": 0.05111176848256821,
+   "auroc": 0.8029897793485528,
+   "ap": 0.34190362742298247,
+   "top100": 35.6,
+   "rmse_seed_range": 0.0029514347529815688,
+   "median_selected_epoch": 9.0
+  },
+  {
+   "arm": "DF_day60",
+   "rmse": 0.1535541589121528,
+   "mae": 0.051297435915694946,
+   "auroc": 0.8217435603527875,
+   "ap": 0.3471158003643844,
+   "top100": 34.8,
+   "rmse_seed_range": 0.005725415572326642,
+   "median_selected_epoch": 6.0
+  },
+  {
+   "arm": "DM_all",
+   "rmse": 0.14964901941921324,
+   "mae": 0.055423627056229254,
+   "auroc": 0.859706434871207,
+   "ap": 0.4218057725879847,
+   "top100": 37.4,
+   "rmse_seed_range": 0.0028742625786844778,
+   "median_selected_epoch": 12.0
+  },
+  {
+   "arm": "DM_day60",
+   "rmse": 0.14973150695664816,
+   "mae": 0.054047731208109795,
+   "auroc": 0.8531012194733657,
+   "ap": 0.3997840721863706,
+   "top100": 37.4,
+   "rmse_seed_range": 0.004913904795573187,
+   "median_selected_epoch": 5.0
+  },
+  {
+   "arm": "S",
+   "rmse": 0.15326199948861038,
+   "mae": 0.05613604586303257,
+   "auroc": 0.780723246410036,
+   "ap": 0.34846315248259574,
+   "top100": 32.0,
+   "rmse_seed_range": 0.00256453841377402,
+   "median_selected_epoch": 6.0
+  }
+ ],
+ "intervals": [
+  {
+   "contrast": "DM_day60 minus DF_day60",
+   "metric": "rmse",
+   "difference": -0.00382265195550463,
+   "low": -0.007700712242373805,
+   "high": 0.0002132162612015865,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus DF_day60",
+   "metric": "auroc",
+   "difference": 0.031357659120578196,
+   "low": -0.007642104092392177,
+   "high": 0.05930286138505588,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus DF_day60",
+   "metric": "ap",
+   "difference": 0.05266827182198619,
+   "low": -0.011294044001340469,
+   "high": 0.09474730989406902,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DF_day60 minus D",
+   "metric": "rmse",
+   "difference": -0.0007661465556873526,
+   "low": -0.003843845315061279,
+   "high": 0.0025523841465161933,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DF_day60 minus D",
+   "metric": "auroc",
+   "difference": 0.01875378100423475,
+   "low": -0.0035613563039167875,
+   "high": 0.0532555382712377,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DF_day60 minus D",
+   "metric": "ap",
+   "difference": 0.005212172941401916,
+   "low": -0.03704711643352747,
+   "high": 0.047134059518406116,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus DM_all",
+   "metric": "rmse",
+   "difference": 8.24875374349221e-05,
+   "low": -0.005183050326825653,
+   "high": 0.0034829571327297413,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus DM_all",
+   "metric": "auroc",
+   "difference": -0.006605215397841313,
+   "low": -0.03866335762989749,
+   "high": 0.03178207851381518,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus DM_all",
+   "metric": "ap",
+   "difference": -0.022021700401614108,
+   "low": -0.061624948640359445,
+   "high": 0.03713796837205346,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus D",
+   "metric": "rmse",
+   "difference": -0.004588798511191983,
+   "low": -0.008323103038589331,
+   "high": -0.0008217234209280093,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus D",
+   "metric": "auroc",
+   "difference": 0.050111440124812945,
+   "low": 0.008456271505072062,
+   "high": 0.09374092410611996,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus D",
+   "metric": "ap",
+   "difference": 0.057880444763388106,
+   "low": 0.0019049369735556938,
+   "high": 0.09784376350050439,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_all minus D",
+   "metric": "rmse",
+   "difference": -0.004671286048626905,
+   "low": -0.009254372169767693,
+   "high": 0.002592721216805866,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_all minus D",
+   "metric": "auroc",
+   "difference": 0.05671665552265426,
+   "low": 0.010735805211702717,
+   "high": 0.09828431227802988,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_all minus D",
+   "metric": "ap",
+   "difference": 0.07990214516500221,
+   "low": -0.005856308967539504,
+   "high": 0.12476093637105173,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "D minus S",
+   "metric": "rmse",
+   "difference": 0.0010583059792297622,
+   "low": -0.0021492753877735914,
+   "high": 0.006110139301907638,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "D minus S",
+   "metric": "auroc",
+   "difference": 0.02226653293851677,
+   "low": -0.023757665121665213,
+   "high": 0.05981641302982082,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "D minus S",
+   "metric": "ap",
+   "difference": -0.006559525059613269,
+   "low": -0.06830839926006427,
+   "high": 0.03766081768646432,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus S",
+   "metric": "rmse",
+   "difference": -0.0035304925319622205,
+   "low": -0.007569776519181162,
+   "high": 0.0009529439427298932,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus S",
+   "metric": "auroc",
+   "difference": 0.07237797306332971,
+   "low": 0.03154740088307583,
+   "high": 0.10737848671331927,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_day60 minus S",
+   "metric": "ap",
+   "difference": 0.05132091970377484,
+   "low": -0.016681892367140242,
+   "high": 0.09367467196155238,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_all minus S",
+   "metric": "rmse",
+   "difference": -0.0036129800693971426,
+   "low": -0.008769451731187067,
+   "high": 0.00434816313184244,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_all minus S",
+   "metric": "auroc",
+   "difference": 0.07898318846117103,
+   "low": 0.02856528938269714,
+   "high": 0.10944358317335152,
+   "valid_draws": 20000
+  },
+  {
+   "contrast": "DM_all minus S",
+   "metric": "ap",
+   "difference": 0.07334262010538894,
+   "low": -0.01792362164512982,
+   "high": 0.11094952184702175,
+   "valid_draws": 20000
+  }
+ ],
+ "n_cves": 1531,
+ "n_high": 87,
+ "groups": 1154
+}

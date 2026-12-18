@@ -1,0 +1,802 @@
+{
+ "v3_D": {
+  "nodes": 1280846,
+  "edges": 3886440,
+  "node_types": {
+   "DOCUMENT": {
+    "nodes": 13378,
+    "share": 0.0104,
+    "no_incoming_directed": 1.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 0.0,
+    "in_p99": 0.0,
+    "in_max": 0,
+    "both_p99": 6.0,
+    "both_max": 8
+   },
+   "PARAGRAPH": {
+    "nodes": 13392,
+    "share": 0.0105,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 2,
+    "both_p99": 10.0,
+    "both_max": 23
+   },
+   "SENTENCE": {
+    "nodes": 30989,
+    "share": 0.0242,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 5.0,
+    "in_p99": 8.0,
+    "in_max": 8,
+    "both_p99": 107.0,
+    "both_max": 1019
+   },
+   "TOKEN": {
+    "nodes": 678378,
+    "share": 0.5296,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 4.0,
+    "in_p99": 8.0,
+    "in_max": 12,
+    "both_p99": 13.0,
+    "both_max": 79
+   },
+   "ENTITY": {
+    "nodes": 96056,
+    "share": 0.075,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 2.0,
+    "in_max": 5,
+    "both_p99": 7.0,
+    "both_max": 19
+   },
+   "PREDICATE": {
+    "nodes": 62418,
+    "share": 0.0487,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 5.0,
+    "in_p99": 11.0,
+    "in_max": 33,
+    "both_p99": 12.0,
+    "both_max": 34
+   },
+   "ARGUMENT": {
+    "nodes": 110279,
+    "share": 0.0861,
+    "no_incoming_directed": 1.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 0.0,
+    "in_p99": 0.0,
+    "in_max": 0,
+    "both_p99": 2.0,
+    "both_max": 2
+   },
+   "NOUN_PHRASE": {
+    "nodes": 149774,
+    "share": 0.1169,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 9.0,
+    "both_max": 30
+   },
+   "VERB_PHRASE": {
+    "nodes": 35605,
+    "share": 0.0278,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 5.0,
+    "both_max": 9
+   },
+   "CLAUSE": {
+    "nodes": 23840,
+    "share": 0.0186,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 39.0,
+    "both_max": 429
+   },
+   "TOPIC": {
+    "nodes": 66737,
+    "share": 0.0521,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 5.0,
+    "both_max": 21
+   }
+  },
+  "edge_directions": {
+   "CONTAINS": [
+    "SENTENCE->TOKEN 17.45%",
+    "SENTENCE->NOUN_PHRASE 3.85%",
+    "SENTENCE->ENTITY 2.47%"
+   ],
+   "NEXT_TOKEN": [
+    "TOKEN->TOKEN 17.11%"
+   ],
+   "DEP": [
+    "TOKEN->TOKEN 16.66%"
+   ],
+   "BELONGS_TO": [
+    "NOUN_PHRASE->TOKEN 9.33%",
+    "CLAUSE->TOKEN 7.13%",
+    "ENTITY->TOKEN 4.35%"
+   ],
+   "SRL_ARG": [
+    "TOKEN->PREDICATE 2.84%",
+    "ARGUMENT->PREDICATE 2.84%"
+   ],
+   "DISCOURSE": [
+    "TOPIC->SENTENCE 2.27%",
+    "SENTENCE->SENTENCE 0.43%"
+   ],
+   "NEXT_SENT": [
+    "SENTENCE->SENTENCE 0.45%"
+   ],
+   "SEC_HAS_VERSION": [
+    "ENTITY->ENTITY 0.22%"
+   ],
+   "ENTITY_REL": [
+    "ENTITY->ENTITY 0.05%"
+   ],
+   "RST_RELATION": [
+    "SENTENCE->SENTENCE 0.03%"
+   ],
+   "SEC_CAUSES": [
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "NEXT_PARA": [
+    "PARAGRAPH->PARAGRAPH 0.00%"
+   ],
+   "SEC_HAS_SEVERITY": [
+    "ENTITY->ENTITY 0.00%"
+   ]
+  },
+  "graph_max_indegree_median": 7.0,
+  "graph_max_indegree_p99": 13.0,
+  "corr_log_maxindeg_log_size": 0.4789044388274137
+ },
+ "v3_DM": {
+  "nodes": 3232460,
+  "edges": 9915688,
+  "node_types": {
+   "DOCUMENT": {
+    "nodes": 13378,
+    "share": 0.0041,
+    "no_incoming_directed": 1.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 0.0,
+    "in_p99": 0.0,
+    "in_max": 0,
+    "both_p99": 21.0,
+    "both_max": 156
+   },
+   "PARAGRAPH": {
+    "nodes": 15539,
+    "share": 0.0048,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 2.0,
+    "in_max": 2,
+    "both_p99": 120.0,
+    "both_max": 158
+   },
+   "SENTENCE": {
+    "nodes": 110650,
+    "share": 0.0342,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 3.0,
+    "in_p99": 8.0,
+    "in_max": 8,
+    "both_p99": 117.0,
+    "both_max": 1019
+   },
+   "TOKEN": {
+    "nodes": 1869614,
+    "share": 0.5784,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 4.0,
+    "in_p99": 7.0,
+    "in_max": 12,
+    "both_p99": 13.0,
+    "both_max": 79
+   },
+   "ENTITY": {
+    "nodes": 274925,
+    "share": 0.0851,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 2.0,
+    "in_max": 5,
+    "both_p99": 7.0,
+    "both_max": 20
+   },
+   "PREDICATE": {
+    "nodes": 137110,
+    "share": 0.0424,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 5.0,
+    "in_p99": 11.0,
+    "in_max": 41,
+    "both_p99": 12.0,
+    "both_max": 42
+   },
+   "ARGUMENT": {
+    "nodes": 230271,
+    "share": 0.0712,
+    "no_incoming_directed": 1.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 0.0,
+    "in_p99": 0.0,
+    "in_max": 0,
+    "both_p99": 2.0,
+    "both_max": 2
+   },
+   "NOUN_PHRASE": {
+    "nodes": 383126,
+    "share": 0.1185,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 10.0,
+    "both_max": 42
+   },
+   "VERB_PHRASE": {
+    "nodes": 68933,
+    "share": 0.0213,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 5.0,
+    "both_max": 9
+   },
+   "CLAUSE": {
+    "nodes": 53385,
+    "share": 0.0165,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 36.0,
+    "both_max": 429
+   },
+   "TOPIC": {
+    "nodes": 75529,
+    "share": 0.0234,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 21.0,
+    "both_max": 33
+   }
+  },
+  "edge_directions": {
+   "CONTAINS": [
+    "SENTENCE->TOKEN 18.85%",
+    "SENTENCE->NOUN_PHRASE 3.86%",
+    "SENTENCE->ENTITY 2.77%"
+   ],
+   "NEXT_TOKEN": [
+    "TOKEN->TOKEN 18.72%"
+   ],
+   "DEP": [
+    "TOKEN->TOKEN 17.74%"
+   ],
+   "BELONGS_TO": [
+    "NOUN_PHRASE->TOKEN 9.10%",
+    "CLAUSE->TOKEN 5.74%",
+    "ENTITY->TOKEN 5.05%"
+   ],
+   "SRL_ARG": [
+    "TOKEN->PREDICATE 2.32%",
+    "ARGUMENT->PREDICATE 2.32%"
+   ],
+   "DISCOURSE": [
+    "TOPIC->SENTENCE 1.49%",
+    "SENTENCE->SENTENCE 0.94%"
+   ],
+   "NEXT_SENT": [
+    "SENTENCE->SENTENCE 0.98%"
+   ],
+   "SEC_HAS_VERSION": [
+    "ENTITY->ENTITY 0.10%"
+   ],
+   "ENTITY_REL": [
+    "ENTITY->ENTITY 0.02%"
+   ],
+   "NEXT_PARA": [
+    "PARAGRAPH->PARAGRAPH 0.02%"
+   ],
+   "RST_RELATION": [
+    "SENTENCE->SENTENCE 0.02%"
+   ],
+   "SEC_HAS_SEVERITY": [
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "SEC_CLASSIFIED_AS": [
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "SEC_CAUSES": [
+    "ENTITY->ENTITY 0.00%"
+   ]
+  },
+  "graph_max_indegree_median": 7.0,
+  "graph_max_indegree_p99": 17.0,
+  "corr_log_maxindeg_log_size": 0.6556930432555022
+ },
+ "v5_D": {
+  "nodes": 1319834,
+  "edges": 3971436,
+  "node_types": {
+   "DOCUMENT": {
+    "nodes": 13378,
+    "share": 0.0101,
+    "no_incoming_directed": 0.9981,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 0.0,
+    "in_p99": 0.0,
+    "in_max": 1,
+    "both_p99": 15.0,
+    "both_max": 78
+   },
+   "PARAGRAPH": {
+    "nodes": 13392,
+    "share": 0.0101,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 2,
+    "both_p99": 10.0,
+    "both_max": 21
+   },
+   "SENTENCE": {
+    "nodes": 30274,
+    "share": 0.0229,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 5.0,
+    "in_p99": 8.0,
+    "in_max": 8,
+    "both_p99": 107.0,
+    "both_max": 1152
+   },
+   "TOKEN": {
+    "nodes": 678378,
+    "share": 0.514,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 4.0,
+    "in_p99": 8.0,
+    "in_max": 12,
+    "both_p99": 14.0,
+    "both_max": 195
+   },
+   "ENTITY": {
+    "nodes": 90855,
+    "share": 0.0688,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 3.0,
+    "in_max": 5,
+    "both_p99": 10.0,
+    "both_max": 27
+   },
+   "PREDICATE": {
+    "nodes": 63607,
+    "share": 0.0482,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 5.0,
+    "in_p99": 9.0,
+    "in_max": 43,
+    "both_p99": 10.0,
+    "both_max": 44
+   },
+   "ARGUMENT": {
+    "nodes": 110067,
+    "share": 0.0834,
+    "no_incoming_directed": 1.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 0.0,
+    "in_p99": 0.0,
+    "in_max": 0,
+    "both_p99": 2.0,
+    "both_max": 2
+   },
+   "CONCEPT": {
+    "nodes": 48657,
+    "share": 0.0369,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 2.0,
+    "in_p99": 4.0,
+    "in_max": 24,
+    "both_p99": 4.0,
+    "both_max": 24
+   },
+   "NOUN_PHRASE": {
+    "nodes": 146958,
+    "share": 0.1113,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 8.0,
+    "both_max": 31
+   },
+   "VERB_PHRASE": {
+    "nodes": 35318,
+    "share": 0.0268,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 5.0,
+    "both_max": 7
+   },
+   "CLAUSE": {
+    "nodes": 22212,
+    "share": 0.0168,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 38.0,
+    "both_max": 244
+   },
+   "TOPIC": {
+    "nodes": 66738,
+    "share": 0.0506,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 5.0,
+    "both_max": 21
+   }
+  },
+  "edge_directions": {
+   "CONTAINS": [
+    "SENTENCE->TOKEN 17.08%",
+    "SENTENCE->NOUN_PHRASE 3.70%",
+    "SENTENCE->ENTITY 2.29%"
+   ],
+   "NEXT_TOKEN": [
+    "TOKEN->TOKEN 16.74%"
+   ],
+   "DEP": [
+    "TOKEN->TOKEN 16.32%"
+   ],
+   "BELONGS_TO": [
+    "NOUN_PHRASE->TOKEN 8.81%",
+    "CLAUSE->TOKEN 6.47%",
+    "ENTITY->TOKEN 4.51%"
+   ],
+   "SRL_ARG": [
+    "TOKEN->PREDICATE 2.77%",
+    "ARGUMENT->PREDICATE 2.77%"
+   ],
+   "DISCOURSE": [
+    "TOPIC->SENTENCE 2.20%",
+    "SENTENCE->SENTENCE 0.40%"
+   ],
+   "ENTITY_REL": [
+    "ENTITY->CONCEPT 1.40%",
+    "ENTITY->ENTITY 0.02%",
+    "ENTITY->DOCUMENT 0.00%"
+   ],
+   "NEXT_SENT": [
+    "SENTENCE->SENTENCE 0.43%"
+   ],
+   "SEC_HAS_VERSION": [
+    "ENTITY->ENTITY 0.37%"
+   ],
+   "SEC_AFFECTS": [
+    "DOCUMENT->CONCEPT 0.36%",
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "SEC_EXPLOITED_BY": [
+    "DOCUMENT->CONCEPT 0.25%",
+    "ENTITY->ENTITY 0.04%"
+   ],
+   "SEC_CAUSES": [
+    "DOCUMENT->CONCEPT 0.22%",
+    "ENTITY->ENTITY 0.15%"
+   ],
+   "SEC_CLASSIFIED_AS": [
+    "DOCUMENT->CONCEPT 0.19%",
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "SEC_USES_FUNCTION": [
+    "DOCUMENT->CONCEPT 0.15%",
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "SEC_LOCATED_IN": [
+    "ENTITY->ENTITY 0.05%"
+   ],
+   "SEC_MITIGATED_BY": [
+    "DOCUMENT->CONCEPT 0.04%",
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "RST_RELATION": [
+    "SENTENCE->SENTENCE 0.03%"
+   ],
+   "SEC_HAS_SEVERITY": [
+    "DOCUMENT->CONCEPT 0.00%",
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "SEC_THREATENS": [
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "NEXT_PARA": [
+    "PARAGRAPH->PARAGRAPH 0.00%"
+   ]
+  },
+  "graph_max_indegree_median": 7.0,
+  "graph_max_indegree_p99": 15.0,
+  "corr_log_maxindeg_log_size": 0.4351645271333091
+ },
+ "v5_DM": {
+  "nodes": 3249917,
+  "edges": 10076491,
+  "node_types": {
+   "DOCUMENT": {
+    "nodes": 13378,
+    "share": 0.0041,
+    "no_incoming_directed": 0.8908,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 0.0,
+    "in_p99": 5.0,
+    "in_max": 50,
+    "both_p99": 32.0,
+    "both_max": 221
+   },
+   "PARAGRAPH": {
+    "nodes": 15539,
+    "share": 0.0048,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 2.0,
+    "in_max": 2,
+    "both_p99": 102.0,
+    "both_max": 121
+   },
+   "SENTENCE": {
+    "nodes": 91870,
+    "share": 0.0283,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 4.0,
+    "in_p99": 8.0,
+    "in_max": 8,
+    "both_p99": 135.0,
+    "both_max": 1179
+   },
+   "TOKEN": {
+    "nodes": 1869614,
+    "share": 0.5753,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 4.0,
+    "in_p99": 7.0,
+    "in_max": 12,
+    "both_p99": 14.0,
+    "both_max": 195
+   },
+   "ENTITY": {
+    "nodes": 247685,
+    "share": 0.0762,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 4.0,
+    "in_max": 26,
+    "both_p99": 9.0,
+    "both_max": 32
+   },
+   "PREDICATE": {
+    "nodes": 143624,
+    "share": 0.0442,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 5.0,
+    "in_p99": 11.0,
+    "in_max": 135,
+    "both_p99": 12.0,
+    "both_max": 136
+   },
+   "ARGUMENT": {
+    "nodes": 243227,
+    "share": 0.0748,
+    "no_incoming_directed": 1.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 0.0,
+    "in_p99": 0.0,
+    "in_max": 0,
+    "both_p99": 2.0,
+    "both_max": 2
+   },
+   "CONCEPT": {
+    "nodes": 80127,
+    "share": 0.0247,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 2.0,
+    "in_p99": 21.0,
+    "in_max": 152,
+    "both_p99": 21.0,
+    "both_max": 152
+   },
+   "NOUN_PHRASE": {
+    "nodes": 345088,
+    "share": 0.1062,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 9.0,
+    "both_max": 137
+   },
+   "VERB_PHRASE": {
+    "nodes": 68393,
+    "share": 0.021,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 5.0,
+    "both_max": 7
+   },
+   "CLAUSE": {
+    "nodes": 55843,
+    "share": 0.0172,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 37.0,
+    "both_max": 510
+   },
+   "TOPIC": {
+    "nodes": 75529,
+    "share": 0.0232,
+    "no_incoming_directed": 0.0,
+    "no_incoming_with_reverse": 0.0,
+    "in_median": 1.0,
+    "in_p99": 1.0,
+    "in_max": 1,
+    "both_p99": 21.0,
+    "both_max": 33
+   }
+  },
+  "edge_directions": {
+   "CONTAINS": [
+    "SENTENCE->TOKEN 18.55%",
+    "SENTENCE->NOUN_PHRASE 3.42%",
+    "SENTENCE->ENTITY 2.46%"
+   ],
+   "NEXT_TOKEN": [
+    "TOKEN->TOKEN 18.42%"
+   ],
+   "DEP": [
+    "TOKEN->TOKEN 17.64%"
+   ],
+   "BELONGS_TO": [
+    "NOUN_PHRASE->TOKEN 8.32%",
+    "CLAUSE->TOKEN 5.70%",
+    "ENTITY->TOKEN 4.65%"
+   ],
+   "SRL_ARG": [
+    "TOKEN->PREDICATE 2.41%",
+    "ARGUMENT->PREDICATE 2.41%"
+   ],
+   "ENTITY_REL": [
+    "ENTITY->CONCEPT 1.72%",
+    "ENTITY->DOCUMENT 0.04%",
+    "ENTITY->ENTITY 0.01%"
+   ],
+   "DISCOURSE": [
+    "TOPIC->SENTENCE 1.45%",
+    "SENTENCE->SENTENCE 0.74%"
+   ],
+   "NEXT_SENT": [
+    "SENTENCE->SENTENCE 0.78%"
+   ],
+   "SEC_HAS_VERSION": [
+    "ENTITY->ENTITY 0.20%"
+   ],
+   "SEC_CLASSIFIED_AS": [
+    "CONCEPT->CONCEPT 0.17%",
+    "ENTITY->ENTITY 0.10%",
+    "DOCUMENT->CONCEPT 0.08%"
+   ],
+   "SEC_CAUSES": [
+    "ENTITY->ENTITY 0.15%",
+    "DOCUMENT->CONCEPT 0.09%",
+    "CONCEPT->CONCEPT 0.07%"
+   ],
+   "SEC_AFFECTS": [
+    "DOCUMENT->CONCEPT 0.14%",
+    "ENTITY->ENTITY 0.07%",
+    "CONCEPT->CONCEPT 0.02%"
+   ],
+   "SEC_EXPLOITED_BY": [
+    "DOCUMENT->CONCEPT 0.10%",
+    "ENTITY->ENTITY 0.04%",
+    "CONCEPT->CONCEPT 0.01%"
+   ],
+   "SEC_USES_FUNCTION": [
+    "DOCUMENT->CONCEPT 0.06%",
+    "ENTITY->ENTITY 0.00%",
+    "CONCEPT->CONCEPT 0.00%"
+   ],
+   "NEXT_PARA": [
+    "PARAGRAPH->PARAGRAPH 0.02%"
+   ],
+   "SEC_LOCATED_IN": [
+    "ENTITY->ENTITY 0.02%"
+   ],
+   "RST_RELATION": [
+    "SENTENCE->SENTENCE 0.02%"
+   ],
+   "SEC_MITIGATED_BY": [
+    "DOCUMENT->CONCEPT 0.02%",
+    "CONCEPT->CONCEPT 0.00%",
+    "ENTITY->ENTITY 0.00%"
+   ],
+   "SEC_HAS_SEVERITY": [
+    "ENTITY->ENTITY 0.00%",
+    "CONCEPT->CONCEPT 0.00%",
+    "DOCUMENT->CONCEPT 0.00%"
+   ],
+   "SEC_THREATENS": [
+    "ENTITY->ENTITY 0.00%"
+   ]
+  },
+  "graph_max_indegree_median": 7.0,
+  "graph_max_indegree_p99": 38.0,
+  "corr_log_maxindeg_log_size": 0.7858571561952126
+ }
+}
