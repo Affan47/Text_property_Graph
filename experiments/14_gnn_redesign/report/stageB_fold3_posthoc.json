@@ -1,0 +1,326 @@
+[
+ {
+  "graphs": "v5",
+  "view": "D",
+  "contrast": "rgcn - nodes",
+  "metric": "rmse",
+  "difference": -0.0007119389556951058,
+  "low": -0.002314047113181095,
+  "high": 0.0009300067231906377
+ },
+ {
+  "graphs": "v5",
+  "view": "D",
+  "contrast": "rgcn - nodes",
+  "metric": "auroc",
+  "difference": 0.02099761370516793,
+  "low": -0.04727569654083762,
+  "high": 0.0981990109459776
+ },
+ {
+  "graphs": "v5",
+  "view": "D",
+  "contrast": "rgcn - nodes",
+  "metric": "ap",
+  "difference": 0.06886285388553878,
+  "low": -0.01405499850566105,
+  "high": 0.19480027974462813
+ },
+ {
+  "graphs": "v5",
+  "view": "D",
+  "contrast": "rgcn - pooled",
+  "metric": "rmse",
+  "difference": -8.260321468129273e-05,
+  "low": -0.0014490139129209947,
+  "high": 0.0013806333501426584
+ },
+ {
+  "graphs": "v5",
+  "view": "D",
+  "contrast": "rgcn - pooled",
+  "metric": "auroc",
+  "difference": 0.023093635359903074,
+  "low": -0.025751440678111463,
+  "high": 0.08677849155974156
+ },
+ {
+  "graphs": "v5",
+  "view": "D",
+  "contrast": "rgcn - pooled",
+  "metric": "ap",
+  "difference": 0.01976121339527492,
+  "low": -0.07149934423414327,
+  "high": 0.10441462991509075
+ },
+ {
+  "graphs": "v5",
+  "view": "D",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "rmse",
+  "difference": -0.0005963128296102557,
+  "low": -0.002319353784446914,
+  "high": 0.0006681302563058055
+ },
+ {
+  "graphs": "v5",
+  "view": "D",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "auroc",
+  "difference": 0.010115040780710193,
+  "low": -0.03976204405266996,
+  "high": 0.06080922168442488
+ },
+ {
+  "graphs": "v5",
+  "view": "D",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "ap",
+  "difference": 0.009799229916874744,
+  "low": -0.07974632090584832,
+  "high": 0.10114440428684544
+ },
+ {
+  "graphs": "v5",
+  "view": "DM",
+  "contrast": "rgcn - nodes",
+  "metric": "rmse",
+  "difference": -0.0025521021734314893,
+  "low": -0.007047029713557715,
+  "high": 0.0014918364335475113
+ },
+ {
+  "graphs": "v5",
+  "view": "DM",
+  "contrast": "rgcn - nodes",
+  "metric": "auroc",
+  "difference": -0.022701855611354495,
+  "low": -0.0870666486892878,
+  "high": 0.028350979621452027
+ },
+ {
+  "graphs": "v5",
+  "view": "DM",
+  "contrast": "rgcn - nodes",
+  "metric": "ap",
+  "difference": 0.00042775373835794993,
+  "low": -0.11180494749305023,
+  "high": 0.09949251655366212
+ },
+ {
+  "graphs": "v5",
+  "view": "DM",
+  "contrast": "rgcn - pooled",
+  "metric": "rmse",
+  "difference": 0.0008471330740002572,
+  "low": -0.0034700089005392735,
+  "high": 0.004758522112039991
+ },
+ {
+  "graphs": "v5",
+  "view": "DM",
+  "contrast": "rgcn - pooled",
+  "metric": "auroc",
+  "difference": -0.03403497524664314,
+  "low": -0.08241417708458956,
+  "high": 0.005275495867982108
+ },
+ {
+  "graphs": "v5",
+  "view": "DM",
+  "contrast": "rgcn - pooled",
+  "metric": "ap",
+  "difference": -0.02609021600924999,
+  "low": -0.1753213801109168,
+  "high": 0.10105181788511736
+ },
+ {
+  "graphs": "v5",
+  "view": "DM",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "rmse",
+  "difference": 0.00048399235505904443,
+  "low": -0.0027629851530048227,
+  "high": 0.004212565627269465
+ },
+ {
+  "graphs": "v5",
+  "view": "DM",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "auroc",
+  "difference": -0.00299889589343596,
+  "low": -0.04924059022549918,
+  "high": 0.03887548465966531
+ },
+ {
+  "graphs": "v5",
+  "view": "DM",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "ap",
+  "difference": -0.0212066345767946,
+  "low": -0.1254348556053273,
+  "high": 0.061937817639003676
+ },
+ {
+  "graphs": "v3",
+  "view": "D",
+  "contrast": "rgcn - nodes",
+  "metric": "rmse",
+  "difference": -0.0016324928264838667,
+  "low": -0.005008326958164044,
+  "high": 0.0004950112548737027
+ },
+ {
+  "graphs": "v3",
+  "view": "D",
+  "contrast": "rgcn - nodes",
+  "metric": "auroc",
+  "difference": 0.021480215122698355,
+  "low": -0.03324354777718062,
+  "high": 0.08746560141009832
+ },
+ {
+  "graphs": "v3",
+  "view": "D",
+  "contrast": "rgcn - nodes",
+  "metric": "ap",
+  "difference": 0.01598352646305625,
+  "low": -0.0758110149579588,
+  "high": 0.118680678535704
+ },
+ {
+  "graphs": "v3",
+  "view": "D",
+  "contrast": "rgcn - pooled",
+  "metric": "rmse",
+  "difference": 0.0005488849146589689,
+  "low": -0.0004549368143848988,
+  "high": 0.0015946116184031441
+ },
+ {
+  "graphs": "v3",
+  "view": "D",
+  "contrast": "rgcn - pooled",
+  "metric": "auroc",
+  "difference": 0.02573992947964534,
+  "low": -0.02047850276151075,
+  "high": 0.09399259139694027
+ },
+ {
+  "graphs": "v3",
+  "view": "D",
+  "contrast": "rgcn - pooled",
+  "metric": "ap",
+  "difference": -0.013952751217025067,
+  "low": -0.096911156518591,
+  "high": 0.05503147870560344
+ },
+ {
+  "graphs": "v3",
+  "view": "D",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "rmse",
+  "difference": -0.00010580203649081105,
+  "low": -0.0012995428010596681,
+  "high": 0.0010317744255963221
+ },
+ {
+  "graphs": "v3",
+  "view": "D",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "auroc",
+  "difference": 0.004469850767532191,
+  "low": -0.018605764912078583,
+  "high": 0.027468252445632033
+ },
+ {
+  "graphs": "v3",
+  "view": "D",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "ap",
+  "difference": 0.0028107752588191703,
+  "low": -0.029993311150744023,
+  "high": 0.029804060296422838
+ },
+ {
+  "graphs": "v3",
+  "view": "DM",
+  "contrast": "rgcn - nodes",
+  "metric": "rmse",
+  "difference": 0.002501041412429736,
+  "low": -0.0009414695548017268,
+  "high": 0.006589896712148109
+ },
+ {
+  "graphs": "v3",
+  "view": "DM",
+  "contrast": "rgcn - nodes",
+  "metric": "auroc",
+  "difference": 0.007764362289418414,
+  "low": -0.030296156999858517,
+  "high": 0.04825488402074133
+ },
+ {
+  "graphs": "v3",
+  "view": "DM",
+  "contrast": "rgcn - nodes",
+  "metric": "ap",
+  "difference": -0.04762723937308205,
+  "low": -0.14188988283818108,
+  "high": 0.024157087624743948
+ },
+ {
+  "graphs": "v3",
+  "view": "DM",
+  "contrast": "rgcn - pooled",
+  "metric": "rmse",
+  "difference": 0.002431200353897259,
+  "low": -0.0007513946599905147,
+  "high": 0.007211779332546609
+ },
+ {
+  "graphs": "v3",
+  "view": "DM",
+  "contrast": "rgcn - pooled",
+  "metric": "auroc",
+  "difference": -0.005598888770167743,
+  "low": -0.042734546501199136,
+  "high": 0.034511647801647935
+ },
+ {
+  "graphs": "v3",
+  "view": "DM",
+  "contrast": "rgcn - pooled",
+  "metric": "ap",
+  "difference": -0.030313272554969538,
+  "low": -0.14488673959598541,
+  "high": 0.06438864554418446
+ },
+ {
+  "graphs": "v3",
+  "view": "DM",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "rmse",
+  "difference": 1.048171068200182e-05,
+  "low": -0.002793898172751928,
+  "high": 0.0031926070393966622
+ },
+ {
+  "graphs": "v3",
+  "view": "DM",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "auroc",
+  "difference": 0.022281582790184152,
+  "low": -0.010809925849258743,
+  "high": 0.06347051010508889
+ },
+ {
+  "graphs": "v3",
+  "view": "DM",
+  "contrast": "rgcn - rgcn_shuffled",
+  "metric": "ap",
+  "difference": 0.0009509688572963637,
+  "low": -0.0666631831399532,
+  "high": 0.06632682838503934
+ }
+]

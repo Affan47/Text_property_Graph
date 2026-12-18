@@ -1,0 +1,3715 @@
+{
+ "metrics": [
+  {
+   "cell": "reg DM",
+   "arm": "rgcn",
+   "rmse": 0.03534203561656401,
+   "auroc": 0.8818190625744287,
+   "ap": 0.14651284646379753,
+   "logloss": 0.03981707277094358
+  },
+  {
+   "cell": "reg DM",
+   "arm": "rgcn_tuned",
+   "rmse": 0.035304203330698995,
+   "auroc": 0.8675094158347495,
+   "ap": 0.14060805632147827,
+   "logloss": 0.040098923421981306
+  },
+  {
+   "cell": "reg DM",
+   "arm": "nodes_default",
+   "rmse": 0.03641300212882996,
+   "auroc": 0.8771892572692666,
+   "ap": 0.13923142958935286,
+   "logloss": 0.038951685420763126
+  },
+  {
+   "cell": "reg DM",
+   "arm": "nodes_tuned",
+   "rmse": 0.0362355057863833,
+   "auroc": 0.8564160890679432,
+   "ap": 0.08280867557163721,
+   "logloss": 0.04274309487979651
+  },
+  {
+   "cell": "reg DM",
+   "arm": "pooled_default",
+   "rmse": 0.035702582235851224,
+   "auroc": 0.900480782816152,
+   "ap": 0.09969272456213019,
+   "logloss": 0.04022107550570949
+  },
+  {
+   "cell": "reg DM",
+   "arm": "pooled_tuned",
+   "rmse": 0.036345377310478245,
+   "auroc": 0.893829752019409,
+   "ap": 0.09315433889213212,
+   "logloss": 0.03982001810464621
+  },
+  {
+   "cell": "reg DM",
+   "arm": "tabular_default",
+   "rmse": 0.03548168150523323,
+   "auroc": 0.8904422717492663,
+   "ap": 0.13405526378766197,
+   "logloss": 0.041084612709958016
+  },
+  {
+   "cell": "reg DM",
+   "arm": "tabular_tuned",
+   "rmse": 0.036061255633095896,
+   "auroc": 0.8825222730410422,
+   "ap": 0.11280874035112556,
+   "logloss": 0.039931934194294104
+  },
+  {
+   "cell": "cls D",
+   "arm": "rgcn",
+   "rmse": 0.0568055024510414,
+   "auroc": 0.9074188300547792,
+   "ap": 0.07823894553961416,
+   "logloss": 0.0386685539952873
+  },
+  {
+   "cell": "cls D",
+   "arm": "rgcn_tuned",
+   "rmse": 0.054465288160000645,
+   "auroc": 0.9082487960245599,
+   "ap": 0.08009931075624854,
+   "logloss": 0.03766864285083467
+  },
+  {
+   "cell": "cls D",
+   "arm": "nodes_default",
+   "rmse": 0.043702195341341545,
+   "auroc": 0.9067172343079513,
+   "ap": 0.1059756470225944,
+   "logloss": 0.03533793669251058
+  },
+  {
+   "cell": "cls D",
+   "arm": "nodes_tuned",
+   "rmse": 0.07229942956587931,
+   "auroc": 0.8437068314757328,
+   "ap": 0.07453972382152027,
+   "logloss": 0.04853463063296919
+  },
+  {
+   "cell": "cls D",
+   "arm": "pooled_default",
+   "rmse": 0.057190521340047276,
+   "auroc": 0.9113042495387956,
+   "ap": 0.0857216219760465,
+   "logloss": 0.03855122410654295
+  },
+  {
+   "cell": "cls D",
+   "arm": "pooled_tuned",
+   "rmse": 0.06416957995197282,
+   "auroc": 0.9014120724524768,
+   "ap": 0.08183799540490921,
+   "logloss": 0.043829178314165926
+  },
+  {
+   "cell": "cls D",
+   "arm": "tabular_default",
+   "rmse": 0.04300623250523822,
+   "auroc": 0.8993841862417801,
+   "ap": 0.09481675016878219,
+   "logloss": 0.03688774207726408
+  },
+  {
+   "cell": "cls D",
+   "arm": "tabular_tuned",
+   "rmse": 0.04197527692950555,
+   "auroc": 0.9003039709996326,
+   "ap": 0.0939077790275774,
+   "logloss": 0.03566452725657456
+  },
+  {
+   "cell": "cls DM",
+   "arm": "rgcn",
+   "rmse": 0.04548103739225251,
+   "auroc": 0.9224906245332452,
+   "ap": 0.12722255922813558,
+   "logloss": 0.03426066267848158
+  },
+  {
+   "cell": "cls DM",
+   "arm": "rgcn_tuned",
+   "rmse": 0.05054888579912649,
+   "auroc": 0.9171329842847395,
+   "ap": 0.11740544147792868,
+   "logloss": 0.03582918211942491
+  },
+  {
+   "cell": "cls DM",
+   "arm": "nodes_default",
+   "rmse": 0.054752443221075774,
+   "auroc": 0.9126751466367405,
+   "ap": 0.12342916142577225,
+   "logloss": 0.03664346586839995
+  },
+  {
+   "cell": "cls DM",
+   "arm": "nodes_tuned",
+   "rmse": 0.05697902759759897,
+   "auroc": 0.8471861489336794,
+   "ap": 0.12089814233195459,
+   "logloss": 0.042817310085875214
+  },
+  {
+   "cell": "cls DM",
+   "arm": "pooled_default",
+   "rmse": 0.04819949490694207,
+   "auroc": 0.9015037078003075,
+   "ap": 0.08722090810092012,
+   "logloss": 0.03725440420183116
+  },
+  {
+   "cell": "cls DM",
+   "arm": "pooled_tuned",
+   "rmse": 0.0447257489772296,
+   "auroc": 0.9133444479878573,
+   "ap": 0.10046431750326032,
+   "logloss": 0.034820510992476586
+  },
+  {
+   "cell": "cls DM",
+   "arm": "tabular_default",
+   "rmse": 0.044824631295858876,
+   "auroc": 0.9006414474348157,
+   "ap": 0.10237872472572898,
+   "logloss": 0.03723879831535595
+  },
+  {
+   "cell": "cls DM",
+   "arm": "tabular_tuned",
+   "rmse": 0.0414793464231869,
+   "auroc": 0.9049606210212296,
+   "ap": 0.10885254847958689,
+   "logloss": 0.03525414918042906
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "history",
+   "rmse": 0.03190550734882146,
+   "auroc": 0.5815526338098101,
+   "ap": 0.029609119092909343,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "pooled",
+   "rmse": 0.03177281323479921,
+   "auroc": 0.8441539070163613,
+   "ap": 0.11937656364263471,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "pooled_notab",
+   "rmse": 0.03128077082140039,
+   "auroc": 0.676277747950315,
+   "ap": 0.03854887940567027,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "pooled_notab_tuned",
+   "rmse": 0.031141485774795807,
+   "auroc": 0.6880094945523392,
+   "ap": 0.03899791830973467,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "pooled_tuned",
+   "rmse": 0.031306274786847284,
+   "auroc": 0.8563492800368155,
+   "ap": 0.10876692876734198,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "rgcn",
+   "rmse": 0.03071238161154898,
+   "auroc": 0.8639122238324568,
+   "ap": 0.09350625607332781,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "rgcn_notab",
+   "rmse": 0.03084313464934819,
+   "auroc": 0.6986280937021891,
+   "ap": 0.04664179616734977,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "rgcn_notab_tuned",
+   "rmse": 0.03093125006955468,
+   "auroc": 0.7115876328611623,
+   "ap": 0.04929296557895855,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "rgcn_tuned",
+   "rmse": 0.030674742147438167,
+   "auroc": 0.8659267886049224,
+   "ap": 0.09108928096295008,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "tabular",
+   "rmse": 0.030563328262052453,
+   "auroc": 0.8626975508737653,
+   "ap": 0.09063636134977371,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 0",
+   "arm": "tabular_tuned",
+   "rmse": 0.03107800351275645,
+   "auroc": 0.8640902466888154,
+   "ap": 0.08633719491394866,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "history",
+   "rmse": 0.02698978006222179,
+   "auroc": 0.8808734423000069,
+   "ap": 0.22949841296494858,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "pooled",
+   "rmse": 0.027110150847018243,
+   "auroc": 0.9039629260337234,
+   "ap": 0.28296345924345456,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "pooled_notab",
+   "rmse": 0.02744866976428032,
+   "auroc": 0.8647070696469011,
+   "ap": 0.23189590268195884,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "pooled_notab_tuned",
+   "rmse": 0.027137989494379365,
+   "auroc": 0.871331053887236,
+   "ap": 0.244074284535937,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "pooled_tuned",
+   "rmse": 0.026795111301698628,
+   "auroc": 0.9042350063175911,
+   "ap": 0.2782502619414995,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "rgcn",
+   "rmse": 0.02744229547741798,
+   "auroc": 0.8964851587067709,
+   "ap": 0.24145041649542148,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "rgcn_notab",
+   "rmse": 0.02682187828137303,
+   "auroc": 0.864690316929126,
+   "ap": 0.24895313551187606,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "rgcn_notab_tuned",
+   "rmse": 0.026467358155368704,
+   "auroc": 0.8713819175604813,
+   "ap": 0.2484915675120467,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "rgcn_tuned",
+   "rmse": 0.027440599836823044,
+   "auroc": 0.8886101703125695,
+   "ap": 0.23241218004094355,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "tabular",
+   "rmse": 0.026950018044083625,
+   "auroc": 0.8848301112945611,
+   "ap": 0.2347036659874242,
+   "logloss": NaN
+  },
+  {
+   "cell": "forecast day 7",
+   "arm": "tabular_tuned",
+   "rmse": 0.026714300691656857,
+   "auroc": 0.8768578360332795,
+   "ap": 0.25140554330140197,
+   "logloss": NaN
+  }
+ ],
+ "intervals": [
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -3.783228586501375e-05,
+   "low": -0.0015091757145957506,
+   "high": 0.0012107283970375705,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.014309646739678938,
+   "low": -0.03536199204785753,
+   "high": 0.00500022525925077,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.005904790142319286,
+   "low": -0.04011306702847665,
+   "high": 0.029995456772772853,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.00028185065103771554,
+   "low": -0.0005796864574295863,
+   "high": 0.0011265413384294492,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "nodes: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00017749634244665634,
+   "low": -0.002857797170545154,
+   "high": 0.002053513448441121,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "nodes: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.02077316820132331,
+   "low": -0.07015276144534469,
+   "high": 0.0246002717284433,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "nodes: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.05642275401771565,
+   "low": -0.1436765965316139,
+   "high": 0.014670832000348622,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "nodes: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.003791409459033382,
+   "low": 0.0014364589597580307,
+   "high": 0.006399335944409612,
+   "reading": "worse"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0010709665122659432,
+   "low": -0.0035358902673921595,
+   "high": 0.0011833039066921234,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.00462980530516186,
+   "low": -0.026200572573992817,
+   "high": 0.03628958975807959,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.007281416874444677,
+   "low": -0.06475495050544995,
+   "high": 0.0646925926693989,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.0008653873501804591,
+   "low": -0.0007586390786639181,
+   "high": 0.002713197769442363,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0008934701698192868,
+   "low": -0.0030402116938717063,
+   "high": 0.001308780485811557,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.025402973506485172,
+   "low": -0.032606727253494706,
+   "high": 0.08373574227434089,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.06370417089216032,
+   "low": -0.004913557416754557,
+   "high": 0.1416589800399068,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0029260221088529227,
+   "low": -0.006012804864575022,
+   "high": -0.0003705599250747443,
+   "reading": "better"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0009313024556843006,
+   "low": -0.003281558984684879,
+   "high": 0.001518774589015404,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.011093326766806234,
+   "low": -0.04184823014464071,
+   "high": 0.06729214755144956,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.057799380749841034,
+   "low": -0.012261196733079844,
+   "high": 0.13540977426413586,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0026441714578152075,
+   "low": -0.005624495482881016,
+   "high": 1.682534454562547e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "pooled: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.0006427950746270214,
+   "low": -0.00012971292555370451,
+   "high": 0.0015839389347395878,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "pooled: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.006651030796743074,
+   "low": -0.023247386701990894,
+   "high": 0.012263241270857093,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "pooled: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.006538385669998076,
+   "low": -0.04070960011131517,
+   "high": 0.02202445050802538,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "pooled: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.00040105740106329143,
+   "low": -0.0018617098906990198,
+   "high": 0.001013339945371023,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00036054661928720393,
+   "low": -0.0023099491778709675,
+   "high": 0.001538514373089716,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.018661720241723478,
+   "low": -0.047100053359137195,
+   "high": 0.0063783990002037275,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.04682012190166736,
+   "low": -0.014590877943971427,
+   "high": 0.11254440916750337,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.00040400273476590696,
+   "low": -0.0026197500652600054,
+   "high": 0.0017741932776144478,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0010033416939142254,
+   "low": -0.0030175926064718857,
+   "high": 0.000923291587147043,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.012010689444980405,
+   "low": -0.04087497338628667,
+   "high": 0.013644660733526343,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.05335850757166544,
+   "low": 0.0005218126098537545,
+   "high": 0.11448794158737689,
+   "reading": "better"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -2.945333702615571e-06,
+   "low": -0.0026077274565039633,
+   "high": 0.002066250468312238,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0010411739797792391,
+   "low": -0.003068926923498917,
+   "high": 0.000760784043720622,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.026320336184659343,
+   "low": -0.05592316662975691,
+   "high": 0.0009826187387477479,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.04745371742934614,
+   "low": -0.005545236251223285,
+   "high": 0.10912919454392277,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.0002789053173351,
+   "low": -0.00215153422891742,
+   "high": 0.0023809300680753065,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "tabular: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.0005795741278626614,
+   "low": -0.0002995136611809564,
+   "high": 0.0016639112294362314,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "tabular: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.00791999870822424,
+   "low": -0.032635734198978306,
+   "high": 0.017750109260778968,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "tabular: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.021246523436536387,
+   "low": -0.05806050248121489,
+   "high": 0.006540693504155087,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "tabular: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0011526785156639103,
+   "low": -0.002225174969985087,
+   "high": -0.00014655682729558916,
+   "reading": "better"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0001396458886692209,
+   "low": -0.0019247966835612873,
+   "high": 0.0015179518019892409,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.008623209174837831,
+   "low": -0.04562477875175108,
+   "high": 0.027026358527347742,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.012457582676135587,
+   "low": -0.0454272644307884,
+   "high": 0.07813053831516663,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.001267539939014431,
+   "low": -0.003609963776233564,
+   "high": 0.0006671952793688455,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0007192200165318824,
+   "low": -0.0026734977558073468,
+   "high": 0.0010763230257694887,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.0007032104666135908,
+   "low": -0.03646919918460499,
+   "high": 0.0333329319806539,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.033704106112671973,
+   "low": -0.01799269879162377,
+   "high": 0.09679912923227366,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.00011486142335052075,
+   "low": -0.00190183392829842,
+   "high": 0.001544568878673974,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0007570523023968962,
+   "low": -0.002613974052438891,
+   "high": 0.0011049158223092053,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.01501285720629253,
+   "low": -0.04653070135131503,
+   "high": 0.015745138103468063,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.02779931597035269,
+   "low": -0.02333990501940748,
+   "high": 0.09306806425608755,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.00016698922768719482,
+   "low": -0.0014586141514961032,
+   "high": 0.0018048034579841706,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn: tuned - default",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.002340214291040754,
+   "low": -0.015087200243565652,
+   "high": 0.007564096347950359,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.0008299659697805328,
+   "low": -0.009896593010578842,
+   "high": 0.012065113188320636,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn: tuned - default",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.0018603652166343826,
+   "low": -0.014006026291928134,
+   "high": 0.016662780746023488,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0009999111444526213,
+   "low": -0.006028246853939604,
+   "high": 0.002825835175007433,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "nodes: tuned - default",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.028597234224537776,
+   "low": 0.012202841032064095,
+   "high": 0.04600971057116097,
+   "reading": "worse"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "nodes: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.06301040283221845,
+   "low": -0.11184116139197248,
+   "high": -0.020512536029864234,
+   "reading": "worse"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "nodes: tuned - default",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.03143592320107415,
+   "low": -0.06910055457323354,
+   "high": 0.0005528301986415982,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "nodes: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.013196693940458614,
+   "low": 0.005866658634916716,
+   "high": 0.022539268802441708,
+   "reading": "worse"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.013103307109699851,
+   "low": 0.0005906054594796119,
+   "high": 0.029460604214284536,
+   "reading": "worse"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.000701595746828132,
+   "low": -0.021529052015564452,
+   "high": 0.025955370116544873,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.02773670148298024,
+   "low": -0.06517996239542319,
+   "high": 0.0012832963078197228,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.003330617302776717,
+   "low": -0.0011276490217100607,
+   "high": 0.009784993710279485,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.015493927114837925,
+   "low": -0.033942464892353155,
+   "high": 0.0006465048538952972,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.0637119985790466,
+   "low": 0.02248500603402424,
+   "high": 0.1105938394358002,
+   "reading": "better"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.003699221718093898,
+   "low": -0.020951147136813956,
+   "high": 0.025539152089976973,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.009866076637681897,
+   "low": -0.019132440558717868,
+   "high": -0.0027802007246581235,
+   "reading": "better"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.01783414140587868,
+   "low": -0.03775952021413807,
+   "high": 0.002219754169726776,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.06454196454882713,
+   "low": 0.022346403786968148,
+   "high": 0.11337780936128915,
+   "reading": "better"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.005559586934728281,
+   "low": -0.021257310381782482,
+   "high": 0.028900264153356062,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.010865987782134517,
+   "low": -0.02074973152619772,
+   "high": -0.002900809239972739,
+   "reading": "better"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "pooled: tuned - default",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.006979058611925553,
+   "low": -0.006746715730523679,
+   "high": 0.02367984728008059,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "pooled: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.009892177086318931,
+   "low": -0.032015563602142756,
+   "high": 0.0069484843396852534,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "pooled: tuned - default",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.0038836265711372914,
+   "low": -0.02332466439838997,
+   "high": 0.018190883622862246,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "pooled: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.005277954207622976,
+   "low": -0.0009135705656727637,
+   "high": 0.01483803277687534,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.00038501888900587254,
+   "low": -0.017126716834661933,
+   "high": 0.015708157834745728,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.00388541948401635,
+   "low": -0.024576318381707502,
+   "high": 0.01612762697441631,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.007482676436432337,
+   "low": -0.031754833208943456,
+   "high": 0.017286102739862613,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.0001173298887443483,
+   "low": -0.006233607686592038,
+   "high": 0.006243739443393859,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.007364077500931427,
+   "low": -0.02334830052024871,
+   "high": 0.00781881361757741,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.006006757602302582,
+   "low": -0.016140984860768443,
+   "high": 0.03171286791026125,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.0035990498652950452,
+   "low": -0.03616552759145519,
+   "high": 0.028383294751707415,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0051606243188786274,
+   "low": -0.014666731006290214,
+   "high": 0.0020097526701666484,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.00970429179197218,
+   "low": -0.02815899975894232,
+   "high": 0.010971099194789903,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.006836723572083115,
+   "low": -0.01635022721692994,
+   "high": 0.03315255256904663,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.0017386846486606628,
+   "low": -0.03966403363331529,
+   "high": 0.03245817307440909,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.006160535463331248,
+   "low": -0.01634250521646494,
+   "high": 0.0021951156990676294,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "tabular: tuned - default",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.001030955575732663,
+   "low": -0.0035176291784940364,
+   "high": 0.0014448315147420631,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "tabular: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.0009197847578525486,
+   "low": -0.007324997963572815,
+   "high": 0.009628997583132095,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "tabular: tuned - default",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.000908971141204773,
+   "low": -0.025409840670949528,
+   "high": 0.016190773816085063,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "tabular: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0012232148206895125,
+   "low": -0.002161390304433833,
+   "high": -0.00020412720706183945,
+   "reading": "better"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.013799269945803183,
+   "low": 0.00122217353378499,
+   "high": 0.029761354543702368,
+   "reading": "worse"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.008034643812999277,
+   "low": -0.019491620666351774,
+   "high": 0.03627192731128687,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.016577804629168004,
+   "low": -0.08281560936108935,
+   "high": 0.03309815325407473,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.0017808119180232173,
+   "low": -0.0028903567769021136,
+   "high": 0.008337888152990408,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.014830225521535845,
+   "low": 0.0015293811624219667,
+   "high": 0.031798870179356724,
+   "reading": "worse"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.007114859055146727,
+   "low": -0.01926000911482589,
+   "high": 0.03287405645582221,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.015668833487963232,
+   "low": -0.07865952990428389,
+   "high": 0.033103370121189475,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.00300402673871273,
+   "low": -0.001659664421438272,
+   "high": 0.009543556754921537,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.012490011230495092,
+   "low": 0.0008862002015601388,
+   "high": 0.027660362223058114,
+   "reading": "worse"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.00794482502492726,
+   "low": -0.01868204482383223,
+   "high": 0.034176297432948866,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.013808468271328849,
+   "low": -0.07868791537693591,
+   "high": 0.03672898843074154,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.0020041155942601085,
+   "low": -0.0020571531316995275,
+   "high": 0.0071570413446068615,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn: tuned - default",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.00506784840687397,
+   "low": -0.00295110057012912,
+   "high": 0.01466210550769297,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.005357640248505424,
+   "low": -0.0175348986519832,
+   "high": 0.002688288775316252,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn: tuned - default",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.009817117750206869,
+   "low": -0.040312715007887495,
+   "high": 0.01849963021813063,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.0015685194409433278,
+   "low": -0.001027517920741155,
+   "high": 0.005114869183980194,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "nodes: tuned - default",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.0022265843765231913,
+   "low": -0.012464369011607593,
+   "high": 0.018495956831397885,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "nodes: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.06548899770306116,
+   "low": -0.12002886719869332,
+   "high": -0.016890441887327072,
+   "reading": "worse"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "nodes: tuned - default",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.00253101909381766,
+   "low": -0.07344883749920365,
+   "high": 0.07809932671809561,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "nodes: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.006173844217475267,
+   "low": -0.0013692013196337424,
+   "high": 0.014079008363821432,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.009271405828823267,
+   "low": -0.02402924205617359,
+   "high": 0.0033051736541835756,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.009815477896504521,
+   "low": -0.007608320917732384,
+   "high": 0.03257444858217365,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.0037933978023633186,
+   "low": -0.04697759061812325,
+   "high": 0.05375686304587448,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (default)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.002382803189918364,
+   "low": -0.007858511608896262,
+   "high": 0.001816567223168073,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.011497990205346458,
+   "low": -0.02361701080635919,
+   "high": 0.0006081353872256835,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.07530447559956568,
+   "low": 0.029017290253282202,
+   "high": 0.1282302804108055,
+   "reading": "better"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.006324416896180979,
+   "low": -0.07118767758061875,
+   "high": 0.06819494808349084,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (tuned)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.008556647407393632,
+   "low": -0.015194432363796539,
+   "high": -0.0027374557977744044,
+   "reading": "better"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.006430141798472488,
+   "low": -0.015798401262385277,
+   "high": 0.0034429591171548906,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.06994683535106025,
+   "low": 0.025966118019107816,
+   "high": 0.12056334326226377,
+   "reading": "better"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "ap",
+   "primary": true,
+   "difference": -0.0034927008540258904,
+   "low": -0.0768811173038847,
+   "high": 0.05212634360113543,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.006988127966450304,
+   "low": -0.012430088854972673,
+   "high": -0.0020683101531062237,
+   "reading": "better"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "pooled: tuned - default",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.0034737459297124657,
+   "low": -0.010889080318060674,
+   "high": 0.0018944473907900564,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "pooled: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.011840740187549725,
+   "low": -0.013856517196983423,
+   "high": 0.04287685792885721,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "pooled: tuned - default",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.013243409402340178,
+   "low": -0.015415513556157468,
+   "high": 0.04662331133285022,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "pooled: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0024338932093545774,
+   "low": -0.007694045086213819,
+   "high": 0.0010767767851268184,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.0027184575146895554,
+   "low": -0.012876428984552121,
+   "high": 0.007225186018001164,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.02098691673293753,
+   "low": -0.0043987246969250625,
+   "high": 0.05188557498777583,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.04000165112721543,
+   "low": 0.0006808571324483339,
+   "high": 0.0872936465731423,
+   "reading": "better"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0029937415233495758,
+   "low": -0.008296514644824496,
+   "high": 0.0013687343837209993,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.0007552884150229103,
+   "low": -0.008873254285116126,
+   "high": 0.010919252902217466,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.009146176545387807,
+   "low": -0.011780119053760816,
+   "high": 0.03095890446450282,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.026758241724875252,
+   "low": -0.024578111553127363,
+   "high": 0.08462659551944833,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0005598483139949983,
+   "low": -0.003831906673227667,
+   "high": 0.0028837606860795226,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.005823136821896881,
+   "low": -0.006393705388814248,
+   "high": 0.019553536533603876,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.003788536296882383,
+   "low": -0.018645204817447074,
+   "high": 0.026457480122634137,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.016941123974668387,
+   "low": -0.03270385765718697,
+   "high": 0.07187587763931702,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.0010086711269483295,
+   "low": -0.0027465194952955574,
+   "high": 0.005397626922930226,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "tabular: tuned - default",
+   "metric": "rmse",
+   "primary": false,
+   "difference": -0.003345284872671976,
+   "low": -0.0066343928679056365,
+   "high": -0.000813353461328759,
+   "reading": "better"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "tabular: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.00431917358641376,
+   "low": -0.006091117532016242,
+   "high": 0.015509586899208845,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "tabular: tuned - default",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.006473823753857924,
+   "low": -0.016356671751091383,
+   "high": 0.032706059627298736,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "tabular: tuned - default",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0019846491349269054,
+   "low": -0.003074563544859777,
+   "high": -0.0010036601091310286,
+   "reading": "better"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.0006564060963936303,
+   "low": -0.009072763707422365,
+   "high": 0.010511656806292572,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.021849177098429373,
+   "low": -0.001283867394658444,
+   "high": 0.04610073560373639,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.02484383450240659,
+   "low": -0.030171759264919582,
+   "high": 0.08002263903444036,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.002978135636874374,
+   "low": -0.006025550467692198,
+   "high": 0.00032121224217799025,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.004001690969065606,
+   "low": -0.004021931483954308,
+   "high": 0.01328997853612425,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.017530003512015613,
+   "low": -0.005595171005528564,
+   "high": 0.03934421266917017,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.018370010748548667,
+   "low": -0.04582542294103531,
+   "high": 0.07627772588924955,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": -0.0009934865019474686,
+   "low": -0.0037972732394777995,
+   "high": 0.0021399044932648497,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "rmse",
+   "primary": false,
+   "difference": 0.009069539375939576,
+   "low": -0.0029967513324103134,
+   "high": 0.023667179173493896,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.012172363263510188,
+   "low": -0.01315641054164502,
+   "high": 0.03583514998276964,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "ap",
+   "primary": true,
+   "difference": 0.008552892998341796,
+   "low": -0.05574230323213446,
+   "high": 0.06442911405173762,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "logloss",
+   "primary": false,
+   "difference": 0.0005750329389958592,
+   "low": -0.003244541140700631,
+   "high": 0.005884501884922733,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 8.811542020648113e-05,
+   "low": -0.00011801798595112496,
+   "high": 0.0003267434126788622,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.012959539158973188,
+   "low": -0.03980375705901645,
+   "high": 0.0723295820042984,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.0026511694116087754,
+   "low": -0.015806224014549747,
+   "high": 0.02705049874741121,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -3.7639464110809236e-05,
+   "low": -0.0006820665099673705,
+   "high": 0.0007014174928558829,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.0020145647724657987,
+   "low": -0.023381494047469555,
+   "high": 0.02796876311992037,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.0024169751103777365,
+   "low": -0.03631071097350399,
+   "high": 0.03237656295713937,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00013928504660458765,
+   "low": -0.0006442289788503324,
+   "high": 0.00015044925462054287,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.011731746602024052,
+   "low": -0.02092681078267549,
+   "high": 0.04312657862648617,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.00044903890406438815,
+   "low": -0.016094659453067088,
+   "high": 0.013641325148184912,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00046653844795193006,
+   "low": -0.002150233154433633,
+   "high": 0.0009346941877474155,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.012195373020454436,
+   "low": -0.02009657310535385,
+   "high": 0.04561669066191213,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.010609634875292729,
+   "low": -0.05394713363798828,
+   "high": 0.029916220648549603,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.00051467525070399,
+   "low": -0.0001713252952554886,
+   "high": 0.0014220473170003605,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.0013926958150499934,
+   "low": -0.028970725335825186,
+   "high": 0.03227543603422398,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.00429916643582505,
+   "low": -0.02435658524011255,
+   "high": 0.015951671292844822,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00021023570524112897,
+   "low": -0.0004628203772987056,
+   "high": 4.629938440141229e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.02357813830882318,
+   "low": -0.030029971036368504,
+   "high": 0.07769094748569044,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.010295047269223891,
+   "low": -0.005567962175818019,
+   "high": 0.03141653815280976,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0006315326394091124,
+   "low": -0.0019735157707573545,
+   "high": 0.00041809485253488366,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.009577508568106841,
+   "low": -0.023040156736217465,
+   "high": 0.044358963824053514,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.0176776478043919,
+   "low": -0.062020362735934934,
+   "high": 0.02426579070071035,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00040326136531827484,
+   "low": -0.0012360874611441078,
+   "high": 0.0002506314848251845,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.0018365419161071594,
+   "low": -0.026676436595741104,
+   "high": 0.02994567638210182,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.004752086049001417,
+   "low": -0.02817855308738931,
+   "high": 0.032116888322692265,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - history (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0009742572792667866,
+   "low": -0.002259347640355684,
+   "high": 9.084175126619084e-06,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - history (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.1300349990513521,
+   "low": 0.05119875059217818,
+   "high": 0.20830730799958436,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - history (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.019683846486049213,
+   "low": 0.0038385185545345185,
+   "high": 0.04872871413797836,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0007640215740256577,
+   "low": -0.00200399209597134,
+   "high": 0.00018460287451055305,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.10645686074252891,
+   "low": 0.028807447386632767,
+   "high": 0.18571866609013693,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.009388799216825321,
+   "low": -0.0022209853323411923,
+   "high": 0.03055601759200077,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0008275038360650189,
+   "low": -0.002173386349639452,
+   "high": 0.0005335365732922849,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.28253761287900503,
+   "low": 0.21530339873579096,
+   "high": 0.35087061937259684,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.05672807582103932,
+   "low": 0.02536076115243115,
+   "high": 0.11957016471317189,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0004376361720521978,
+   "low": -0.0010127644307096739,
+   "high": -8.243357193326849e-05,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.022350345751874046,
+   "low": -0.03357234862458309,
+   "high": 0.07936044604931725,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.008092916761679503,
+   "low": -0.018099119192058352,
+   "high": 0.030461435708786525,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0002983511254476101,
+   "low": -0.0005294350278339424,
+   "high": -8.85971565737635e-05,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.010618599149849995,
+   "low": -0.04083745425012494,
+   "high": 0.06141402770985334,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.0076438778576151155,
+   "low": -0.011165744671234254,
+   "high": 0.027585532981534377,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00062473652742107,
+   "low": -0.0019365177323517153,
+   "high": 0.0004902367961681255,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.09472511414050486,
+   "low": 0.009418183319064622,
+   "high": 0.17855684865103644,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.00893976031276093,
+   "low": -0.006977305762497277,
+   "high": 0.03757991577304497,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0007640215740256577,
+   "low": -0.00200399209597134,
+   "high": 0.00018460287451055305,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.10645686074252891,
+   "low": 0.028807447386632767,
+   "high": 0.18571866609013693,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.009388799216825321,
+   "low": -0.0022209853323411923,
+   "high": 0.03055601759200077,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0013421790867690088,
+   "low": -0.0027001981015426064,
+   "high": -0.00015102287149360006,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.28114491706395506,
+   "low": 0.21112716210465027,
+   "high": 0.35203652784471406,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.06102724225686438,
+   "low": 0.02980556277996005,
+   "high": 0.12097374455068279,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0008275038360650189,
+   "low": -0.002173386349639452,
+   "high": 0.0005335365732922849,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.28253761287900503,
+   "low": 0.21530339873579096,
+   "high": 0.35087061937259684,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.05672807582103932,
+   "low": 0.02536076115243115,
+   "high": 0.11957016471317189,
+   "reading": "better"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0010604316232502332,
+   "low": -0.002701777008177725,
+   "high": 6.132821485085792e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.019758316816095477,
+   "low": -0.01715692792368153,
+   "high": 0.06187051856465087,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.025870307569306895,
+   "low": -0.08616626814821779,
+   "high": 0.02425365275563817,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0005938931752983032,
+   "low": -0.0018120917316412342,
+   "high": 0.00036760125223923395,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.007562943795641042,
+   "low": -0.025977727607906967,
+   "high": 0.04547440600493264,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.015260672694014165,
+   "low": -0.07025128014263236,
+   "high": 0.030281250546290137,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.00014905334949652445,
+   "low": -0.00036447064295105826,
+   "high": 0.0007019034408376519,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.0012146729586913541,
+   "low": -0.02921114734237764,
+   "high": 0.033872397083413226,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.0028698947235541034,
+   "low": -0.03824349895311166,
+   "high": 0.038044254302741026,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0003656219012074656,
+   "low": -0.001276047588821301,
+   "high": 0.0003497276642502706,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.00017802285635863945,
+   "low": -0.031505744314402576,
+   "high": 0.02885180361628653,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.007169061159379153,
+   "low": -0.037647707413305545,
+   "high": 0.04323531918712258,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00035452012600432626,
+   "low": -0.0008645698118990804,
+   "high": 2.5565177726975054e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.006691600631355455,
+   "low": -0.016998280559517753,
+   "high": 0.03832060469858861,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.0004615679998293376,
+   "low": -0.01951651767131518,
+   "high": 0.023063945668809538,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -1.6956405949321297e-06,
+   "low": -0.0015250816189054984,
+   "high": 0.001050301401221426,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.007874988394201532,
+   "low": -0.03334008502547182,
+   "high": 0.013401334361936704,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.009038236454477882,
+   "low": -0.039572300386690205,
+   "high": 0.020417525509303213,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00031068026990095643,
+   "low": -0.0008525103519147,
+   "high": 0.00018449668691280892,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.006623984240334902,
+   "low": -0.012105299561442554,
+   "high": 0.025499075777392473,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.012178381853978171,
+   "low": -0.009635670528784807,
+   "high": 0.038037860402873935,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00031503954531962445,
+   "low": -0.0013596919376823206,
+   "high": 0.0006320828582292077,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.0002720802838677372,
+   "low": -0.02929195755353646,
+   "high": 0.03708096059831489,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.004713197301955024,
+   "low": -0.040000225026781744,
+   "high": 0.03189398488977715,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular: tuned - default",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00023571735242677028,
+   "low": -0.0009641556817523302,
+   "high": 0.0005651648010848164,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular: tuned - default",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.007972275261281836,
+   "low": -0.04705743295363172,
+   "high": 0.027946981650130587,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular: tuned - default",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.016701877313977754,
+   "low": -0.014166848981815005,
+   "high": 0.05091609918166198,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0006706313390106633,
+   "low": -0.001536611531681708,
+   "high": 6.737542054921473e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 5.086367324536045e-05,
+   "low": -0.03773644190311349,
+   "high": 0.03906932284796175,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.004417282976109743,
+   "low": -0.03420287686665033,
+   "high": 0.04715338224504782,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.0006454885351244242,
+   "low": -0.0010744930812428427,
+   "high": 0.0023224433788365533,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.015624836005021802,
+   "low": -0.04972783969715445,
+   "high": 0.014961030682945424,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.045838081900555924,
+   "low": -0.09218713227215272,
+   "high": -0.0030581368650973817,
+   "reading": "worse"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.0007262991451661954,
+   "low": 3.980299213311398e-05,
+   "high": 0.001718612404609098,
+   "reading": "worse"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.011752334279289966,
+   "low": -0.012795194497508528,
+   "high": 0.041106430083938494,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.018993363260458418,
+   "low": -0.05228153967281191,
+   "high": 0.00876717628341882,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - history (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0005224219068530871,
+   "low": -0.0012403385337233534,
+   "high": 4.5321991864062395e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - history (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.009491524739525437,
+   "low": -0.039921571932023295,
+   "high": 0.01748749958435509,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - history (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.018993154547098167,
+   "low": -0.008834182186566685,
+   "high": 0.05198946079883251,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.00014820943215757622,
+   "low": -0.0008569931648770487,
+   "high": 0.0011377543815076893,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.009542388412770797,
+   "low": -0.05671564361855689,
+   "high": 0.03390165548996073,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.014575871570988424,
+   "low": -0.0366200450949503,
+   "high": 0.06813143370386324,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (best settings)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00027547937056493846,
+   "low": -0.001633775406989608,
+   "high": 0.0009564674960803089,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (best settings)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.004015606266727434,
+   "low": -0.06111784800797007,
+   "high": 0.049751482735234956,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (best settings)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.02190713033645341,
+   "low": -0.037949582429480704,
+   "high": 0.07956090389722005,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.0006267914829072935,
+   "low": -0.001646434791059996,
+   "high": 0.00028163890414709835,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -1.6752717775192495e-05,
+   "low": -0.039985989377501766,
+   "high": 0.0354621764052708,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.01705723282991725,
+   "low": -0.02627621699497915,
+   "high": 0.06356123010948529,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00031611121300633707,
+   "low": -0.0012879120530296451,
+   "high": 0.0005520378995819806,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.006640736958110094,
+   "low": -0.04310316852305251,
+   "high": 0.025929149235224016,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.004878850975939081,
+   "low": -0.03606106328407536,
+   "high": 0.04803986069177496,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.00045888970205853265,
+   "low": -0.0005310795841768308,
+   "high": 0.0014812646716400976,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.0161663726531057,
+   "low": -0.055016182132576,
+   "high": 0.020694932803774102,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.0023974897170102537,
+   "low": -0.050340407608881615,
+   "high": 0.055779287151318926,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.00014820943215757622,
+   "low": -0.0008569931648770487,
+   "high": 0.0011377543815076893,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.009542388412770797,
+   "low": -0.05671564361855689,
+   "high": 0.03390165548996073,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.014575871570988424,
+   "low": -0.0366200450949503,
+   "high": 0.06813143370386324,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -3.976201813816818e-05,
+   "low": -0.0014764374440063106,
+   "high": 0.0012624577037419374,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.003956668994554402,
+   "low": -0.05461890270679684,
+   "high": 0.061186502477608797,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.0052052530224756585,
+   "low": -0.055124190719897125,
+   "high": 0.06260506180198791,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": -0.00027547937056493846,
+   "low": -0.001633775406989608,
+   "high": 0.0009564674960803089,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.004015606266727434,
+   "low": -0.06111784800797007,
+   "high": 0.049751482735234956,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.02190713033645341,
+   "low": -0.037949582429480704,
+   "high": 0.07956090389722005,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.0003321446303997319,
+   "low": -0.0014265322274672112,
+   "high": 0.002303289942812933,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.007477767326952533,
+   "low": -0.04456828230506491,
+   "high": 0.027729959087993427,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.041513042748033066,
+   "low": -0.09023781501414212,
+   "high": 0.0006201107955171327,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.0006471841757193564,
+   "low": -0.000980820530180001,
+   "high": 0.002399309722224919,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": -0.007749847610820271,
+   "low": -0.046857457973576155,
+   "high": 0.029733681644080107,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.03679984544607804,
+   "low": -0.08774510907919604,
+   "high": 0.006176543982000198,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.0004922774333343573,
+   "low": -0.0007827370655484323,
+   "high": 0.0021498920333110714,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.011655047412209662,
+   "low": -0.03117219915285679,
+   "high": 0.05764652599595401,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (default)",
+   "metric": "ap",
+   "primary": false,
+   "difference": 0.006746750507997218,
+   "low": -0.035774832518235135,
+   "high": 0.050694404618062176,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "rmse",
+   "primary": true,
+   "difference": 0.0007279947857611275,
+   "low": -0.00026283511624679415,
+   "high": 0.002278340988338353,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "auroc",
+   "primary": false,
+   "difference": 0.019627322673491498,
+   "low": -0.007444090880717881,
+   "high": 0.05115192483884093,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (tuned)",
+   "metric": "ap",
+   "primary": false,
+   "difference": -0.009955126805980536,
+   "low": -0.04241733914734983,
+   "high": 0.023631223419423968,
+   "reading": "no established difference"
+  }
+ ],
+ "helps": [
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn: tuned - default",
+   "difference": -3.783228586501375e-05,
+   "low": -0.0015091757145957506,
+   "high": 0.0012107283970375705,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "nodes: tuned - default",
+   "difference": -0.00017749634244665634,
+   "low": -0.002857797170545154,
+   "high": 0.002053513448441121,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "pooled: tuned - default",
+   "difference": 0.0006427950746270214,
+   "low": -0.00012971292555370451,
+   "high": 0.0015839389347395878,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "tabular: tuned - default",
+   "difference": 0.0005795741278626614,
+   "low": -0.0002995136611809564,
+   "high": 0.0016639112294362314,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn: tuned - default",
+   "difference": 0.0018603652166343826,
+   "low": -0.014006026291928134,
+   "high": 0.016662780746023488,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "nodes: tuned - default",
+   "difference": -0.03143592320107415,
+   "low": -0.06910055457323354,
+   "high": 0.0005528301986415982,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "pooled: tuned - default",
+   "difference": -0.0038836265711372914,
+   "low": -0.02332466439838997,
+   "high": 0.018190883622862246,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "tabular: tuned - default",
+   "difference": -0.000908971141204773,
+   "low": -0.025409840670949528,
+   "high": 0.016190773816085063,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn: tuned - default",
+   "difference": -0.009817117750206869,
+   "low": -0.040312715007887495,
+   "high": 0.01849963021813063,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "nodes: tuned - default",
+   "difference": -0.00253101909381766,
+   "low": -0.07344883749920365,
+   "high": 0.07809932671809561,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "pooled: tuned - default",
+   "difference": 0.013243409402340178,
+   "low": -0.015415513556157468,
+   "high": 0.04662331133285022,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "tabular: tuned - default",
+   "difference": 0.006473823753857924,
+   "low": -0.016356671751091383,
+   "high": 0.032706059627298736,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab: tuned - default",
+   "difference": 8.811542020648113e-05,
+   "low": -0.00011801798595112496,
+   "high": 0.0003267434126788622,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn: tuned - default",
+   "difference": -3.7639464110809236e-05,
+   "low": -0.0006820665099673705,
+   "high": 0.0007014174928558829,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab: tuned - default",
+   "difference": -0.00013928504660458765,
+   "low": -0.0006442289788503324,
+   "high": 0.00015044925462054287,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled: tuned - default",
+   "difference": -0.00046653844795193006,
+   "low": -0.002150233154433633,
+   "high": 0.0009346941877474155,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular: tuned - default",
+   "difference": 0.00051467525070399,
+   "low": -0.0001713252952554886,
+   "high": 0.0014220473170003605,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab: tuned - default",
+   "difference": -0.00035452012600432626,
+   "low": -0.0008645698118990804,
+   "high": 2.5565177726975054e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn: tuned - default",
+   "difference": -1.6956405949321297e-06,
+   "low": -0.0015250816189054984,
+   "high": 0.001050301401221426,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab: tuned - default",
+   "difference": -0.00031068026990095643,
+   "low": -0.0008525103519147,
+   "high": 0.00018449668691280892,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled: tuned - default",
+   "difference": -0.00031503954531962445,
+   "low": -0.0013596919376823206,
+   "high": 0.0006320828582292077,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular: tuned - default",
+   "difference": -0.00023571735242677028,
+   "low": -0.0009641556817523302,
+   "high": 0.0005651648010848164,
+   "reading": "no established difference"
+  }
+ ],
+ "best_settings": [
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "difference": -0.0009313024556843006,
+   "low": -0.003281558984684879,
+   "high": 0.001518774589015404,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "difference": -0.0010411739797792391,
+   "low": -0.003068926923498917,
+   "high": 0.000760784043720622,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "difference": -0.0007570523023968962,
+   "low": -0.002613974052438891,
+   "high": 0.0011049158223092053,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes (best settings)",
+   "difference": 0.005559586934728281,
+   "low": -0.021257310381782482,
+   "high": 0.028900264153356062,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled (best settings)",
+   "difference": -0.0017386846486606628,
+   "low": -0.03966403363331529,
+   "high": 0.03245817307440909,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular (best settings)",
+   "difference": -0.013808468271328849,
+   "low": -0.07868791537693591,
+   "high": 0.03672898843074154,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes (best settings)",
+   "difference": -0.0034927008540258904,
+   "low": -0.0768811173038847,
+   "high": 0.05212634360113543,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled (best settings)",
+   "difference": 0.016941123974668387,
+   "low": -0.03270385765718697,
+   "high": 0.07187587763931702,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular (best settings)",
+   "difference": 0.008552892998341796,
+   "low": -0.05574230323213446,
+   "high": 0.06442911405173762,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab (best settings)",
+   "difference": -0.00021023570524112897,
+   "low": -0.0004628203772987056,
+   "high": 4.629938440141229e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled (best settings)",
+   "difference": -0.0006315326394091124,
+   "low": -0.0019735157707573545,
+   "high": 0.00041809485253488366,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular (best settings)",
+   "difference": -0.00040326136531827484,
+   "low": -0.0012360874611441078,
+   "high": 0.0002506314848251845,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - history (best settings)",
+   "difference": -0.0009742572792667866,
+   "low": -0.002259347640355684,
+   "high": 9.084175126619084e-06,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history (best settings)",
+   "difference": -0.0007640215740256577,
+   "low": -0.00200399209597134,
+   "high": 0.00018460287451055305,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history (best settings)",
+   "difference": -0.0008275038360650189,
+   "low": -0.002173386349639452,
+   "high": 0.0005335365732922849,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab (best settings)",
+   "difference": -0.0006706313390106633,
+   "low": -0.001536611531681708,
+   "high": 6.737542054921473e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled (best settings)",
+   "difference": 0.0006454885351244242,
+   "low": -0.0010744930812428427,
+   "high": 0.0023224433788365533,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular (best settings)",
+   "difference": 0.0007262991451661954,
+   "low": 3.980299213311398e-05,
+   "high": 0.001718612404609098,
+   "reading": "worse"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - history (best settings)",
+   "difference": -0.0005224219068530871,
+   "low": -0.0012403385337233534,
+   "high": 4.5321991864062395e-05,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history (best settings)",
+   "difference": 0.00014820943215757622,
+   "low": -0.0008569931648770487,
+   "high": 0.0011377543815076893,
+   "reading": "no established difference"
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history (best settings)",
+   "difference": -0.00027547937056493846,
+   "low": -0.001633775406989608,
+   "high": 0.0009564674960803089,
+   "reading": "no established difference"
+  }
+ ],
+ "conclusions": [
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - nodes",
+   "with_default": "-0.00107 no established difference",
+   "with_tuned": "-0.00089 no established difference",
+   "changes": false,
+   "all_best": "-0.00093 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - pooled",
+   "with_default": "-0.00036 no established difference",
+   "with_tuned": "-0.00100 no established difference",
+   "changes": false,
+   "all_best": "-0.00104 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "reg DM",
+   "contrast": "rgcn - tabular",
+   "with_default": "-0.00014 no established difference",
+   "with_tuned": "-0.00072 no established difference",
+   "changes": false,
+   "all_best": "-0.00076 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - nodes",
+   "with_default": "-0.02774 no established difference",
+   "with_tuned": "+0.00370 no established difference",
+   "changes": false,
+   "all_best": "+0.00556 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - pooled",
+   "with_default": "-0.00748 no established difference",
+   "with_tuned": "-0.00360 no established difference",
+   "changes": false,
+   "all_best": "-0.00174 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "cls D",
+   "contrast": "rgcn - tabular",
+   "with_default": "-0.01658 no established difference",
+   "with_tuned": "-0.01567 no established difference",
+   "changes": false,
+   "all_best": "-0.01381 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - nodes",
+   "with_default": "+0.00379 no established difference",
+   "with_tuned": "+0.00632 no established difference",
+   "changes": false,
+   "all_best": "-0.00349 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - pooled",
+   "with_default": "+0.04000 better",
+   "with_tuned": "+0.02676 no established difference",
+   "changes": true,
+   "all_best": "+0.01694 no established difference",
+   "changes_all_best": true
+  },
+  {
+   "cell": "cls DM",
+   "contrast": "rgcn - tabular",
+   "with_default": "+0.02484 no established difference",
+   "with_tuned": "+0.01837 no established difference",
+   "changes": false,
+   "all_best": "+0.00855 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn_notab - pooled_notab",
+   "with_default": "-0.00044 better",
+   "with_tuned": "-0.00030 better",
+   "changes": false,
+   "all_best": "-0.00021 no established difference",
+   "changes_all_best": true
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "pooled_notab - history",
+   "with_default": "-0.00062 no established difference",
+   "with_tuned": "-0.00076 no established difference",
+   "changes": false,
+   "all_best": "-0.00076 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "tabular - history",
+   "with_default": "-0.00134 better",
+   "with_tuned": "-0.00083 no established difference",
+   "changes": true,
+   "all_best": "-0.00083 no established difference",
+   "changes_all_best": true
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - pooled",
+   "with_default": "-0.00106 no established difference",
+   "with_tuned": "-0.00059 no established difference",
+   "changes": false,
+   "all_best": "-0.00063 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "forecast day 0",
+   "contrast": "rgcn - tabular",
+   "with_default": "+0.00015 no established difference",
+   "with_tuned": "-0.00037 no established difference",
+   "changes": false,
+   "all_best": "-0.00040 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn_notab - pooled_notab",
+   "with_default": "-0.00063 no established difference",
+   "with_tuned": "-0.00032 no established difference",
+   "changes": false,
+   "all_best": "-0.00067 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "pooled_notab - history",
+   "with_default": "+0.00046 no established difference",
+   "with_tuned": "+0.00015 no established difference",
+   "changes": false,
+   "all_best": "+0.00015 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "tabular - history",
+   "with_default": "-0.00004 no established difference",
+   "with_tuned": "-0.00028 no established difference",
+   "changes": false,
+   "all_best": "-0.00028 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - pooled",
+   "with_default": "+0.00033 no established difference",
+   "with_tuned": "+0.00065 no established difference",
+   "changes": false,
+   "all_best": "+0.00065 no established difference",
+   "changes_all_best": false
+  },
+  {
+   "cell": "forecast day 7",
+   "contrast": "rgcn - tabular",
+   "with_default": "+0.00049 no established difference",
+   "with_tuned": "+0.00073 no established difference",
+   "changes": false,
+   "all_best": "+0.00073 worse",
+   "changes_all_best": true
+  }
+ ]
+}

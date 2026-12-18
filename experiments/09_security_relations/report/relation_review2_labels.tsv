@@ -1,0 +1,128 @@
+id	relation	entities	note
+0	yes	yes	
+1	yes	yes	
+2	yes	yes	
+3	yes	yes	
+4	unclear	partly	network is access condition, not an attacker
+5	unclear	partly	network is access condition, not an attacker
+6	unclear	partly	network is access condition, not an attacker
+7	no	partly	only a related-issue reference to another CVE
+8	yes	yes	
+9	yes	yes	
+10	yes	partly	
+11	yes	yes	
+12	yes	yes	
+13	no	yes	CVE is the earlier incomplete-fix reference; simple-git affected by new issue
+14	yes	yes	
+15	yes	yes	
+16	yes	yes	
+17	yes	yes	
+18	yes	yes	
+19	yes	yes	
+20	yes	yes	
+21	yes	yes	
+22	yes	yes	
+23	yes	partly	
+24	yes	yes	
+25	yes	yes	
+26	yes	yes	
+27	yes	yes	
+28	no	partly	obtaining firmware is a precondition
+29	no	partly	obtaining session identifier is a precondition
+30	yes	yes	
+31	no	no	CVE page is a reference link, not a function
+32	yes	yes	
+33	unclear	partly	network is access condition, not an attacker
+34	yes	yes	
+35	yes	partly	
+36	yes	yes	
+37	yes	yes	
+38	no	partly	module is not a function used by the CVE
+39	yes	yes	
+40	no	partly	CVE is a prior XSS; weakness is a different issue
+41	yes	yes	
+42	yes	yes	
+43	yes	yes	
+44	yes	yes	
+45	yes	yes	
+46	yes	yes	
+47	yes	yes	
+48	yes	yes	
+49	yes	yes	
+50	unclear	yes	CVE is the earlier fixed issue, not the one classified here
+51	unclear	partly	CVE appears only inside hotpatch package name
+52	unclear	partly	CVE in package name; Apache span too short
+53	yes	yes	
+54	yes	yes	
+55	yes	partly	
+56	yes	yes	
+57	yes	yes	
+58	yes	yes	
+59	yes	partly	
+60	yes	yes	
+61	yes	yes	
+62	no	partly	gaining code execution is a precondition
+63	yes	yes	
+64	yes	yes	
+65	yes	yes	
+66	no	partly	reading the repository is a precondition
+67	yes	yes	
+68	yes	yes	
+69	unclear	partly	CVE in package name; Apache span too short
+70	yes	yes	
+71	yes	yes	
+72	yes	yes	
+73	yes	yes	
+74	yes	yes	
+75	yes	yes	
+76	yes	partly	
+77	yes	yes	
+78	unclear	partly	network is access condition, not an attacker
+79	no	partly	obtaining the certificate is a precondition
+80	yes	yes	
+81	unclear	partly	CVE appears only inside hotpatch package name
+82	yes	yes	
+83	yes	yes	
+84	yes	yes	
+85	yes	yes	
+86	yes	yes	
+87	yes	yes	
+88	yes	yes	
+89	yes	yes	
+90	yes	yes	
+91	yes	yes	
+92	yes	yes	
+93	no	partly	gaining read access is a precondition
+94	yes	yes	
+95	yes	partly	
+96	yes	yes	
+97	no	yes	related-issue CVE not classified as buffer overflow here
+98	yes	yes	
+99	yes	partly	
+100	yes	partly	
+101	yes	yes	
+102	yes	partly	
+103	yes	yes	
+104	yes	yes	
+105	yes	partly	
+106	unclear	partly	network is access condition, not an attacker
+107	yes	yes	
+108	yes	yes	
+109	yes	yes	
+110	yes	yes	
+111	yes	yes	
+112	yes	yes	
+113	yes	yes	
+114	yes	yes	
+115	yes	yes	
+116	unclear	partly	network is access condition, not an attacker
+117	yes	no	injected payload is an input, not an impact
+118	yes	yes	
+119	yes	yes	
+120	no	no	users extending Flask is not a threat; users not an attacker
+121	yes	yes	
+122	yes	yes	
+123	no	partly	gaining a valid account is a precondition
+124	yes	yes	
+125	yes	partly	
+126	yes	yes	

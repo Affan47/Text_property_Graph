@@ -1,0 +1,215 @@
+id	relation	entities	note
+0	yes	yes	
+1	yes	yes	
+2	yes	yes	
+3	yes	yes	
+4	yes	yes	
+5	yes	yes	
+6	yes	yes	
+7	yes	yes	
+8	yes	yes	
+9	yes	yes	
+10	yes	yes	
+11	yes	yes	
+12	yes	yes	
+13	yes	yes	
+14	yes	yes	
+15	yes	yes	
+16	yes	yes	
+17	yes	yes	
+18	yes	yes	
+19	yes	yes	
+20	yes	yes	
+21	yes	yes	
+22	yes	yes	
+23	yes	partly	
+24	yes	partly	
+25	yes	partly	
+26	yes	yes	
+27	yes	partly	
+28	yes	yes	
+29	yes	yes	
+30	yes	partly	
+31	yes	yes	
+32	yes	yes	
+33	yes	partly	
+34	no	partly	Attacker precondition (can already execute code), not caused by it.
+35	no	no	Users accessing server is not an impact; not a causal link.
+36	yes	yes	
+37	yes	partly	
+38	yes	partly	
+39	yes	partly	
+40	yes	yes	
+41	yes	yes	
+42	yes	yes	
+43	yes	yes	
+44	yes	yes	
+45	unclear	partly	Sentence trimmed; marked spans not visible.
+46	yes	yes	
+47	yes	partly	
+48	yes	yes	
+49	yes	yes	
+50	yes	yes	
+51	yes	yes	
+52	yes	partly	
+53	yes	yes	
+54	yes	yes	
+55	yes	yes	
+56	yes	yes	
+57	yes	partly	
+58	yes	yes	
+59	yes	partly	
+60	yes	yes	
+61	yes	yes	
+62	yes	partly	
+63	yes	yes	
+64	yes	yes	
+65	yes	yes	
+66	yes	partly	
+67	no	partly	PHP is uploaded file type, not a threatened product.
+68	yes	yes	
+69	no	partly	PHP object injected; target is OpenCart module, not PHP.
+70	no	partly	Target is PyScript; Python is just the source language.
+71	yes	partly	
+72	no	partly	Target is PyScript; Python is just the source language.
+73	no	partly	PHP is an environment condition, not the target.
+74	no	partly	PHP process permissions context; target not PHP.
+75	yes	yes	
+76	yes	partly	
+77	unclear	partly	Targets the GitLab plugin of Jenkins; users not attackers precisely.
+78	no	partly	PHP is the written code, not the threatened product.
+79	yes	partly	
+80	no	partly	PHP object injected; target is OpenCart module.
+81	no	partly	PHP process permissions context; target not PHP.
+82	unclear	partly	Target is Weave GitOps; Kubernetes clusters are data source.
+83	yes	yes	
+84	yes	yes	
+85	yes	partly	
+86	yes	yes	
+87	yes	yes	
+88	yes	yes	
+89	yes	yes	
+90	yes	yes	
+91	yes	yes	
+92	yes	yes	
+93	yes	yes	
+94	yes	yes	
+95	yes	yes	
+96	yes	yes	
+97	yes	yes	
+98	yes	yes	
+99	yes	yes	
+100	yes	yes	
+101	unclear	partly	Changing numeric value is an action, not an impact.
+102	yes	yes	
+103	yes	yes	
+104	yes	yes	
+105	yes	yes	
+106	yes	yes	
+107	yes	yes	
+108	yes	yes	
+109	yes	yes	
+110	yes	yes	
+111	yes	yes	
+112	yes	yes	
+113	yes	yes	
+114	no	partly	GitHub is the hosting site; product is vim/vim.
+115	yes	yes	
+116	yes	yes	
+117	yes	partly	
+118	yes	partly	
+119	yes	yes	
+120	yes	yes	
+121	yes	yes	
+122	yes	partly	
+123	yes	yes	
+124	yes	yes	
+125	yes	partly	
+126	yes	yes	
+127	yes	yes	
+128	yes	yes	
+129	yes	yes	
+130	yes	yes	
+131	yes	yes	
+132	yes	yes	
+133	yes	yes	
+134	yes	yes	
+135	yes	yes	
+136	yes	yes	
+137	yes	yes	
+138	yes	yes	
+139	yes	yes	
+140	yes	yes	
+141	yes	yes	
+142	yes	partly	
+143	yes	yes	
+144	yes	yes	
+145	yes	yes	
+146	yes	yes	
+147	yes	yes	
+148	yes	yes	
+149	yes	yes	
+150	yes	yes	
+151	yes	yes	
+152	yes	yes	
+153	yes	yes	
+154	yes	yes	
+155	yes	yes	
+156	yes	yes	
+157	yes	yes	
+158	yes	yes	
+159	yes	yes	
+160	yes	yes	
+161	yes	yes	
+162	yes	yes	
+163	yes	yes	
+164	yes	yes	
+165	yes	yes	
+166	yes	yes	
+167	yes	yes	
+168	yes	partly	
+169	yes	yes	
+170	yes	yes	
+171	yes	yes	
+172	yes	yes	
+173	yes	yes	
+174	yes	yes	
+175	yes	yes	
+176	yes	yes	
+177	yes	partly	
+178	yes	partly	
+179	yes	partly	
+180	yes	partly	
+181	yes	partly	
+182	yes	yes	
+183	yes	partly	
+184	yes	yes	
+185	no	no	"Free" is part of "Use After Free", not a function used.
+186	yes	yes	
+187	unclear	partly	Random key is a mechanism, not a function the CVE uses.
+188	no	no	"Free" is part of "Use After Free", not a function used.
+189	yes	partly	
+190	yes	partly	
+191	yes	partly	
+192	yes	yes	
+193	yes	yes	
+194	no	partly	Sentence says this is a different vulnerability than the CVE.
+195	yes	partly	
+196	yes	yes	
+197	no	no	"Free" is part of "Use After Free", not a function used.
+198	yes	yes	
+199	yes	yes	
+200	yes	yes	
+201	yes	yes	
+202	yes	yes	
+203	no	no	"Free" is part of "Use After Free", not a function used.
+204	yes	partly	
+205	yes	yes	
+206	no	partly	Firmware upgrade mentioned as attack means, not mitigation.
+207	unclear	partly	Attacker generic to list of CVEs; not specific to this CVE.
+208	yes	partly	
+209	no	partly	Low belongs to another CVE; this one is critical.
+210	no	no	"Free" is part of "Use After Free", not a function used.
+211	yes	yes	
+212	unclear	partly	File name not a function; CVE-to-file mapping ambiguous.
+213	no	partly	Sentence says a different vulnerability than this CVE.

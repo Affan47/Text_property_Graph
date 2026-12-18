@@ -1,0 +1,441 @@
+{
+ "winner": "rgcn",
+ "metrics": [
+  {
+   "head": "BCE",
+   "view": "D",
+   "arm": "rgcn",
+   "ap": 0.07823894553961416,
+   "auroc": 0.9074188300547792,
+   "hits_top403": 30.8,
+   "ap_sd_seeds": 0.00800480635893811,
+   "median_epoch": 4.0
+  },
+  {
+   "head": "BCE",
+   "view": "D",
+   "arm": "nodes",
+   "ap": 0.1059756470225944,
+   "auroc": 0.9067172343079513,
+   "hits_top403": 34.4,
+   "ap_sd_seeds": 0.02163950753199368,
+   "median_epoch": 4.0
+  },
+  {
+   "head": "BCE",
+   "view": "D",
+   "arm": "pooled",
+   "ap": 0.0857216219760465,
+   "auroc": 0.9113042495387956,
+   "hits_top403": 33.4,
+   "ap_sd_seeds": 0.01156778483238406,
+   "median_epoch": 6.0
+  },
+  {
+   "head": "BCE",
+   "view": "DM",
+   "arm": "rgcn",
+   "ap": 0.12722255922813558,
+   "auroc": 0.9224906245332452,
+   "hits_top403": 35.6,
+   "ap_sd_seeds": 0.034164024955969596,
+   "median_epoch": 4.0
+  },
+  {
+   "head": "BCE",
+   "view": "DM",
+   "arm": "nodes",
+   "ap": 0.12342916142577225,
+   "auroc": 0.9126751466367405,
+   "hits_top403": 32.8,
+   "ap_sd_seeds": 0.024189315268578364,
+   "median_epoch": 5.0
+  },
+  {
+   "head": "BCE",
+   "view": "DM",
+   "arm": "pooled",
+   "ap": 0.08722090810092012,
+   "auroc": 0.9015037078003075,
+   "hits_top403": 33.4,
+   "ap_sd_seeds": 0.008916889393375567,
+   "median_epoch": 6.0
+  },
+  {
+   "head": "regression (stage B)",
+   "view": "D",
+   "arm": "rgcn",
+   "ap": 0.13237683947819023,
+   "auroc": 0.8843134009631803,
+   "hits_top403": 34.0,
+   "ap_sd_seeds": 0.024329689616908012,
+   "median_epoch": 5.0
+  },
+  {
+   "head": "regression (stage B)",
+   "view": "D",
+   "arm": "nodes",
+   "ap": 0.08346122949361015,
+   "auroc": 0.8651795770241522,
+   "hits_top403": 28.2,
+   "ap_sd_seeds": 0.019948849433471333,
+   "median_epoch": 9.0
+  },
+  {
+   "head": "regression (stage B)",
+   "view": "D",
+   "arm": "pooled",
+   "ap": 0.10620941462018618,
+   "auroc": 0.8921823341581859,
+   "hits_top403": 33.8,
+   "ap_sd_seeds": 0.014471575954577048,
+   "median_epoch": 15.0
+  },
+  {
+   "head": "regression (stage B)",
+   "view": "DM",
+   "arm": "rgcn",
+   "ap": 0.14651284646379753,
+   "auroc": 0.8818190625744287,
+   "hits_top403": 30.6,
+   "ap_sd_seeds": 0.01737583033889604,
+   "median_epoch": 12.0
+  },
+  {
+   "head": "regression (stage B)",
+   "view": "DM",
+   "arm": "nodes",
+   "ap": 0.13923142958935286,
+   "auroc": 0.8771892572692666,
+   "hits_top403": 31.4,
+   "ap_sd_seeds": 0.02819727883573683,
+   "median_epoch": 8.0
+  },
+  {
+   "head": "regression (stage B)",
+   "view": "DM",
+   "arm": "pooled",
+   "ap": 0.09969272456213019,
+   "auroc": 0.900480782816152,
+   "hits_top403": 32.6,
+   "ap_sd_seeds": 0.022748193564489563,
+   "median_epoch": 7.0
+  }
+ ],
+ "intervals": [
+  {
+   "primary": true,
+   "view": "D",
+   "contrast": "rgcn - pooled (BCE)",
+   "metric": "ap",
+   "difference": -0.007482676436432337,
+   "low": -0.031754833208943456,
+   "high": 0.017286102739862613,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "rgcn - pooled (BCE)",
+   "metric": "auroc",
+   "difference": -0.00388541948401635,
+   "low": -0.024576318381707502,
+   "high": 0.01612762697441631,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "rgcn - pooled (BCE)",
+   "metric": "hits_top403",
+   "difference": -2.6,
+   "low": -9.0,
+   "high": 3.0,
+   "reading": "no established difference"
+  },
+  {
+   "primary": true,
+   "view": "D",
+   "contrast": "rgcn - nodes (BCE)",
+   "metric": "ap",
+   "difference": -0.02773670148298024,
+   "low": -0.06517996239542319,
+   "high": 0.0012832963078197228,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "rgcn - nodes (BCE)",
+   "metric": "auroc",
+   "difference": 0.000701595746828132,
+   "low": -0.021529052015564452,
+   "high": 0.025955370116544873,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "rgcn - nodes (BCE)",
+   "metric": "hits_top403",
+   "difference": -3.6,
+   "low": -9.2,
+   "high": 1.4000000000000001,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "rgcn: BCE - regression",
+   "metric": "ap",
+   "difference": -0.054137893938576064,
+   "low": -0.11815973405296937,
+   "high": -0.002309615583081733,
+   "reading": "worse"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "rgcn: BCE - regression",
+   "metric": "auroc",
+   "difference": 0.023105429091599006,
+   "low": -0.003785832994800552,
+   "high": 0.05359061506930334,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "rgcn: BCE - regression",
+   "metric": "hits_top403",
+   "difference": -3.2,
+   "low": -9.4,
+   "high": 3.1999999999999993,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "nodes: BCE - regression",
+   "metric": "ap",
+   "difference": 0.022514417528984275,
+   "low": -0.021284278493091318,
+   "high": 0.06387240733211445,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "nodes: BCE - regression",
+   "metric": "auroc",
+   "difference": 0.0415376572837991,
+   "low": 0.012204129827140324,
+   "high": 0.07215005927540992,
+   "reading": "better"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "nodes: BCE - regression",
+   "metric": "hits_top403",
+   "difference": 6.2,
+   "low": 1.4,
+   "high": 11.600000000000001,
+   "reading": "better"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "pooled: BCE - regression",
+   "metric": "ap",
+   "difference": -0.020487792644139663,
+   "low": -0.06530355423925292,
+   "high": 0.016582484213425012,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "pooled: BCE - regression",
+   "metric": "auroc",
+   "difference": 0.01912191538060968,
+   "low": -0.0025410710161348983,
+   "high": 0.045174765141556335,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "D",
+   "contrast": "pooled: BCE - regression",
+   "metric": "hits_top403",
+   "difference": -0.4,
+   "low": -5.800000000000001,
+   "high": 6.004999999999565,
+   "reading": "no established difference"
+  },
+  {
+   "primary": true,
+   "view": "DM",
+   "contrast": "rgcn - pooled (BCE)",
+   "metric": "ap",
+   "difference": 0.04000165112721543,
+   "low": 0.0006808571324483339,
+   "high": 0.0872936465731423,
+   "reading": "better"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "rgcn - pooled (BCE)",
+   "metric": "auroc",
+   "difference": 0.02098691673293753,
+   "low": -0.0043987246969250625,
+   "high": 0.05188557498777583,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "rgcn - pooled (BCE)",
+   "metric": "hits_top403",
+   "difference": 2.2,
+   "low": -4.0,
+   "high": 8.8,
+   "reading": "no established difference"
+  },
+  {
+   "primary": true,
+   "view": "DM",
+   "contrast": "rgcn - nodes (BCE)",
+   "metric": "ap",
+   "difference": 0.0037933978023633186,
+   "low": -0.04697759061812325,
+   "high": 0.05375686304587448,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "rgcn - nodes (BCE)",
+   "metric": "auroc",
+   "difference": 0.009815477896504521,
+   "low": -0.007608320917732384,
+   "high": 0.03257444858217365,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "rgcn - nodes (BCE)",
+   "metric": "hits_top403",
+   "difference": 2.8,
+   "low": -2.4000000000000004,
+   "high": 8.2,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "rgcn: BCE - regression",
+   "metric": "ap",
+   "difference": -0.019290287235661972,
+   "low": -0.08849518209951238,
+   "high": 0.04686127168274856,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "rgcn: BCE - regression",
+   "metric": "auroc",
+   "difference": 0.040671561958816625,
+   "low": 0.01550148836259629,
+   "high": 0.07058617540770652,
+   "reading": "better"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "rgcn: BCE - regression",
+   "metric": "hits_top403",
+   "difference": 5.0,
+   "low": 0.20000000000000018,
+   "high": 10.6,
+   "reading": "better"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "nodes: BCE - regression",
+   "metric": "ap",
+   "difference": -0.015802268163580616,
+   "low": -0.07244809005272054,
+   "high": 0.030643553198367687,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "nodes: BCE - regression",
+   "metric": "auroc",
+   "difference": 0.03548588936747397,
+   "low": 0.003427254960873887,
+   "high": 0.07043899414150283,
+   "reading": "better"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "nodes: BCE - regression",
+   "metric": "hits_top403",
+   "difference": 1.4,
+   "low": -5.6000000000000005,
+   "high": 8.8,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "pooled: BCE - regression",
+   "metric": "ap",
+   "difference": -0.012471816461210053,
+   "low": -0.057308363706170505,
+   "high": 0.023601465889433085,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "pooled: BCE - regression",
+   "metric": "auroc",
+   "difference": 0.0010229249841556154,
+   "low": -0.03226330305579936,
+   "high": 0.027720304520442714,
+   "reading": "no established difference"
+  },
+  {
+   "primary": false,
+   "view": "DM",
+   "contrast": "pooled: BCE - regression",
+   "metric": "hits_top403",
+   "difference": 0.8,
+   "low": -4.6000000000000005,
+   "high": 7.4,
+   "reading": "no established difference"
+  }
+ ],
+ "et01_reference": {
+  "pooled_D logistic (direct)": [
+   0.103,
+   31
+  ],
+  "pooled_D logistic (regression)": [
+   0.123,
+   33
+  ],
+  "structured logistic (direct)": [
+   0.142,
+   35
+  ]
+ }
+}

@@ -1,0 +1,1135 @@
+{
+ "development folds 1-2": {
+  "cves": 5358,
+  "v3": {
+   "access coverage (CVEs with AV)": {
+    "value": 0.205,
+    "num": 1047,
+    "den": 5107,
+    "ci95": [
+     0.1939,
+     0.216
+    ]
+   },
+   "access accuracy (first class = CVSS AV)": {
+    "value": 0.9131,
+    "num": 956,
+    "den": 1047,
+    "ci95": [
+     0.8968,
+     0.9303
+    ]
+   },
+   "access mention precision": {
+    "value": 0.8942,
+    "num": 1090,
+    "den": 1219,
+    "ci95": [
+     0.8735,
+     0.9142
+    ]
+   },
+   "impact coverage": {
+    "value": 0.2497,
+    "num": 1275,
+    "den": 5107,
+    "ci95": [
+     0.2385,
+     0.261
+    ]
+   },
+   "impact rce consistent with C/I/A": {
+    "value": 0.8671,
+    "num": 574,
+    "den": 662
+   },
+   "impact dos consistent with C/I/A": {
+    "value": 0.9951,
+    "num": 404,
+    "den": 406
+   },
+   "impact info consistent with C/I/A": {
+    "value": 1.0,
+    "num": 114,
+    "den": 114
+   },
+   "impact integrity consistent with C/I/A": null,
+   "impact privesc consistent with C/I/A": {
+    "value": 0.9905,
+    "num": 104,
+    "den": 105
+   },
+   "impact bypass consistent with C/I/A": {
+    "value": 0.9783,
+    "num": 45,
+    "den": 46
+   },
+   "high C found by an implying impact": {
+    "value": 0.2593,
+    "num": 751,
+    "den": 2896
+   },
+   "high I found by an implying impact": {
+    "value": 0.2601,
+    "num": 663,
+    "den": 2549
+   },
+   "high A found by an implying impact": {
+    "value": 0.314,
+    "num": 941,
+    "den": 2997
+   },
+   "weakness coverage (mapped to a CWE)": {
+    "value": 0.4506,
+    "num": 1814,
+    "den": 4026,
+    "ci95": [
+     0.4349,
+     0.4657
+    ]
+   },
+   "weakness exact CWE (of mapped)": {
+    "value": 0.7916,
+    "num": 1436,
+    "den": 1814,
+    "ci95": [
+     0.7729,
+     0.8104
+    ]
+   },
+   "weakness same family (of mapped)": {
+    "value": 0.9807,
+    "num": 1779,
+    "den": 1814,
+    "ci95": [
+     0.9741,
+     0.9868
+    ]
+   },
+   "fixed versions = CPE up-to-excluding bound": null,
+   "security mentions with an in-sentence SEC edge": {
+    "value": 0.2334,
+    "num": 2998,
+    "den": 12844,
+    "ci95": [
+     0.2248,
+     0.2419
+    ]
+   },
+   "  SOFTWARE mentions linked in-sentence": {
+    "value": 0.6452,
+    "num": 2950,
+    "den": 4572
+   },
+   "  VULN_TYPE mentions linked in-sentence": {
+    "value": 0.0,
+    "num": 0,
+    "den": 2343
+   },
+   "  IMPACT mentions linked in-sentence": {
+    "value": 0.0122,
+    "num": 24,
+    "den": 1962
+   },
+   "  ATTACK_VECTOR mentions linked in-sentence": {
+    "value": 0.0098,
+    "num": 24,
+    "den": 2444
+   },
+   "  CODE_ELEMENT mentions linked in-sentence": {
+    "value": 0.0,
+    "num": 0,
+    "den": 500
+   },
+   "  REMEDIATION mentions linked in-sentence": {
+    "value": 0.0,
+    "num": 0,
+    "den": 846
+   },
+   "in-sentence SEC edges per description": 0.555,
+   "in-sentence edges by label:pattern": {
+    "SEC_HAS_VERSION:explicit_adjacent_product_version": 2950,
+    "SEC_CAUSES:dependency_rule": 24
+   }
+  },
+  "v5": {
+   "access coverage (CVEs with AV)": {
+    "value": 0.1754,
+    "num": 896,
+    "den": 5107,
+    "ci95": [
+     0.1653,
+     0.1858
+    ]
+   },
+   "access accuracy (first class = CVSS AV)": {
+    "value": 0.9676,
+    "num": 867,
+    "den": 896,
+    "ci95": [
+     0.9554,
+     0.9788
+    ]
+   },
+   "access mention precision": {
+    "value": 0.9627,
+    "num": 928,
+    "den": 964,
+    "ci95": [
+     0.9495,
+     0.974
+    ]
+   },
+   "impact coverage": {
+    "value": 0.4637,
+    "num": 2368,
+    "den": 5107,
+    "ci95": [
+     0.4502,
+     0.4772
+    ]
+   },
+   "impact rce consistent with C/I/A": {
+    "value": 0.8494,
+    "num": 654,
+    "den": 770
+   },
+   "impact dos consistent with C/I/A": {
+    "value": 0.9936,
+    "num": 465,
+    "den": 468
+   },
+   "impact info consistent with C/I/A": {
+    "value": 0.9811,
+    "num": 519,
+    "den": 529
+   },
+   "impact integrity consistent with C/I/A": {
+    "value": 0.9137,
+    "num": 466,
+    "den": 510
+   },
+   "impact privesc consistent with C/I/A": {
+    "value": 0.9328,
+    "num": 333,
+    "den": 357
+   },
+   "impact bypass consistent with C/I/A": {
+    "value": 0.9925,
+    "num": 132,
+    "den": 133
+   },
+   "high C found by an implying impact": {
+    "value": 0.4268,
+    "num": 1236,
+    "den": 2896
+   },
+   "high I found by an implying impact": {
+    "value": 0.4366,
+    "num": 1113,
+    "den": 2549
+   },
+   "high A found by an implying impact": {
+    "value": 0.3584,
+    "num": 1074,
+    "den": 2997
+   },
+   "weakness coverage (mapped to a CWE)": {
+    "value": 0.5904,
+    "num": 2377,
+    "den": 4026,
+    "ci95": [
+     0.5748,
+     0.6053
+    ]
+   },
+   "weakness exact CWE (of mapped)": {
+    "value": 0.8056,
+    "num": 1915,
+    "den": 2377,
+    "ci95": [
+     0.7888,
+     0.8212
+    ]
+   },
+   "weakness same family (of mapped)": {
+    "value": 0.9651,
+    "num": 2294,
+    "den": 2377,
+    "ci95": [
+     0.9575,
+     0.9722
+    ]
+   },
+   "fixed versions = CPE up-to-excluding bound": {
+    "value": 0.6121,
+    "num": 101,
+    "den": 165
+   },
+   "security mentions with an in-sentence SEC edge": {
+    "value": 0.4722,
+    "num": 9303,
+    "den": 19703,
+    "ci95": [
+     0.4619,
+     0.4824
+    ]
+   },
+   "  SOFTWARE mentions linked in-sentence": {
+    "value": 0.7404,
+    "num": 3556,
+    "den": 4803
+   },
+   "  VULN_TYPE mentions linked in-sentence": {
+    "value": 0.3141,
+    "num": 1152,
+    "den": 3668
+   },
+   "  IMPACT mentions linked in-sentence": {
+    "value": 0.5111,
+    "num": 1903,
+    "den": 3723
+   },
+   "  ATTACK_VECTOR mentions linked in-sentence": {
+    "value": 0.4613,
+    "num": 1823,
+    "den": 3952
+   },
+   "  CODE_ELEMENT mentions linked in-sentence": {
+    "value": 0.2739,
+    "num": 694,
+    "den": 2534
+   },
+   "  REMEDIATION mentions linked in-sentence": {
+    "value": 0.1844,
+    "num": 156,
+    "den": 846
+   },
+   "in-sentence SEC edges per description": 1.569,
+   "in-sentence edges by label:pattern": {
+    "SEC_HAS_VERSION:explicit_adjacent_product_version": 3018,
+    "SEC_CAUSES:enable_actor_impact": 1526,
+    "SEC_HAS_VERSION:v4_nearest_preceding_software": 1488,
+    "SEC_LOCATED_IN:location_in": 763,
+    "SEC_EXPLOITED_BY:via_means": 641,
+    "SEC_CAUSES:enable_weakness_impact": 420,
+    "SEC_HAS_VERSION:remediation_fixed_version": 165,
+    "SEC_CAUSES:access_qualified_impact": 140,
+    "SEC_CAUSES:actor_subject_impact": 132,
+    "SEC_LOCATED_IN:location_of": 57,
+    "SEC_CLASSIFIED_AS:adjacent_cwe": 18,
+    "SEC_THREATENS:enable_actor_software": 16,
+    "SEC_CAUSES:dependency_rule": 11,
+    "SEC_LOCATED_IN:location_on": 5,
+    "SEC_AFFECTS:cve_segment_inline": 2,
+    "SEC_CLASSIFIED_AS:cve_segment_inline": 1,
+    "SEC_CAUSES:cve_segment_inline": 1,
+    "SEC_EXPLOITED_BY:cve_segment_inline": 1
+   }
+  },
+  "posts and linked pages": {
+   "records": 887,
+   "SOFTWARE": {
+    "base rate (all non-description mentions)": {
+     "value": 0.4441,
+     "den": 9236
+    },
+    "v4_document": {
+     "precision": 0.4524,
+     "attributed": 8847,
+     "recall_of_matching_mentions": 0.9756,
+     "ci95": [
+      0.3842,
+      0.5174
+     ]
+    },
+    "v5_scope": {
+     "precision": 0.648,
+     "attributed": 588,
+     "recall_of_matching_mentions": 0.0929,
+     "ci95": [
+      0.5659,
+      0.7273
+     ]
+    },
+    "v5 by method": {
+     "document_preamble": {
+      "seen": 5204,
+      "to_target": 0,
+      "precision": null
+     },
+     "no_cve_in_document": {
+      "seen": 316,
+      "to_target": 0,
+      "precision": null
+     },
+     "outside_cve_segments": {
+      "seen": 1179,
+      "to_target": 0,
+      "precision": null
+     },
+     "segment_inline": {
+      "seen": 133,
+      "to_target": 90,
+      "precision": 0.5444
+     },
+     "segment_inline+leading": {
+      "seen": 1,
+      "to_target": 1,
+      "precision": 1.0
+     },
+     "segment_inline+trailing": {
+      "seen": 5,
+      "to_target": 4,
+      "precision": 0.25
+     },
+     "segment_inline_item": {
+      "seen": 8,
+      "to_target": 5,
+      "precision": 0.6
+     },
+     "segment_inline_item+trailing": {
+      "seen": 2,
+      "to_target": 1,
+      "precision": 1.0
+     },
+     "segment_leading": {
+      "seen": 83,
+      "to_target": 59,
+      "precision": 0.7458
+     },
+     "segment_leading+trailing": {
+      "seen": 2,
+      "to_target": 2,
+      "precision": 0.5
+     },
+     "segment_trailing": {
+      "seen": 2076,
+      "to_target": 227,
+      "precision": 0.8943
+     },
+     "single_cve_document": {
+      "seen": 227,
+      "to_target": 199,
+      "precision": 0.392
+     }
+    }
+   },
+   "ATTACK_VECTOR": {
+    "base rate (all non-description mentions)": {
+     "value": 0.8036,
+     "den": 672
+    },
+    "v4_document": {
+     "precision": 0.8403,
+     "attributed": 476,
+     "recall_of_matching_mentions": 0.7407,
+     "ci95": [
+      0.7757,
+      0.8985
+     ]
+    },
+    "v5_scope": {
+     "precision": 0.8961,
+     "attributed": 77,
+     "recall_of_matching_mentions": 0.1278,
+     "ci95": [
+      0.8194,
+      0.9583
+     ]
+    },
+    "v5 by method": {
+     "document_preamble": {
+      "seen": 99,
+      "to_target": 0,
+      "precision": null
+     },
+     "no_cve_in_document": {
+      "seen": 138,
+      "to_target": 0,
+      "precision": null
+     },
+     "outside_cve_segments": {
+      "seen": 311,
+      "to_target": 0,
+      "precision": null
+     },
+     "segment_inline": {
+      "seen": 19,
+      "to_target": 12,
+      "precision": 0.9167
+     },
+     "segment_inline+leading": {
+      "seen": 1,
+      "to_target": 1,
+      "precision": 1.0
+     },
+     "segment_inline_forward": {
+      "seen": 1,
+      "to_target": 1,
+      "precision": 0.0
+     },
+     "segment_leading": {
+      "seen": 32,
+      "to_target": 18,
+      "precision": 0.9444
+     },
+     "segment_trailing": {
+      "seen": 13,
+      "to_target": 2,
+      "precision": 1.0
+     },
+     "single_cve_document": {
+      "seen": 58,
+      "to_target": 43,
+      "precision": 0.8837
+     }
+    }
+   },
+   "IMPACT": {
+    "base rate (all non-description mentions)": {
+     "value": 0.6842,
+     "den": 6364
+    },
+    "v4_document": {
+     "precision": 0.6799,
+     "attributed": 5729,
+     "recall_of_matching_mentions": 0.8946,
+     "ci95": [
+      0.6126,
+      0.7534
+     ]
+    },
+    "v5_scope": {
+     "precision": 0.9379,
+     "attributed": 435,
+     "recall_of_matching_mentions": 0.0937,
+     "ci95": [
+      0.9057,
+      0.9661
+     ]
+    },
+    "v5 by method": {
+     "document_preamble": {
+      "seen": 1953,
+      "to_target": 0,
+      "precision": null
+     },
+     "no_cve_in_document": {
+      "seen": 510,
+      "to_target": 0,
+      "precision": null
+     },
+     "outside_cve_segments": {
+      "seen": 928,
+      "to_target": 0,
+      "precision": null
+     },
+     "segment_inline": {
+      "seen": 78,
+      "to_target": 39,
+      "precision": 0.9487
+     },
+     "segment_inline+leading": {
+      "seen": 4,
+      "to_target": 4,
+      "precision": 1.0
+     },
+     "segment_inline_forward": {
+      "seen": 5,
+      "to_target": 1,
+      "precision": 1.0
+     },
+     "segment_inline_forward+trailing": {
+      "seen": 2,
+      "to_target": 0,
+      "precision": null
+     },
+     "segment_inline_item+leading": {
+      "seen": 2,
+      "to_target": 0,
+      "precision": null
+     },
+     "segment_leading": {
+      "seen": 207,
+      "to_target": 53,
+      "precision": 0.9434
+     },
+     "segment_trailing": {
+      "seen": 2562,
+      "to_target": 240,
+      "precision": 0.9667
+     },
+     "single_cve_document": {
+      "seen": 113,
+      "to_target": 98,
+      "precision": 0.8571
+     }
+    }
+   },
+   "version pairs with a target-product software (version fits its CPE)": {
+    "D:explicit_adjacent_product_version": {
+     "pairs": 397,
+     "precision": 0.9647
+    },
+    "D:v4_nearest_preceding_software": {
+     "pairs": 489,
+     "precision": 0.7853
+    },
+    "post/page:explicit_adjacent_product_version": {
+     "pairs": 123,
+     "precision": 0.5528
+    },
+    "post/page:v4_nearest_preceding_software": {
+     "pairs": 2197,
+     "precision": 0.604
+    }
+   }
+  }
+ },
+ "held-out fold 3": {
+  "cves": 2599,
+  "v3": {
+   "access coverage (CVEs with AV)": {
+    "value": 0.3,
+    "num": 720,
+    "den": 2400,
+    "ci95": [
+     0.2817,
+     0.3175
+    ]
+   },
+   "access accuracy (first class = CVSS AV)": {
+    "value": 0.9097,
+    "num": 655,
+    "den": 720,
+    "ci95": [
+     0.8889,
+     0.9306
+    ]
+   },
+   "access mention precision": {
+    "value": 0.891,
+    "num": 695,
+    "den": 780,
+    "ci95": [
+     0.8691,
+     0.9124
+    ]
+   },
+   "impact coverage": {
+    "value": 0.23,
+    "num": 552,
+    "den": 2400,
+    "ci95": [
+     0.2142,
+     0.2471
+    ]
+   },
+   "impact rce consistent with C/I/A": {
+    "value": 0.8812,
+    "num": 267,
+    "den": 303
+   },
+   "impact dos consistent with C/I/A": {
+    "value": 1.0,
+    "num": 180,
+    "den": 180
+   },
+   "impact info consistent with C/I/A": {
+    "value": 1.0,
+    "num": 66,
+    "den": 66
+   },
+   "impact integrity consistent with C/I/A": null,
+   "impact privesc consistent with C/I/A": {
+    "value": 1.0,
+    "num": 35,
+    "den": 35
+   },
+   "impact bypass consistent with C/I/A": {
+    "value": 1.0,
+    "num": 22,
+    "den": 22
+   },
+   "high C found by an implying impact": {
+    "value": 0.2379,
+    "num": 344,
+    "den": 1446
+   },
+   "high I found by an implying impact": {
+    "value": 0.243,
+    "num": 296,
+    "den": 1218
+   },
+   "high A found by an implying impact": {
+    "value": 0.2741,
+    "num": 387,
+    "den": 1412
+   },
+   "weakness coverage (mapped to a CWE)": {
+    "value": 0.4229,
+    "num": 741,
+    "den": 1752,
+    "ci95": [
+     0.3995,
+     0.4452
+    ]
+   },
+   "weakness exact CWE (of mapped)": {
+    "value": 0.78,
+    "num": 578,
+    "den": 741,
+    "ci95": [
+     0.749,
+     0.8084
+    ]
+   },
+   "weakness same family (of mapped)": {
+    "value": 0.9636,
+    "num": 714,
+    "den": 741,
+    "ci95": [
+     0.9487,
+     0.9771
+    ]
+   },
+   "fixed versions = CPE up-to-excluding bound": null,
+   "security mentions with an in-sentence SEC edge": {
+    "value": 0.1971,
+    "num": 1231,
+    "den": 6244,
+    "ci95": [
+     0.1856,
+     0.2095
+    ]
+   },
+   "  SOFTWARE mentions linked in-sentence": {
+    "value": 0.6149,
+    "num": 1223,
+    "den": 1989
+   },
+   "  VULN_TYPE mentions linked in-sentence": {
+    "value": 0.0,
+    "num": 0,
+    "den": 1110
+   },
+   "  IMPACT mentions linked in-sentence": {
+    "value": 0.003,
+    "num": 3,
+    "den": 994
+   },
+   "  ATTACK_VECTOR mentions linked in-sentence": {
+    "value": 0.0021,
+    "num": 3,
+    "den": 1428
+   },
+   "  CODE_ELEMENT mentions linked in-sentence": {
+    "value": 0.0,
+    "num": 0,
+    "den": 234
+   },
+   "  REMEDIATION mentions linked in-sentence": {
+    "value": 0.0,
+    "num": 0,
+    "den": 388
+   },
+   "in-sentence SEC edges per description": 0.472,
+   "in-sentence edges by label:pattern": {
+    "SEC_HAS_VERSION:explicit_adjacent_product_version": 1223,
+    "SEC_CAUSES:dependency_rule": 3,
+    "SEC_HAS_SEVERITY:unambiguous_sentence_annotation": 1
+   }
+  },
+  "v5": {
+   "access coverage (CVEs with AV)": {
+    "value": 0.2742,
+    "num": 658,
+    "den": 2400,
+    "ci95": [
+     0.2567,
+     0.2913
+    ]
+   },
+   "access accuracy (first class = CVSS AV)": {
+    "value": 0.9286,
+    "num": 611,
+    "den": 658,
+    "ci95": [
+     0.9088,
+     0.9468
+    ]
+   },
+   "access mention precision": {
+    "value": 0.9198,
+    "num": 631,
+    "den": 686,
+    "ci95": [
+     0.8994,
+     0.9382
+    ]
+   },
+   "impact coverage": {
+    "value": 0.4688,
+    "num": 1125,
+    "den": 2400,
+    "ci95": [
+     0.4492,
+     0.4888
+    ]
+   },
+   "impact rce consistent with C/I/A": {
+    "value": 0.8607,
+    "num": 315,
+    "den": 366
+   },
+   "impact dos consistent with C/I/A": {
+    "value": 1.0,
+    "num": 201,
+    "den": 201
+   },
+   "impact info consistent with C/I/A": {
+    "value": 0.9788,
+    "num": 277,
+    "den": 283
+   },
+   "impact integrity consistent with C/I/A": {
+    "value": 0.9589,
+    "num": 210,
+    "den": 219
+   },
+   "impact privesc consistent with C/I/A": {
+    "value": 0.9454,
+    "num": 173,
+    "den": 183
+   },
+   "impact bypass consistent with C/I/A": {
+    "value": 0.9552,
+    "num": 64,
+    "den": 67
+   },
+   "high C found by an implying impact": {
+    "value": 0.4391,
+    "num": 635,
+    "den": 1446
+   },
+   "high I found by an implying impact": {
+    "value": 0.445,
+    "num": 542,
+    "den": 1218
+   },
+   "high A found by an implying impact": {
+    "value": 0.3187,
+    "num": 450,
+    "den": 1412
+   },
+   "weakness coverage (mapped to a CWE)": {
+    "value": 0.5548,
+    "num": 972,
+    "den": 1752,
+    "ci95": [
+     0.532,
+     0.5776
+    ]
+   },
+   "weakness exact CWE (of mapped)": {
+    "value": 0.787,
+    "num": 765,
+    "den": 972,
+    "ci95": [
+     0.7603,
+     0.8117
+    ]
+   },
+   "weakness same family (of mapped)": {
+    "value": 0.9342,
+    "num": 908,
+    "den": 972,
+    "ci95": [
+     0.9177,
+     0.9486
+    ]
+   },
+   "fixed versions = CPE up-to-excluding bound": {
+    "value": 0.8333,
+    "num": 45,
+    "den": 54
+   },
+   "security mentions with an in-sentence SEC edge": {
+    "value": 0.4627,
+    "num": 4454,
+    "den": 9627,
+    "ci95": [
+     0.4478,
+     0.4773
+    ]
+   },
+   "  SOFTWARE mentions linked in-sentence": {
+    "value": 0.7022,
+    "num": 1488,
+    "den": 2119
+   },
+   "  VULN_TYPE mentions linked in-sentence": {
+    "value": 0.3311,
+    "num": 581,
+    "den": 1755
+   },
+   "  IMPACT mentions linked in-sentence": {
+    "value": 0.5174,
+    "num": 998,
+    "den": 1929
+   },
+   "  ATTACK_VECTOR mentions linked in-sentence": {
+    "value": 0.4947,
+    "num": 1128,
+    "den": 2280
+   },
+   "  CODE_ELEMENT mentions linked in-sentence": {
+    "value": 0.1839,
+    "num": 194,
+    "den": 1055
+   },
+   "  REMEDIATION mentions linked in-sentence": {
+    "value": 0.1289,
+    "num": 50,
+    "den": 388
+   },
+   "in-sentence SEC edges per description": 1.58,
+   "in-sentence edges by label:pattern": {
+    "SEC_HAS_VERSION:explicit_adjacent_product_version": 1236,
+    "SEC_HAS_VERSION:v4_nearest_preceding_software": 889,
+    "SEC_CAUSES:enable_actor_impact": 832,
+    "SEC_LOCATED_IN:location_in": 324,
+    "SEC_EXPLOITED_BY:via_means": 318,
+    "SEC_CAUSES:enable_weakness_impact": 252,
+    "SEC_CAUSES:access_qualified_impact": 95,
+    "SEC_CAUSES:actor_subject_impact": 75,
+    "SEC_HAS_VERSION:remediation_fixed_version": 54,
+    "SEC_LOCATED_IN:location_of": 13,
+    "SEC_CLASSIFIED_AS:adjacent_cwe": 13,
+    "SEC_THREATENS:enable_actor_software": 3,
+    "SEC_CAUSES:dependency_rule": 2,
+    "SEC_HAS_SEVERITY:unambiguous_sentence_annotation": 1
+   }
+  },
+  "posts and linked pages": {
+   "records": 326,
+   "SOFTWARE": {
+    "base rate (all non-description mentions)": {
+     "value": 0.5567,
+     "den": 2786
+    },
+    "v4_document": {
+     "precision": 0.5566,
+     "attributed": 2781,
+     "recall_of_matching_mentions": 0.9981,
+     "ci95": [
+      0.4994,
+      0.6149
+     ]
+    },
+    "v5_scope": {
+     "precision": 0.6194,
+     "attributed": 310,
+     "recall_of_matching_mentions": 0.1238,
+     "ci95": [
+      0.4625,
+      0.7401
+     ]
+    },
+    "v5 by method": {
+     "document_preamble": {
+      "seen": 2171,
+      "to_target": 0,
+      "precision": null
+     },
+     "no_cve_in_document": {
+      "seen": 5,
+      "to_target": 0,
+      "precision": null
+     },
+     "outside_cve_segments": {
+      "seen": 236,
+      "to_target": 0,
+      "precision": null
+     },
+     "segment_inline": {
+      "seen": 72,
+      "to_target": 51,
+      "precision": 0.3922
+     },
+     "segment_inline+leading": {
+      "seen": 5,
+      "to_target": 5,
+      "precision": 0.8
+     },
+     "segment_inline+trailing": {
+      "seen": 1,
+      "to_target": 1,
+      "precision": 1.0
+     },
+     "segment_inline_item": {
+      "seen": 3,
+      "to_target": 2,
+      "precision": 1.0
+     },
+     "segment_leading": {
+      "seen": 92,
+      "to_target": 67,
+      "precision": 0.6567
+     },
+     "segment_trailing": {
+      "seen": 38,
+      "to_target": 21,
+      "precision": 0.5714
+     },
+     "single_cve_document": {
+      "seen": 163,
+      "to_target": 163,
+      "precision": 0.6687
+     }
+    }
+   },
+   "ATTACK_VECTOR": {
+    "base rate (all non-description mentions)": {
+     "value": 0.8299,
+     "den": 147
+    },
+    "v4_document": {
+     "precision": 0.8276,
+     "attributed": 145,
+     "recall_of_matching_mentions": 0.9836,
+     "ci95": [
+      0.711,
+      0.96
+     ]
+    },
+    "v5_scope": {
+     "precision": 0.7619,
+     "attributed": 21,
+     "recall_of_matching_mentions": 0.1311,
+     "ci95": [
+      0.5909,
+      0.9444
+     ]
+    },
+    "v5 by method": {
+     "document_preamble": {
+      "seen": 4,
+      "to_target": 0,
+      "precision": null
+     },
+     "no_cve_in_document": {
+      "seen": 2,
+      "to_target": 0,
+      "precision": null
+     },
+     "outside_cve_segments": {
+      "seen": 79,
+      "to_target": 0,
+      "precision": null
+     },
+     "segment_inline": {
+      "seen": 11,
+      "to_target": 5,
+      "precision": 1.0
+     },
+     "segment_leading": {
+      "seen": 35,
+      "to_target": 9,
+      "precision": 0.4444
+     },
+     "segment_trailing": {
+      "seen": 12,
+      "to_target": 3,
+      "precision": 1.0
+     },
+     "single_cve_document": {
+      "seen": 4,
+      "to_target": 4,
+      "precision": 1.0
+     }
+    }
+   },
+   "IMPACT": {
+    "base rate (all non-description mentions)": {
+     "value": 0.8455,
+     "den": 2168
+    },
+    "v4_document": {
+     "precision": 0.8451,
+     "attributed": 2162,
+     "recall_of_matching_mentions": 0.9967,
+     "ci95": [
+      0.7954,
+      0.8886
+     ]
+    },
+    "v5_scope": {
+     "precision": 0.9306,
+     "attributed": 144,
+     "recall_of_matching_mentions": 0.0731,
+     "ci95": [
+      0.8699,
+      0.9732
+     ]
+    },
+    "v5 by method": {
+     "document_preamble": {
+      "seen": 1307,
+      "to_target": 0,
+      "precision": null
+     },
+     "no_cve_in_document": {
+      "seen": 6,
+      "to_target": 0,
+      "precision": null
+     },
+     "outside_cve_segments": {
+      "seen": 293,
+      "to_target": 0,
+      "precision": null
+     },
+     "segment_inline": {
+      "seen": 30,
+      "to_target": 18,
+      "precision": 1.0
+     },
+     "segment_leading": {
+      "seen": 198,
+      "to_target": 34,
+      "precision": 0.8824
+     },
+     "segment_trailing": {
+      "seen": 291,
+      "to_target": 49,
+      "precision": 0.9184
+     },
+     "single_cve_document": {
+      "seen": 43,
+      "to_target": 43,
+      "precision": 0.9535
+     }
+    }
+   },
+   "version pairs with a target-product software (version fits its CPE)": {
+    "D:explicit_adjacent_product_version": {
+     "pairs": 216,
+     "precision": 0.9583
+    },
+    "D:v4_nearest_preceding_software": {
+     "pairs": 158,
+     "precision": 0.943
+    },
+    "post/page:explicit_adjacent_product_version": {
+     "pairs": 94,
+     "precision": 0.6596
+    },
+    "post/page:v4_nearest_preceding_software": {
+     "pairs": 307,
+     "precision": 0.9609
+    }
+   }
+  }
+ }
+}
