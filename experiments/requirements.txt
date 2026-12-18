@@ -1,0 +1,18 @@
+# Python 3.10; install torch 2.3.0 (CUDA 12.1) first, see README.md
+torch_geometric==2.6.1
+spacy==3.8.13
+spacy-curated-transformers==0.3.1
+https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.8.0/en_core_web_trf-3.8.0-py3-none-any.whl
+https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl
+transformers==4.51.3
+tokenizers==0.21.1
+numpy==2.1.2
+scipy==1.15.2
+pandas==2.2.3
+scikit-learn==1.6.1
+optuna==5.1.0
+matplotlib==3.10.0
+networkx==3.3
+joblib==1.4.2
+tqdm==4.67.1
+requests
