@@ -1,0 +1,13 @@
+Layers (message passing) & 3 & 0 & -- & -- \\
+Width (hidden size) & 32 & 32 & 128 & 64 \\
+R-GCN bases & 4 & -- & -- & -- \\
+Readout & attention & sum & -- & -- \\
+Jumping knowledge & yes & yes & -- & -- \\
+Dropout & 0.0 & 0.0 & 0.3 & 0.2 \\
+Batch size & 8 & 8 & 16 & 16 \\
+Learning rate (AdamW) & 0.001 & 0.00014 & 0.00084 & 0.0028 \\
+Weight decay & 0.0001 & 4.7e-06 & 0.00051 & 0.00017 \\
+Learning-rate schedule & constant & constant & cosine & cosine \\
+Gradient clipping & none & none & 1.0 & 5.0 \\
+Regression loss & MSE & MSE on logit scale & MSE & MSE \\
+Trainable parameters (with S, view D) & 55,882 & 35,521 & 139,393 & 8,065 \\
